@@ -25,7 +25,7 @@ function useSunSpeed() {
 }
 
 // Atsuki: her own chapter. Gold field. On the left, a sun: "Try Atsuki" is the disc in the
-// middle and her features are the five rays themselves, words running outward as it turns.
+// middle and her features are five rays that turn slowly around it (the labels stay upright).
 // Title and one-line description run across the top; the portrait sits on the right on a
 // burgundy panel, a little lower; "Built with" runs underneath both.
 // The button opens her page in public/atsuki/, which links the privacy policy and terms for
@@ -52,7 +52,8 @@ export default function AtsukiSection() {
       <div className="atsuki-sun" ref={sunRef}>
         <ul className="atsuki-rays" aria-label="Features">
           {features.map((feature, index) => <li key={feature} style={{ '--a': `${index * 72 - 90}deg` } as CSSProperties}>
-            <strong className="atsuki-ray">{feature}</strong>
+            <span className="atsuki-ray" aria-hidden="true"/>
+            <span className="atsuki-ray-tip"><strong>{feature}</strong></span>
           </li>)}
         </ul>
         <a className="atsuki-try" href={page}>Try Atsuki</a>
