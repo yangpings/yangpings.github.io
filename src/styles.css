@@ -2545,9 +2545,10 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .atsuki-points li:last-child { border-bottom: 2px solid var(--ground); }
 .atsuki-points strong { display: block; font-size: 20px; letter-spacing: -.02em; }
 .atsuki-stack-title { margin: 0 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ground); }
-.atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 62ch; }
+.atsuki-built { grid-column: 1 / -1; }
+.atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .atsuki-stack li { padding: 5px 12px; border: 2px solid var(--ground); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ground); }
-.atsuki-try { display: inline-block; margin: 0 0 40px; padding: 20px 44px; background: var(--ground); color: var(--gold); font-size: 24px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; box-shadow: 8px 8px 0 var(--coral); transition: translate .2s var(--ease-out, ease), box-shadow .2s ease; }
+.atsuki-try { display: inline-block; margin: 0; padding: 20px 44px; background: var(--ground); color: var(--gold); font-size: 24px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; box-shadow: 8px 8px 0 var(--coral); transition: translate .2s var(--ease-out, ease), box-shadow .2s ease; }
 .atsuki-try:hover { translate: -2px -2px; box-shadow: 10px 10px 0 var(--coral); }
 .atsuki-try:focus-visible { outline: 3px solid var(--ground); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .atsuki-try { transition: none; } .atsuki-try:hover { translate: none; } }
