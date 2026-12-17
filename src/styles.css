@@ -2538,11 +2538,11 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 
 /* Atsuki: her own gold chapter. A sun on the left (Try Atsuki is the disc, the features are
    rays that turn slowly, labels kept upright), her pixel portrait on a burgundy panel. */
-.atsuki-section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: center; }
+.atsuki-section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px var(--gutter); align-items: center; }
 .atsuki-head { grid-column: 1 / -1; }
-.atsuki-head .code-title { margin: 0 0 20px; color: var(--ground); }
+.atsuki-head .code-title { margin: 0 0 12px; color: var(--ground); }
 .atsuki-lead { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; font-weight: 500; margin: 0; }
-.atsuki-sun { position: relative; width: min(100%, 600px); aspect-ratio: 1; container-type: inline-size; }
+.atsuki-sun { position: relative; width: min(100%, 480px); margin-inline: auto; aspect-ratio: 1; container-type: inline-size; }
 .atsuki-rays { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; animation: atsuki-spin 80s linear infinite; }
 .atsuki-rays li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)); }
 .atsuki-ray { position: absolute; left: 17cqi; top: -1.5px; width: 7cqi; height: 3px; border-radius: 2px; background: var(--ground); }
@@ -2558,7 +2558,7 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .atsuki-built { grid-column: 1 / -1; }
 .atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .atsuki-stack li { padding: 5px 12px; border: 2px solid var(--ground); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ground); }
-.atsuki-portrait { margin: 56px 0 0; }
+.atsuki-portrait { margin: 24px 0 0; max-width: 420px; justify-self: center; }
 .atsuki-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--ground); box-shadow: 10px 10px 0 var(--coral); }
 @media (max-width: 760px) {
   .atsuki-section { grid-template-columns: minmax(0, 1fr); }
