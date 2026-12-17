@@ -926,7 +926,7 @@ html::-webkit-scrollbar { display: none; }
 :root { --plum: #170811; --deep: #5a1a25; --gutter: clamp(40px, 6vw, 96px); }
 
 /* Chapter fields: each chapter floods the full width with one flat colour. */
-.field-ground, .field-gold, .field-coral, .field-plum, .field-white {
+.field-ground, .field-gold, .field-coral, .field-plum, .field-white, .field-yandere {
   position: relative; isolation: isolate; background: var(--field); box-shadow: 0 0 0 100vmax var(--field); clip-path: inset(0 -100vmax);
   padding-block: clamp(72px, 12vh, 160px); margin: 0; border: 0; }
 .field-ground { --field: var(--ground); }
@@ -934,6 +934,7 @@ html::-webkit-scrollbar { display: none; }
 .field-gold { --field: var(--gold); }
 .field-coral { --field: var(--coral); }
 .field-white { --field: #fff; }
+.field-yandere { --field: #12040a; } /* Atsuki's chapter: a near-black blood red */
 main > .band { margin-block: 0; position: relative; z-index: 2; }
 
 /* On the bright fields everything reads in deep burgundy. Real interfaces (data-ui) keep their own colours. */
@@ -2536,28 +2537,28 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .dial-section .dial-shell .dial-stage { overflow: visible; clip-path: inset(0 calc(-1 * var(--bleed, 0px)) 0 0); }
 .dial-section .dial-planet { inset: 0 auto 0 0; width: calc(100% + var(--bleed, 0px)); }
 
-/* Atsuki: her own gold chapter. A sun on the left (Try Atsuki is the disc, the features are
+/* Atsuki: her own yandere chapter, near-black blood red with a pink edge. A sun on the left (Try Atsuki is the disc, the features are
    rays that turn slowly, labels kept upright), her pixel portrait on a plain burgundy panel. */
-.atsuki-section { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px var(--gutter); align-items: center; }
+.atsuki-section { --y-ink: #ffe4ec; --y-pink: #ff86ad; --y-muted: #e0a5b8; --y-blood: #b3122f; color: var(--y-ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px var(--gutter); align-items: center; }
 .atsuki-head { grid-column: 1 / -1; }
-.atsuki-head .code-title { margin: 0 0 12px; color: var(--ground); }
-.atsuki-lead { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; font-weight: 500; margin: 0; }
+.atsuki-head .code-title { margin: 0 0 12px; color: var(--y-ink); }
+.atsuki-lead { color: var(--y-muted); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; font-weight: 500; margin: 0; }
 .atsuki-sun { position: relative; width: min(100%, 620px); margin: -36px auto; aspect-ratio: 1; container-type: inline-size; }
 .atsuki-rays { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; animation: atsuki-spin 80s linear infinite; }
 .atsuki-rays li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)); }
-.atsuki-ray { position: absolute; left: 17cqi; top: -1.5px; width: 7cqi; height: 3px; border-radius: 2px; background: var(--ground); }
+.atsuki-ray { position: absolute; left: 17cqi; top: -1.5px; width: 7cqi; height: 3px; border-radius: 2px; background: var(--y-pink); }
 .atsuki-ray-tip { position: absolute; left: 38cqi; top: 0; width: 0; height: 0; }
-.atsuki-ray-tip strong { position: absolute; width: 26cqi; text-align: center; text-wrap: balance; font-size: clamp(13px, 3.2cqi, 20px); line-height: 1.15; letter-spacing: -.02em; color: var(--ground); transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); animation: atsuki-counter 80s linear infinite; }
+.atsuki-ray-tip strong { position: absolute; width: 26cqi; text-align: center; text-wrap: balance; font-size: clamp(13px, 3.2cqi, 20px); line-height: 1.15; letter-spacing: -.02em; color: var(--y-ink); transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); animation: atsuki-counter 80s linear infinite; }
 @keyframes atsuki-spin { to { transform: rotate(360deg); } }
 @keyframes atsuki-counter { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a) - 360deg)); } }
-.atsuki-try { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 30cqi; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--ground); color: var(--gold); font-size: clamp(16px, 4.4cqi, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-align: center; text-decoration: none; box-shadow: 0 0 0 8px var(--coral), 0 0 48px #ff7868aa; transition: scale .25s var(--ease-out, ease), box-shadow .25s ease; }
-.atsuki-try:hover { scale: 1.06; box-shadow: 0 0 0 10px var(--coral), 0 0 64px #ff7868cc; }
-.atsuki-try:focus-visible { outline: 3px solid var(--ground); outline-offset: 14px; }
+.atsuki-try { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 30cqi; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--y-blood); color: var(--y-ink); font-size: clamp(16px, 4.4cqi, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-align: center; text-decoration: none; box-shadow: 0 0 0 8px var(--y-pink), 0 0 56px #b3122fcc; transition: scale .25s var(--ease-out, ease), box-shadow .25s ease; }
+.atsuki-try:hover { scale: 1.06; box-shadow: 0 0 0 10px var(--y-pink), 0 0 80px #d1173aee; }
+.atsuki-try:focus-visible { outline: 3px solid var(--y-ink); outline-offset: 14px; }
 @media (prefers-reduced-motion: reduce) { .atsuki-rays, .atsuki-ray-tip strong { animation: none; } .atsuki-try { transition: none; } .atsuki-try:hover { scale: none; } }
-.atsuki-stack-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ground); }
+.atsuki-stack-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--y-pink); }
 .atsuki-built { grid-column: 1 / -1; }
 .atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
-.atsuki-stack li { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.01em; font-weight: 700; color: var(--ground); }
+.atsuki-stack li { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.01em; font-weight: 700; color: var(--y-ink); }
 .atsuki-portrait { margin: 0; max-width: 420px; justify-self: center; }
 .atsuki-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--ground); }
 @media (max-width: 760px) {

@@ -24,7 +24,7 @@ function useSunSpeed() {
   return ref;
 }
 
-// Atsuki: her own chapter. Gold field. On the left, a sun: "Try Atsuki" is the disc in the
+// Atsuki: her own chapter, on a yandere field (near-black blood red, pink rays). On the left, a sun: "Try Atsuki" is the disc in the
 // middle and her features are five rays that turn slowly around it (the labels stay upright).
 // Title and one-line description run across the top; the portrait sits on the right on a
 // burgundy panel, a little lower; "Built with" runs underneath both.
@@ -40,7 +40,7 @@ const stack = ['Claude API', 'Tool use', 'Prompt caching', 'Prompt-injection def
 
 export default function AtsukiSection() {
   const sunRef = useSunSpeed();
-  return <section id="atsuki" className="atsuki-section field-gold" aria-labelledby="atsuki-title" data-chapter="Atsuki">
+  return <section id="atsuki" className="atsuki-section field-yandere" aria-labelledby="atsuki-title" data-chapter="Atsuki">
     <header className="atsuki-head">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
       <p className="atsuki-lead">A personal assistant that reads your calendar, to-dos and email under user control.</p>
