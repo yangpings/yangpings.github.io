@@ -36,10 +36,7 @@ const page = `${import.meta.env.BASE_URL}atsuki/`;
 const features = ['Asks before it acts', 'Reads pictures', 'Stays on your computer', 'Morning check-ins', 'Measured'];
 
 // What she's built with.
-const stack = [
-  'Claude API', 'Tool use', 'Prompt caching', 'Vision input', 'Human-in-the-loop approvals',
-  'Prompt-injection defenses', 'Code-graded evals', 'Google Workspace APIs', 'aiohttp WebSockets', 'React + TypeScript',
-];
+const stack = ['Claude API', 'Tool use', 'Prompt caching', 'Prompt-injection defenses', 'Code-graded evals'];
 
 export default function AtsukiSection() {
   const sunRef = useSunSpeed();
