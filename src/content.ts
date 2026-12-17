@@ -95,15 +95,6 @@ export const entries: Entry[] = [
     links: [{ label: 'cohort-diff on GitHub', href: 'https://github.com/yangpings/cohort-diff' }, { label: 'cohort-diff on PyPI', href: 'https://pypi.org/project/cohort-diff/' }],
   },
   {
-    id: 'atsuki', category: 'APP / PERSONAL AI ASSISTANT', title: 'Atsuki: A desktop assistant that asks before it acts',
-    subtitle: 'Windows app · Google Calendar, Tasks and Gmail · Claude API',
-    description: 'A personal assistant that reads my calendar, to-dos and email, reminds me before events, turns emails and pictures of schedules into calendar events, and changes nothing until I press Yes.',
-    details: ['Every change to the calendar or to-dos passes an approval gate enforced in code, not in the prompt, so neither the model nor a malicious email can skip it. The question shows the event as the calendar holds it, with clashes across a whole repeating series.', 'It reads pictures: a syllabus or a flyer becomes a repeating series of events, every other week included, with reminders a day and an hour before.', 'It runs only on my computer, as a Windows app around a React chat interface, served on 127.0.0.1 behind a per-run key and Host and Origin checks.', 'Measured rather than assumed: 139 automated tests, and a fixed set of questions graded in code, including declined approvals and a prompt-injection email. Its first baseline scored 34 of 34.', 'Her pixel portrait is rebuilt from one of my own illustrations.'],
-    tags: ['AI agents', 'Tool use', 'Claude API', 'React', 'Python'],
-    links: [{ label: "Atsuki's page", href: './atsuki/' }, { label: 'Privacy policy', href: './atsuki/privacy.html' }, { label: 'Terms of service', href: './atsuki/terms.html' }],
-    image: asset('optimized/atsuki.webp'), imageAlt: 'Pixel-art portrait of Atsuki: a dark bob, red eyes, and a bloody knife',
-  },
-  {
     id: 'art', category: 'ART STUDIO', title: 'Another way of seeing.',
     subtitle: 'Digital illustration · Original characters',
     description: 'I created Concept Code 02: Flora in Procreate and edited it in Adobe Illustrator.',
@@ -147,5 +138,4 @@ export const entries: Entry[] = [
 ];
 export const research = ['llm', 'retina', 'odir', 'nlp', 'sweat', 'annie'].map(id => entries.find(entry => entry.id === id)!);
 export const openSource = ['ehrasof', 'cohortdiff'].map(id => entries.find(entry => entry.id === id)!);
-export const apps = ['atsuki'].map(id => entries.find(entry => entry.id === id)!);
 export const findEntry = (id: string) => entries.find(entry => entry.id === id);

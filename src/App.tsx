@@ -21,6 +21,7 @@ import ClickSpark from './components/reactbits/ClickSpark';
 import CometTrail from './components/CometTrail';
 import CardSpotlight from './components/CardSpotlight';
 import Skills from './components/Skills';
+import AtsukiSection from './components/AtsukiSection';
 import ProjectTabs from './components/ProjectTabs';
 import Band from './components/Band';
 import { applyMotionPaused, storedMotionPaused } from './motionPause';
@@ -29,7 +30,7 @@ import { applyMotionPaused, storedMotionPaused } from './motionPause';
 const heroNet = { color: 0xff7868, points: 11, maxDistance: 21, spacing: 17, showDots: true };
 const contactGlobe = { color: 0x280d15, color2: 0xfff1db, backgroundColor: 0xff7868, size: .9, points: 9, maxDistance: 19, spacing: 16 };
 
-const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#skills', 'Skills'], ['#background', 'Background'], ['#creative', 'Art'], ['#roadmap', 'Roadmap'], ['#blog', 'Blog'], ['#contact', 'Contact']];
+const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#atsuki', 'Atsuki'], ['#skills', 'Skills'], ['#background', 'Background'], ['#creative', 'Art'], ['#roadmap', 'Roadmap'], ['#blog', 'Blog'], ['#contact', 'Contact']];
 
 export default function App() {
   const projectsRef = useSectionMotion('projects');
@@ -98,6 +99,7 @@ export default function App() {
       <section ref={projectsRef} id="projects" className="work-section field-coral" aria-label="Research and projects" data-chapter="Research">
         <section id="research" className="research-section" aria-labelledby="research-title"><div className="section-bar"><div><h2 id="research-title" className="code-title">Projects</h2></div><a href={links.github} target="_blank" rel="noreferrer" className="text-link"><Icon name="github"/>More on GitHub</a></div><ProjectTabs onOpen={id => open(id, false)}/></section>
       </section>
+      <AtsukiSection/>
       <Skills/>
       <section id="experience" className="experience-section field-plum" aria-label="Education and experience" data-chapter="Background">
         <Background/><ExperienceTabs/>
