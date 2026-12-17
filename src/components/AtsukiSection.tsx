@@ -12,19 +12,25 @@ const points = [
 ];
 
 // What she's built with.
-const stack = ['Claude API', 'Google Calendar', 'Google Tasks', 'Gmail', 'Google Drive', 'Google OAuth', 'Python', 'aiohttp', 'React', 'TypeScript', 'Vite', 'pywebview', 'PyInstaller'];
+const stack = [
+  'Claude API', 'Tool use', 'Prompt caching', 'Vision input', 'Server-side web search',
+  'Human-in-the-loop approvals', 'Prompt-injection defenses', 'Code-graded evals',
+  'Google Calendar', 'Google Tasks', 'Gmail', 'Google Drive', 'OAuth 2.0', 'RFC 5545 recurrence (RRULE)',
+  'Python', 'asyncio', 'aiohttp WebSockets', 'React', 'TypeScript', 'Vite', 'pywebview', 'PyInstaller',
+  'pytest-asyncio', 'GitHub Actions CI',
+];
 
 export default function AtsukiSection() {
   return <section id="atsuki" className="atsuki-section field-gold" aria-labelledby="atsuki-title" data-chapter="Atsuki">
     <div className="atsuki-copy">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
-      <p className="atsuki-lead">A personal assistant that reads my calendar, to-dos and email, under user control.</p>
+      <p className="atsuki-lead">A personal assistant that reads my calendar, to-dos and email under user control.</p>
       <ul className="atsuki-points">
         {points.map(([title, text]) => <li key={title}><strong>{title}</strong>{text}</li>)}
       </ul>
+      <a className="atsuki-try" href={page}>Try Atsuki</a>
       <h3 className="atsuki-stack-title">Built with</h3>
       <ul className="atsuki-stack">{stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
-      <a className="atsuki-try" href={page}>Try Atsuki</a>
     </div>
     <figure className="atsuki-portrait">
       <img src={portrait} width="570" height="640" loading="lazy"
