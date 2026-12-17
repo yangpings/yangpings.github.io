@@ -2119,6 +2119,7 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 /* A chart keeps its whole frame: in the preview it isn't cropped to the poster ratio, and in a
    case study it takes the full reading column so its labels stay legible. */
 .preview-frame img.is-chart { aspect-ratio: 1300 / 840; object-fit: contain; }
+.preview-frame img.is-pixel { image-rendering: pixelated; background: #ffd078; }
 .sheet-figure .media-grid { grid-template-columns: minmax(0, 1fr); margin: clamp(24px, 3vw, 36px) 0; }
 .sheet-figure .media-card > span { font-size: 14px; line-height: 1.5; }
 

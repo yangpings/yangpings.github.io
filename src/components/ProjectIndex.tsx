@@ -33,7 +33,7 @@ export default function ProjectIndex({ projects, onOpen }: { projects: Entry[]; 
     <aside className="project-preview" aria-hidden="true">
       <div className="preview-frame" key={current.id}>
         {shown.image
-          ? <img className={shown.chart ? 'is-chart' : undefined} src={preview(shown.image)} alt="" width="1200" height="1000" loading="lazy"/>
+          ? <img className={shown.chart ? 'is-chart' : shown.pixel ? 'is-pixel' : undefined} src={preview(shown.image)} alt="" width="1200" height="1000" loading="lazy"/>
           : <p className="preview-label">{shown.label}</p>}
         <p className="preview-title">{current.title}</p>
         <p className="preview-text">{current.description}</p>

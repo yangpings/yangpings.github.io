@@ -1,13 +1,14 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { openSource, research } from '../content';
+import { apps, openSource, research } from '../content';
 import ProjectIndex from './ProjectIndex';
 
 const tabs = [
   { id: 'research', label: 'Research', projects: research },
   { id: 'open-source', label: 'Open source', projects: openSource },
+  { id: 'apps', label: 'Apps', projects: apps },
 ];
 
-// One Projects section with two lists, using the same tab pattern as ExperienceTabs. Both panels
+// One Projects section with three lists, using the same tab pattern as ExperienceTabs. Both panels
 // always exist so each tab's aria-controls has a target; only the active one renders its cards,
 // so the page is only as long as the list being read. Arrow keys move between tabs.
 export default function ProjectTabs({ onOpen }: { onOpen: (id: string) => void }) {

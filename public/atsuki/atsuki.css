@@ -36,7 +36,10 @@ a:hover { text-decoration-thickness: 2px; }
 .bar nav a[aria-current="page"] { color: var(--gold); text-decoration: underline; }
 
 .wrap { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); }
-.lead { padding-top: clamp(40px, 9vh, 96px); padding-bottom: clamp(48px, 8vh, 88px); }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-top: clamp(32px, 6vh, 72px); padding-bottom: clamp(48px, 8vh, 88px); }
+.portrait { margin: 0; }
+.portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--gold); box-shadow: 8px 8px 0 var(--coral); }
+.portrait figcaption { margin-top: 18px; color: var(--soft); font-size: 15px; }
 h1 {
   margin: 0; font-weight: 800; font-size: clamp(56px, 12vw, 152px);
   line-height: 0.9; letter-spacing: -0.055em; text-wrap: balance;
@@ -100,7 +103,8 @@ footer { background: var(--plum); }
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
-  .field-inner, .split { grid-template-columns: minmax(0, 1fr); }
+  .field-inner, .split, .lead { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 360px; }
   .doc table, .doc thead, .doc tbody, .doc tr, .doc th, .doc td { display: block; }
   .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doc td { border: 0; padding: 2px 0; }
