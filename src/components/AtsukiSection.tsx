@@ -1,15 +1,14 @@
-// Atsuki: her own chapter. Gold field, the case for her on the left, her pixel portrait
-// on the right on a burgundy panel. The button opens her page in public/atsuki/, which
-// links the privacy policy and terms for Google's sign-in screen.
+import type { CSSProperties } from 'react';
+
+// Atsuki: her own chapter. Gold field. On the left, a sun: "Try Atsuki" is the disc in the
+// middle and her features are five rays that turn slowly around it (the labels stay upright).
+// Her pixel portrait sits on the right on a burgundy panel; "Built with" runs underneath both.
+// The button opens her page in public/atsuki/, which links the privacy policy and terms for
+// Google's sign-in screen.
 const portrait = `${import.meta.env.BASE_URL}atsuki/portrait.png`;
 const page = `${import.meta.env.BASE_URL}atsuki/`;
 
-const points = [
-  ['Asks before it acts', 'Every change to my calendar or to-dos waits for my yes, enforced in code, so neither the model nor a malicious email can skip it.'],
-  ['Reads pictures', 'A syllabus or a flyer becomes a repeating series of events, every other week included, with reminders before each one.'],
-  ['Stays on my computer', 'A Windows app around a React chat, reachable only from my own machine, behind a key that changes every time it starts.'],
-  ['Measured', '139 automated tests, and a fixed set of questions graded in code, including a prompt-injection email.'],
-];
+const features = ['Asks before it acts', 'Reads pictures', 'Stays on your computer', 'Morning check-ins', 'Measured'];
 
 // What she's built with.
 const stack = [
@@ -21,11 +20,16 @@ export default function AtsukiSection() {
   return <section id="atsuki" className="atsuki-section field-gold" aria-labelledby="atsuki-title" data-chapter="Atsuki">
     <div className="atsuki-copy">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
-      <p className="atsuki-lead">A personal assistant that reads my calendar, to-dos and email under user control.</p>
-      <ul className="atsuki-points">
-        {points.map(([title, text]) => <li key={title}><strong>{title}</strong>{text}</li>)}
-      </ul>
-      <a className="atsuki-try" href={page}>Try Atsuki</a>
+      <p className="atsuki-lead">A personal assistant that reads your calendar, to-dos and email under user control.</p>
+      <div className="atsuki-sun">
+        <ul className="atsuki-rays" aria-label="Features">
+          {features.map((feature, index) => <li key={feature} style={{ '--a': `${index * 72 - 90}deg` } as CSSProperties}>
+            <span className="atsuki-ray" aria-hidden="true"/>
+            <span className="atsuki-ray-tip"><strong>{feature}</strong></span>
+          </li>)}
+        </ul>
+        <a className="atsuki-try" href={page}>Try Atsuki</a>
+      </div>
     </div>
     <figure className="atsuki-portrait">
       <img src={portrait} width="570" height="640" loading="lazy"
