@@ -13,7 +13,7 @@ export default function Blog() {
     {posts.length
       ? <ul className="blog-posts">{posts.map(post => <li key={post.href}>
           <a className="blog-card" href={post.href} target="_blank" rel="noreferrer">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
             <h3>{post.title}</h3>
             <p>{post.summary}</p>
             {post.tags?.length ? <ul className="blog-tags" aria-label="Topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul> : null}

@@ -30,7 +30,7 @@ import { applyMotionPaused, storedMotionPaused } from './motionPause';
 const heroNet = { color: 0xff7868, points: 11, maxDistance: 21, spacing: 17, showDots: true };
 const contactGlobe = { color: 0x280d15, color2: 0xfff1db, backgroundColor: 0xff7868, size: .9, points: 9, maxDistance: 19, spacing: 16 };
 
-const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#atsuki', 'Atsuki'], ['#skills', 'Skills'], ['#background', 'Background'], ['#creative', 'Art'], ['#roadmap', 'Roadmap'], ['#blog', 'Blog'], ['#contact', 'Contact']];
+const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#atsuki', 'Atsuki'], ['#skills', 'Skills'], ['#background', 'Background'], ['#creative', 'Art'], ['#roadmap', 'Roadmap'], ['#contact', 'Contact']];
 
 export default function App() {
   const projectsRef = useSectionMotion('projects');
