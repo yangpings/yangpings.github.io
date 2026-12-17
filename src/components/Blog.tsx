@@ -15,7 +15,7 @@ export default function Blog() {
           <a className="blog-card" href={post.href} target="_blank" rel="noreferrer">
             {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
             <h3>{post.title}</h3>
-            <p>{post.summary}</p>
+            {post.summary && <p>{post.summary}</p>}
             {post.tags?.length ? <ul className="blog-tags" aria-label="Topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul> : null}
             <span className="blog-read">Read on Medium →</span>
           </a>
