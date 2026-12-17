@@ -2556,8 +2556,8 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 @media (prefers-reduced-motion: reduce) { .atsuki-rays, .atsuki-ray-tip strong { animation: none; } .atsuki-try { transition: none; } .atsuki-try:hover { scale: none; } }
 .atsuki-stack-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ground); }
 .atsuki-built { grid-column: 1 / -1; }
-.atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.atsuki-stack li { padding: 8px 18px; border: 2px solid var(--ground); border-radius: 999px; font-size: clamp(16px, 1.5vw, 20px); font-weight: 700; color: var(--ground); }
+.atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.atsuki-stack li { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.01em; font-weight: 700; color: var(--ground); }
 .atsuki-portrait { margin: 0; max-width: 420px; justify-self: center; }
 .atsuki-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--ground); }
 @media (max-width: 760px) {
