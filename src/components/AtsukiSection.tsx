@@ -1,8 +1,33 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
+
+// Hovering the sun spins it faster. The CSS animations keep running; only their playback
+// rate is eased up and back down, so the rays never jump. Paused or reduced motion still wins.
+const HOVER_RATE = 5;
+function useSunSpeed() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sun = ref.current;
+    if (!sun) return;
+    let target = 1, rate = 1, frame = 0;
+    const step = () => {
+      rate += (target - rate) * .08;
+      if (Math.abs(target - rate) < .01) rate = target;
+      sun.getAnimations({ subtree: true }).forEach(animation => { animation.playbackRate = rate; });
+      frame = rate === target ? 0 : requestAnimationFrame(step);
+    };
+    const go = (next: number) => { target = next; if (!frame) frame = requestAnimationFrame(step); };
+    const enter = () => go(HOVER_RATE), leave = () => go(1);
+    sun.addEventListener('pointerenter', enter);
+    sun.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(frame); sun.removeEventListener('pointerenter', enter); sun.removeEventListener('pointerleave', leave); };
+  }, []);
+  return ref;
+}
 
 // Atsuki: her own chapter. Gold field. On the left, a sun: "Try Atsuki" is the disc in the
 // middle and her features are five rays that turn slowly around it (the labels stay upright).
-// Her pixel portrait sits on the right on a burgundy panel; "Built with" runs underneath both.
+// Title and one-line description run across the top; the portrait sits on the right on a
+// burgundy panel, a little lower; "Built with" runs underneath both.
 // The button opens her page in public/atsuki/, which links the privacy policy and terms for
 // Google's sign-in screen.
 const portrait = `${import.meta.env.BASE_URL}atsuki/portrait.png`;
@@ -17,11 +42,14 @@ const stack = [
 ];
 
 export default function AtsukiSection() {
+  const sunRef = useSunSpeed();
   return <section id="atsuki" className="atsuki-section field-gold" aria-labelledby="atsuki-title" data-chapter="Atsuki">
-    <div className="atsuki-copy">
+    <header className="atsuki-head">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
       <p className="atsuki-lead">A personal assistant that reads your calendar, to-dos and email under user control.</p>
-      <div className="atsuki-sun">
+    </header>
+    <div className="atsuki-copy">
+      <div className="atsuki-sun" ref={sunRef}>
         <ul className="atsuki-rays" aria-label="Features">
           {features.map((feature, index) => <li key={feature} style={{ '--a': `${index * 72 - 90}deg` } as CSSProperties}>
             <span className="atsuki-ray" aria-hidden="true"/>
