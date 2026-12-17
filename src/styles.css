@@ -486,7 +486,7 @@ html.is-booting { overflow: hidden; }
 .boot-skip:hover { text-shadow: var(--glow-gold); }
 
 /* Scroll progress */
-.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: var(--coral); box-shadow: 0 0 10px #ff7868aa; transform-origin: left; transform: scaleX(0); }
+.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; background: #ff86ad; box-shadow: 0 0 10px #d1173acc; transform-origin: left; /* yandere: pink over a blood-red glow, as on her chapter */ transform: scaleX(0); }
 
 /* Header and numbered nav */
 .site-header { position: sticky; top: 0; z-index: 50; background: #280d15e6; border-bottom: 0; }
@@ -685,8 +685,8 @@ main > [data-chapter] + [data-chapter], main > .band + [data-chapter] { margin-t
 
 /* Chapter rail: wide screens only; it replaces the top progress bar there. */
 .chapter-rail { position: fixed; left: 22px; top: 50%; z-index: 40; display: none; flex-direction: column; align-items: center; gap: 14px; translate: 0 -50%; pointer-events: none; }
-.rail-track { position: relative; width: 2px; height: 160px; background: #ff786833; overflow: hidden; }
-.rail-fill { position: absolute; inset: 0; background: var(--gold); box-shadow: 0 0 10px #ffd078aa; transform-origin: top; transform: scaleY(0); }
+.rail-track { position: relative; width: 2px; height: 160px; background: #b3122f55; overflow: hidden; }
+.rail-fill { position: absolute; inset: 0; background: #ff86ad; box-shadow: 0 0 10px #d1173acc; transform-origin: top; transform: scaleY(0); }
 .rail-label { font-family: var(--mono); font-size: 11px; font-variation-settings: 'wdth' 87.5; color: var(--coral); writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
 @media (min-width: 1361px) and (prefers-reduced-motion: no-preference) {
   .chapter-rail { display: flex; }
@@ -1094,7 +1094,7 @@ main > .band + [data-chapter] { margin-top: -50px; }
 
 /* Rail: one colour for the line, the percentage and the chapter name, with no backgrounds.
    It takes the ink of the chapter behind it (gold on dark fields, burgundy on coral and gold). */
-.chapter-rail { --rail: var(--gold); }
+.chapter-rail { --rail: #ff86ad; } /* yandere pink; it turns dark over the bright chapters to stay visible */
 .chapter-rail[data-tone=dark] { --rail: var(--ground); }
 .rail-track { background: color-mix(in srgb, var(--rail) 30%, transparent); transition: background-color .4s ease; }
 .rail-fill { background: var(--rail); box-shadow: none; transition: background-color .4s ease; }

@@ -1,15 +1,16 @@
-/* Atsuki's pages on Eric Yang's portfolio: the portfolio's burgundy field, cream ink,
-   coral and gold, one family (Bricolage Grotesque), square edges. Pages to read. */
+/* Atsuki's pages on Eric Yang's portfolio, in her yandere colours to match her chapter on the
+   site: a near-black blood-red ground, pale pink ink, pink for links and accents, blood red for
+   the one big field. One family (Bricolage Grotesque), square edges. Pages to read. */
 :root {
   color-scheme: dark;
-  --ground: #280d15;
-  --plum: #170811;
-  --coral: #ff7868;
-  --gold: #ffd078;
-  --ink: #fff1db;
-  --soft: #f4d6cc;
-  --deep: #5a1a25;
-  --rule: #6b2a35;
+  --ground: #12040a; /* near-black blood red, as on her chapter */
+  --plum: #210811;   /* one step up: contents, statements, the footer */
+  --blood: #b3122f;  /* the big field and the hard offsets */
+  --pink: #ff86ad;   /* links, accents, the cards */
+  --ink: #ffe4ec;
+  --soft: #e0a5b8;
+  --deep: #5c0f22;
+  --rule: #4a1222;
 }
 * { box-sizing: border-box; }
 html { background: var(--ground); scroll-padding-top: 24px; }
@@ -19,10 +20,10 @@ body {
   font: 400 18px/1.65 "Bricolage Grotesque", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--gold); color: var(--ground); }
-a { color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+::selection { background: var(--pink); color: var(--ground); }
+a { color: var(--pink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
 .skip { position: absolute; left: 16px; top: -60px; padding: 12px 14px; background: var(--ink); color: var(--ground); font-weight: 700; }
 .skip:focus { top: 12px; }
 
@@ -33,12 +34,12 @@ a:hover { text-decoration-thickness: 2px; }
 .home { display: inline-block; padding: 10px 0; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
 .bar nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .bar nav a { color: var(--soft); text-decoration: none; padding: 10px 0; }
-.bar nav a[aria-current="page"] { color: var(--gold); text-decoration: underline; }
+.bar nav a[aria-current="page"] { color: var(--pink); text-decoration: underline; }
 
 .wrap { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); }
 .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; padding-top: clamp(32px, 6vh, 72px); padding-bottom: clamp(48px, 8vh, 88px); }
 .portrait { margin: 0; }
-.portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--gold); box-shadow: 8px 8px 0 var(--coral); }
+.portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--pink); box-shadow: 8px 8px 0 var(--blood); }
 .portrait figcaption { margin-top: 18px; color: var(--soft); font-size: 15px; }
 h1 {
   margin: 0; font-weight: 800; font-size: clamp(56px, 12vw, 152px);
@@ -46,12 +47,12 @@ h1 {
 }
 .lead p { max-width: 34ch; margin: 28px 0 0; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; letter-spacing: -0.01em; }
 
-.field { background: var(--coral); color: var(--ground); }
+.field { background: var(--blood); color: var(--ink); }
 .field-inner { max-width: 1200px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); }
 .field h2 { margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
 .field ul { margin: 0; padding: 0; list-style: none; }
-.field li { padding: 14px 0; border-top: 2px solid var(--deep); font-size: 19px; }
-.field li:last-child { border-bottom: 2px solid var(--deep); }
+.field li { padding: 14px 0; border-top: 2px solid #ffe4ec59; font-size: 19px; }
+.field li:last-child { border-bottom: 2px solid #ffe4ec59; }
 .field strong { display: block; font-size: 22px; letter-spacing: -0.02em; }
 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); padding-top: clamp(56px, 9vw, 112px); padding-bottom: clamp(56px, 9vw, 112px); }
@@ -59,13 +60,13 @@ h1 {
 .split p { margin: 0 0 16px; max-width: 62ch; }
 .cards { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 .card {
-  display: block; min-width: 220px; padding: 18px 20px; background: var(--gold); color: var(--ground);
-  text-decoration: none; font-weight: 700; box-shadow: 6px 6px 0 var(--coral);
+  display: block; min-width: 220px; padding: 18px 20px; background: var(--pink); color: var(--ground);
+  text-decoration: none; font-weight: 700; box-shadow: 6px 6px 0 var(--blood);
   transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .card span { display: block; font-weight: 400; font-size: 15px; color: var(--deep); }
-.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--coral); }
-.card:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--coral); }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--blood); }
+.card:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--blood); }
 
 /* The policies: one readable column, with its contents beside it */
 .docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 48px; }
@@ -73,13 +74,13 @@ h1 {
 .toc-h { margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em; }
 .toc ol { margin: 0; padding: 0; list-style: none; }
 .toc a { display: block; padding: 10px 0; color: var(--soft); text-decoration: none; font-size: 16px; }
-.toc a:hover { color: var(--gold); text-decoration: underline; }
+.toc a:hover { color: var(--pink); text-decoration: underline; }
 .doc h2 { scroll-margin-top: 24px; }
 .doc { padding-top: clamp(32px, 7vh, 72px); padding-bottom: clamp(56px, 9vh, 96px); }
 .doc > * { max-width: 760px; }
 .doc h1 { font-size: clamp(44px, 8vw, 88px); }
 .doc .meta { margin: 20px 0 0; color: var(--soft); font-size: 16px; }
-.doc .summary { margin: 36px 0 0; padding: 22px 24px; background: var(--gold); color: var(--ground); box-shadow: 6px 6px 0 var(--coral); }
+.doc .summary { margin: 36px 0 0; padding: 22px 24px; background: var(--pink); color: var(--ground); box-shadow: 6px 6px 0 var(--blood); }
 .doc .summary p { margin: 0; }
 .doc h2 { margin: 56px 0 12px; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
 .doc p, .doc li { max-width: 68ch; }
@@ -88,12 +89,12 @@ h1 {
 .doc table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 16px; }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); }
 .doc th { color: var(--soft); font-weight: 600; font-size: 14px; }
-.doc code { font: inherit; color: var(--gold); overflow-wrap: anywhere; }
+.doc code { font: inherit; color: var(--pink); overflow-wrap: anywhere; }
 .statement { margin: 20px 0; padding: 18px 22px; background: var(--plum); border-left: 0; }
 
 footer { background: var(--plum); }
 .foot { max-width: 1200px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 48px) 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
-.foot .name { margin: 0; color: var(--coral); font-weight: 800; font-size: clamp(40px, 8vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
+.foot .name { margin: 0; color: var(--pink); font-weight: 800; font-size: clamp(40px, 8vw, 96px); line-height: 0.9; letter-spacing: -0.05em; }
 .foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .foot nav a { color: var(--soft); padding: 10px 0; }
 
