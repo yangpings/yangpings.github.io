@@ -26,7 +26,7 @@
       <div class="docs wrap">
       <article class="doc" aria-labelledby="title">
         <h1 id="title">Privacy policy</h1>
-        <p class="meta">How Atsuki, a personal assistant, handles Google data. Effective December 17, 2026.</p>
+        <p class="meta">How Atsuki, a personal assistant, handles Google data. Effective December 18, 2026.</p>
         <div class="summary">
           <p>Atsuki is personal software that runs on its user's own computer. It reads Google data only to help that user, keeps it on that computer, never sells it, and changes the user's calendar or tasks only after they approve each change.</p>
         </div>
@@ -42,6 +42,7 @@
             <tr><td>Google Tasks</td><td>Read, add and complete tasks on your default list</td><td>To show your to-dos and make changes you approve</td></tr>
             <tr><td>Gmail</td><td>Read only</td><td>To find dates, deadlines and meeting links in your email and summarise it when you ask. Atsuki cannot send, change or delete email.</td></tr>
             <tr><td>Google Drive</td><td>Read only</td><td>To find and read Docs, Sheets and Slides when you ask about them. Atsuki cannot change or delete files.</td></tr>
+            <tr><td>YouTube</td><td>Read only, with a separate sign-in</td><td>To list your playlists and liked videos in the Music tab so you can play them. Atsuki cannot change your playlists, likes or channel.</td></tr>
           </tbody>
         </table>
         <p>Every change to your calendar or tasks is shown to you first and happens only if you approve it.</p>
@@ -53,7 +54,8 @@
         <h2 id="where-it-is-stored">Where it is stored</h2>
         <ul>
           <li>Atsuki runs on your computer. Your Google sign-in token, the facts and reminders you ask it to keep, and recent conversation history are stored in a folder on that computer.</li>
-          <li>Emails, events and files are read from Google when needed and are not copied into permanent storage, apart from what appears in the conversation history.</li>
+          <li>Emails, events, files and playlists are read from Google when needed and are not copied into permanent storage, apart from what appears in the conversation history.</li>
+          <li>The YouTube sign-in is kept in its own token, separate from the Calendar and Gmail one.</li>
           <li>Nothing is stored on servers run by the developer. There are none.</li>
         </ul>
 
@@ -61,6 +63,9 @@
         <ul>
           <li><strong>Anthropic.</strong> To write its replies, Atsuki sends your messages and the Google data needed to answer them (for example, today's events or an email you asked about) to Anthropic's Claude API. Anthropic processes this data under its <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>, and does not use it to train its models.</li>
           <li><strong>Google.</strong> If place search is turned on, searches such as "quiet cafe near me" go to the Google Maps Places API.</li>
+          <li><strong>YouTube.</strong> Music searches go to the YouTube Data API, and songs play in YouTube's own embedded player, which works under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+          <li><strong>LRCLIB.</strong> To show lyrics, the title and artist of the song playing (and nothing else) are sent to lrclib.net.</li>
+          <li><strong>Discord.</strong> Only if you turn it on: the name of the song playing is shown on your Discord profile through the Discord app on your computer. Nothing you say to Atsuki is sent.</li>
           <li>No one else. Google user data is not transferred, sold or disclosed to any other party, except where the law requires it.</li>
           <li>No person reads your Google data, except you.</li>
         </ul>
@@ -68,7 +73,7 @@
         <h2 id="keeping-and-deleting-it">Keeping and deleting it</h2>
         <ul>
           <li>Saved facts, reminders and conversation history stay until you erase them. In Atsuki, the <code>/erase</code> command deletes them; deleting Atsuki's data folder removes everything, including the sign-in token.</li>
-          <li>You can remove Atsuki's access to your Google account at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+          <li>You can remove Atsuki's access to your Google account, including YouTube, at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
         </ul>
 
         <h2 id="security">Security</h2>

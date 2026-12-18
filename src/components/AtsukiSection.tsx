@@ -33,7 +33,7 @@ function useSunSpeed() {
 const portrait = `${import.meta.env.BASE_URL}atsuki/portrait.png`;
 const page = `${import.meta.env.BASE_URL}atsuki/`;
 
-const features = ['Asks before it acts', 'Reads pictures', 'Stays on your computer', 'Morning check-ins', 'Measured'];
+const features = ['Asks before it acts', 'Plays your music', 'Writes your files', 'Texts like a person', 'Stays on your computer'];
 
 // What she's built with.
 const stack = ['Claude API', 'Tool use', 'Prompt caching', 'Prompt-injection defenses', 'Code-graded evals'];
@@ -43,7 +43,7 @@ export default function AtsukiSection() {
   return <section id="atsuki" className="atsuki-section field-yandere" aria-labelledby="atsuki-title" data-chapter="Atsuki">
     <header className="atsuki-head">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
-      <p className="atsuki-lead">A personal assistant that reads your calendar, to-dos and email under user control.</p>
+      <p className="atsuki-lead">A yandere secretary that reads your calendar, to-dos and email, plays your music and writes your files, under user control.</p>
     </header>
     <div className="atsuki-copy">
       <div className="atsuki-sun" ref={sunRef}>
