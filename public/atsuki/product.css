@@ -1,0 +1,262 @@
+/* Atsuki's product page: the dark room. One near-black field from top to bottom, and in it
+   lit things: her face, her architecture drawn as strands, her real screens. Light type on
+   dark, one pink accent per screen, the action the only solid light thing. Square corners.
+   Bricolage Grotesque, as in her app. */
+
+:root {
+  color-scheme: dark;
+  --ground: #0e0307;   /* the room; her portraits are drawn on the same black */
+  --raised: #1b0810;   /* one step up: the command field, the calculator */
+  --ink: #ffe9ef;      /* lifted, never pure white */
+  --soft: #cfa3b2;     /* secondary notes only */
+  --accent: #ff86ad;   /* her pink: the action, the selected command */
+  --blood: #e8455f;
+  --gold: #ffd078;
+  --coral: #ff7868;
+  --margin: clamp(20px, 4vw, 56px);
+  --t-word: clamp(36px, 3.6vw, 54px);
+  --t-mid: clamp(26px, 2.6vw, 40px);
+  --t-display: clamp(34px, 4.4vw, 68px);
+  --t-lead: clamp(20px, 1.8vw, 26px);
+  --t-body: 18px;
+  --t-small: 15px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--ground);
+  font: 300 var(--t-body)/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--ground); }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+.small { color: var(--soft); font-size: var(--t-small); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 10; padding: 12px 14px; background: var(--ink); color: var(--ground); font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* The bar: her name small, four plain links. */
+.bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 24px var(--margin);
+}
+.mark { color: var(--ink); font-weight: 500; letter-spacing: 0.5em; text-transform: uppercase; text-decoration: none; font-size: var(--t-small); padding: 10px 0; }
+.bar nav { display: flex; gap: clamp(16px, 2.4vw, 32px); flex-wrap: wrap; }
+.bar nav a { color: var(--ink); text-decoration: none; font-size: var(--t-small); padding: 10px 0; transition: color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .bar nav a:hover { color: var(--accent); } }
+
+/* The hero: her face on the counter, her name wide beneath. */
+main { position: relative; z-index: 1; background: var(--ground); }
+.hero {
+  min-height: 100svh;
+  display: grid; justify-items: center; align-content: center; gap: clamp(22px, 3.4vh, 36px);
+  padding: 96px var(--margin) 72px; text-align: center;
+}
+.hero-face { position: relative; width: clamp(220px, 27vw, 380px); aspect-ratio: 4 / 5; margin: 0; }
+.hero-face img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; transition: opacity 1600ms ease-in-out; }
+.hero-face img.is-on { opacity: 1; }
+.wordmark {
+  width: min(72vw, 1000px); font-size: var(--t-word); font-weight: 300; line-height: 1;
+  letter-spacing: 0.6em; margin-right: -0.6em; text-transform: uppercase; white-space: nowrap;
+}
+.hero-line { max-width: 30ch; margin: 0; font-size: var(--t-lead); line-height: 1.35; }
+.hero-row { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 3.4vw, 48px); flex-wrap: wrap; font-size: var(--t-small); color: var(--soft); }
+.action {
+  display: inline-block; padding: 15px 24px; background: var(--accent); color: var(--ground);
+  font-weight: 600; font-size: var(--t-small); text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.action:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .action:hover { background: var(--ink); } }
+
+/* How she thinks. Live: a tall section whose stage holds still while strands draw.
+   At rest (no script, reduced motion): the steps as a list, the finished drawing beside. */
+.flow { position: relative; }
+.flow-stage { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(80px, 12vh, 140px) var(--margin); }
+.flow-canvas { display: block; width: 100%; height: 100%; }
+.flow-text { grid-column: 1; grid-row: 1; }
+.flow-title { font-size: var(--t-display); margin-bottom: 28px; }
+.flow-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 20px; }
+.flow-steps strong { display: block; font-weight: 400; font-size: var(--t-lead); letter-spacing: -0.02em; }
+.flow-steps span { display: block; max-width: 40ch; }
+.flow-canvas, .flow-labels { grid-column: 2; grid-row: 1; }
+.flow-labels { position: relative; }
+html:not(.js) .flow-canvas, html:not(.js) .flow-labels { display: none; }
+html:not(.js) .flow-text { grid-column: 1 / -1; }
+.flow-stage > .flow-canvas { height: min(62vh, 560px); }
+
+.flow.is-live { height: 520vh; }
+.flow.is-live .flow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; overflow: hidden; }
+.flow.is-live .flow-canvas { position: absolute; inset: 0; height: 100%; }
+.flow.is-live .flow-labels { position: absolute; inset: 0; pointer-events: none; }
+.flow.is-live .flow-text { position: absolute; left: var(--margin); top: 50%; width: min(32vw, 440px); transform: translateY(-50%); }
+.flow.is-live .flow-title { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.02em; color: var(--soft); margin-bottom: 18px; }
+.flow.is-live .flow-steps { display: grid; }
+.flow.is-live .flow-steps li { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out); }
+.flow.is-live .flow-steps li.is-on { opacity: 1; transform: none; }
+.flow.is-live .flow-steps strong { font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.035em; font-weight: 300; margin-bottom: 18px; }
+.flow-count { margin-top: 26px; color: var(--soft); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+
+.flow-label {
+  position: absolute; transform: translate(14px, -50%); white-space: nowrap;
+  font-size: var(--t-small); font-weight: 400; color: var(--ink); opacity: 0;
+  padding: 2px 8px; background: var(--ground); /* a flat scrim: the strands pass under the words */
+  transition: opacity 360ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.flow-label small { display: block; color: var(--soft); font-size: var(--t-small); }
+.flow-label.is-on { opacity: 1; }
+.flow-label.is-dim { opacity: 0.38; }
+.flow-label.left { transform: translate(calc(-100% - 14px), -50%); text-align: right; }
+.flow-label.below { transform: translate(-50%, 22px); text-align: center; }
+
+/* The command menu, scaled up until it is the section. */
+.commands { padding: clamp(120px, 18vh, 220px) var(--margin) clamp(80px, 12vh, 160px); }
+.cmd-q {
+  display: block; width: min(100%, 1100px); height: 1.9em; padding: 0 0.5em;
+  border: 0; border-radius: 0; background: var(--raised); color: var(--ink);
+  font: 300 clamp(26px, 2.8vw, 42px) "Bricolage Grotesque", system-ui, sans-serif;
+  -webkit-appearance: none; appearance: none;
+}
+.cmd-q::placeholder { color: var(--soft); }
+.cmd-q::-webkit-search-cancel-button { filter: invert(1); }
+.cmd-list { margin: 28px 0 0; padding: 0; list-style: none; }
+.cmd-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
+  padding: 6px 0.25em; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.cmd-name { font-size: var(--t-display); line-height: 1.1; letter-spacing: -0.035em; }
+.cmd-list kbd {
+  font: 400 var(--t-small) "Bricolage Grotesque", system-ui, sans-serif; padding: 6px 10px;
+  background: var(--raised); color: var(--ink);
+}
+.cmd-say { grid-column: 1 / -1; display: none; max-width: 56ch; padding: 4px 0 10px; font-size: 17px; font-weight: 400; }
+.cmd-list li[aria-selected="true"] { background: var(--accent); color: var(--ground); }
+.cmd-list li[aria-selected="true"] kbd { background: var(--ground); color: var(--accent); }
+.cmd-list li[aria-selected="true"] .cmd-say { display: block; }
+@media (hover: hover) and (pointer: fine) { .cmd-list li:not([aria-selected="true"]):hover { color: var(--accent); } }
+.cmd-none { margin: 24px 0 0; font-size: var(--t-lead); color: var(--soft); }
+
+/* Exhibits: a screen, lit, with its words beside it. */
+.exhibit {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px);
+  align-items: center; padding: clamp(80px, 12vh, 160px) var(--margin);
+}
+.exhibit.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+.exhibit-shot { margin: 0; }
+.exhibit-shot.narrow { justify-self: end; width: min(100%, 680px); }
+.exhibit-text h2 { font-size: var(--t-display); margin-bottom: 22px; }
+.exhibit-text p { max-width: 44ch; margin: 0 0 16px; }
+.exhibit-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); align-items: start; max-width: 760px; }
+.exhibit-phones img { border-radius: 30px; }
+.exhibit-phones img:last-child { margin-top: clamp(40px, 8vw, 120px); }
+
+/* Measured: figures said quietly, then the month. */
+.measured { padding: clamp(120px, 18vh, 220px) var(--margin) clamp(80px, 12vh, 160px); }
+.measured > h2, .figures { margin-left: clamp(0px, 8vw, 140px); }
+.measured > h2 { font-size: var(--t-display); margin-bottom: 48px; padding-left: calc(160px + 28px); }
+.figures { display: grid; gap: 30px; max-width: 900px; margin-top: 0; margin-bottom: 0; }
+.figures div { display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+.figures dt { text-align: right; font-weight: 400; font-size: var(--t-mid); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.figures dd { margin: 0; max-width: 48ch; }
+.calc {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: center;
+  margin-top: clamp(72px, 10vh, 120px); padding: clamp(28px, 4vw, 56px); background: var(--raised);
+}
+.calc h3 { font-size: var(--t-lead); font-weight: 400; margin-bottom: 18px; }
+.calc-label { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.calc-label output { font-variant-numeric: tabular-nums; font-weight: 500; }
+.calc input[type="range"] { width: 100%; height: 36px; margin: 0 0 8px; accent-color: var(--accent); cursor: pointer; }
+.calc .small { margin: 0; }
+.calc-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.calc-models li { display: grid; gap: 6px; }
+.calc-cost { display: inline-block; font-size: var(--t-display); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; transform-origin: left bottom; transition: transform 200ms var(--ease-out); }
+.calc-models li:first-child .calc-cost { color: var(--accent); }
+.calc-cost.bump { transform: scale(1.05); }
+
+/* Built with: one quiet sentence of names. */
+.built { display: flex; align-items: center; gap: clamp(24px, 4vw, 64px); flex-wrap: wrap; padding: 130px var(--margin); }
+.built-lead { font-size: var(--t-body); font-weight: 400; color: var(--soft); letter-spacing: 0; }
+.built ul { flex: 1; display: flex; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: var(--t-lead); }
+
+/* Questions: the questions large, answers open beside them. */
+.faq { padding: clamp(80px, 12vh, 140px) var(--margin) clamp(120px, 18vh, 220px); }
+.faq-h { font-size: var(--t-mid); color: var(--soft); margin-bottom: 72px; }
+.faq dl { margin: 0; display: grid; gap: clamp(56px, 7vh, 84px); }
+.faq dl div { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 6vw, 120px); align-items: baseline; }
+.faq dt { font-size: var(--t-mid); line-height: 1.12; letter-spacing: -0.03em; }
+.faq dd { margin: 0; max-width: 42ch; }
+
+/* The footer: ground and ink swap, a whole screen, uncovered as the page slides away. */
+.foot {
+  position: sticky; bottom: 0; z-index: 0; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto auto;
+  padding: 40px var(--margin) 22px; background: var(--ink); color: var(--ground);
+}
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; font-size: var(--t-small); }
+.foot-cols div { display: grid; align-content: start; gap: 6px; }
+.foot-cols p { margin: 0 0 4px; font-weight: 600; }
+.foot-cols a, .foot-cols span { color: #5a2335; text-decoration: none; padding: 4px 0; }
+.foot-cols a:hover { color: var(--ground); text-decoration: underline; }
+.foot-word { grid-row: 3; width: 100%; height: auto; }
+.foot-word text { fill: var(--ground); font: 300 150px "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: 0.02em; }
+.foot-legal { grid-row: 4; margin: 20px 0 0; font-size: var(--t-small); color: #5a2335; }
+
+/* Entrances: a section's parts rise in turn as it arrives, once. */
+.js .rise > * { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out); }
+.js .rise.in > * { opacity: 1; transform: none; }
+.js .rise.in > :nth-child(2) { transition-delay: 80ms; }
+.js .rise.in > :nth-child(3) { transition-delay: 160ms; }
+.js .rise.in > :nth-child(n+4) { transition-delay: 240ms; }
+
+@media (max-width: 900px) {
+  .exhibit, .exhibit.flip, .calc { grid-template-columns: minmax(0, 1fr); }
+  .exhibit-shot.narrow { justify-self: start; }
+  .faq dl div { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .measured > h2, .figures { margin-left: 0; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .flow-stage { grid-template-columns: minmax(0, 1fr); }
+  .flow-canvas, .flow-labels { grid-column: 1; grid-row: 2; }
+  .flow.is-live .flow-text { left: var(--margin); right: var(--margin); top: 13svh; width: auto; transform: none; }
+  .flow.is-live .flow-steps strong { font-size: clamp(30px, 8vw, 40px); margin-bottom: 10px; }
+  .flow.is-live .flow-steps span { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .bar { padding-top: 14px; padding-bottom: 14px; }
+  .bar nav { gap: 18px; }
+  .bar nav a:nth-child(2), .bar nav a:nth-child(3) { display: none; }
+  .hero { padding-top: 76px; gap: 20px; }
+  .wordmark { width: auto; letter-spacing: 0.42em; margin-right: -0.42em; }
+  .hero-face { width: 52vw; }
+  .hero-line { font-size: 22px; }
+  .hero-row { flex-direction: column; gap: 14px; }
+  .hero-row .action { order: -1; width: 100%; }
+  .cmd-q { height: 56px; font-size: 20px; }
+  .cmd-name { font-size: 8.5vw; }
+  .cmd-list kbd { display: none; }
+  .cmd-say { font-size: 16px; }
+  .measured > h2 { padding-left: calc(88px + 16px); }
+  .figures div { grid-template-columns: 88px minmax(0, 1fr); column-gap: 16px; }
+  .calc-models { grid-template-columns: minmax(0, 1fr); }
+  .calc-models { gap: 10px; }
+  .calc-models li { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .built { padding: 72px var(--margin); }
+  .built ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-face img { transition: none; }
+  .js .rise > * { opacity: 1; transform: none; transition: none; }
+  .calc-cost, .action { transition: none; }
+  .calc-cost.bump, .action:active { transform: none; }
+}

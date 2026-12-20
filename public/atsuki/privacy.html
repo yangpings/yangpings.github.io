@@ -26,7 +26,7 @@
       <div class="docs wrap">
       <article class="doc" aria-labelledby="title">
         <h1 id="title">Privacy policy</h1>
-        <p class="meta">How Atsuki, a personal assistant, handles Google data. Effective December 19, 2026.</p>
+        <p class="meta">How Atsuki, a personal assistant, handles Google data. Effective December 20, 2026.</p>
         <div class="summary">
           <p>Atsuki is personal software that runs on its user's own computer. It reads Google data only to help that user, keeps it on that computer, never sells it, and changes the user's calendar or tasks only after they approve each change.</p>
         </div>
@@ -67,6 +67,9 @@
           <li><strong>YouTube.</strong> Music searches go to the YouTube Data API, and songs play in YouTube's own embedded player, which works under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
           <li><strong>LRCLIB.</strong> To show lyrics, the title and artist of the song playing (and nothing else) are sent to lrclib.net.</li>
           <li><strong>Discord.</strong> Only if you turn it on: the name of the song playing is shown on your Discord profile through the Discord app on your computer. Nothing you say to Atsuki is sent.</li>
+          <li><strong>Tailscale.</strong> Only if you turn on phone access: your own phone reaches Atsuki on your computer through Tailscale, a private network between your own devices. The connection is encrypted from the phone to the computer; Tailscale doesn't see what's said.</li>
+          <li><strong>Apple's push service.</strong> Only if you turn on notifications on your iPhone: when a reminder or message arrives while the app is closed, its text is encrypted on your computer so that only your phone can read it, then sent through Apple's push service to the phone. Apple carries the encrypted message but can't read it.</li>
+          <li><strong>YouTube Music app.</strong> On your phone, songs you play open in the YouTube Music app, which works under Google's privacy policy.</li>
           <li>No one else. Google user data is not transferred, sold or disclosed to any other party, except where the law requires it.</li>
           <li>No person reads your Google data, except you.</li>
         </ul>
@@ -78,7 +81,7 @@
         </ul>
 
         <h2 id="security">Security</h2>
-        <p>Atsuki listens only on its own computer and requires a new secret key each time it runs, so other devices and websites can't reach it. Data sent to Google and Anthropic travels over encrypted connections. The local data folder is not encrypted, so anyone with access to the computer could read it.</p>
+        <p>Atsuki listens only on its own computer and requires a new secret key each time it runs, so other devices and websites can't reach it. If you turn on phone access, a phone can reach it only through your own Tailscale network and only after you pair it with a one-time code shown on the computer; each paired phone gets its own long random token, only a hash of it is kept, and removing the phone in Atsuki stops it from connecting. A phone can't quit Atsuki, change phone access, or open folders on the computer. Data sent to Google and Anthropic travels over encrypted connections. The local data folder is not encrypted, so anyone with access to the computer could read it.</p>
 
         <h2 id="children">Children</h2>
         <p>Atsuki is not intended for children under 13 and is not offered to anyone but its owner.</p>
