@@ -28,7 +28,7 @@
     const text = flow.querySelector(".flow-text");
     const layer = flow.querySelector(".flow-labels");
     const her = new Image();
-    her.src = "shots/her-idle.png";
+    her.src = "portrait.png"; // her pixel portrait, from one of Eric's illustrations
     her.onload = () => draw(performance.now());
 
     // What she reaches for, by step. Colours are her app's: pink, coral, gold, blood, ink.
@@ -97,9 +97,9 @@
         el.style.textAlign = geo.phone ? "left" : "center";
         el.querySelector("small")?.toggleAttribute("hidden", geo.phone);
       });
-      herLabel.style.left = `${geo.node.x}px`; herLabel.style.top = `${geo.node.y + 30}px`;
+      herLabel.style.left = `${geo.node.x}px`; herLabel.style.top = `${geo.node.y + (geo.phone ? 46 : 56)}px`;
       if (geo.out) { outLabel.style.left = `${geo.out.x}px`; outLabel.style.top = `${geo.out.y + 8}px`; }
-      else { outLabel.style.left = `${geo.node.x}px`; outLabel.style.top = `${geo.node.y + 58}px`; }
+      else { outLabel.style.left = `${geo.node.x}px`; outLabel.style.top = `${geo.node.y + 78}px`; }
       outLabel.querySelector("small").toggleAttribute("hidden", geo.phone);
     }
 
@@ -166,10 +166,10 @@
       // Her, where everything meets.
       if (grown(0) > 0.9 && her.complete && her.naturalWidth) {
         ctx.imageSmoothingEnabled = false;
-        const w = 48, h = 60;
+        const w = geo.phone ? 64 : 84, h = w;
         ctx.fillStyle = "#0e0307";
-        ctx.fillRect(geo.node.x - w / 2, geo.node.y - h / 2 - 6, w, h);
-        ctx.drawImage(her, 60, 60, 360, 450, geo.node.x - w / 2, geo.node.y - h / 2 - 6, w, h);
+        ctx.fillRect(geo.node.x - w / 2, geo.node.y - h / 2, w, h);
+        ctx.drawImage(her, 100, 90, 380, 380, geo.node.x - w / 2, geo.node.y - h / 2, w, h);
       }
       herLabel.classList.toggle("is-on", grown(0) > 0.9);
 
