@@ -8,7 +8,7 @@
     <link rel="icon" type="image/webp" href="../images/optimized/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Geist:wght@300..600&display=swap" />
     <link rel="stylesheet" href="product.css" />
     <meta name="description" content="Atsuki is a yandere AI secretary on a video call. She runs one person's Google Calendar, Tasks, Gmail and Drive, plays their music and writes their files from their computer and iPhone, asks before every change, and is measured with 41 graded questions and a trace of every reply." />
     <title>Atsuki: a yandere AI secretary</title>
@@ -26,20 +26,21 @@
     </header>
 
     <main id="content">
-      <!-- The counter: her 3D self, lit, glancing around as the frames crossfade; her name wide beneath. -->
+      <!-- Her, live: the 3D call recorded from the app, edge to edge; her name across the floor of her room. -->
       <section class="hero" aria-labelledby="title">
-        <figure class="hero-face">
-          <img class="is-on" src="shots/her3d-0.jpg" width="596" height="745" alt="Atsuki's 3D self on her video call: a dark bob fading to red, red eyes, a brown sailor uniform, in a neon room" />
-          <img src="shots/her3d-1.jpg" width="596" height="745" alt="" loading="lazy" />
-          <img src="shots/her3d-2.jpg" width="596" height="745" alt="" loading="lazy" />
-          <img src="shots/her3d-3.jpg" width="596" height="745" alt="" loading="lazy" />
-        </figure>
+        <div class="hero-film">
+          <video autoplay muted loop playsinline preload="auto" poster="shots/her-poster.jpg" width="1600" height="900" aria-hidden="true">
+            <source src="shots/her.webm" type="video/webm" />
+          </video>
+        </div>
         <h1 id="title" class="wordmark">Atsuki</h1>
-        <p class="hero-line">A yandere secretary for your calendar, email, music and files, who asks before she touches anything.</p>
-        <div class="hero-row">
-          <span>41 of 41 graded questions</span>
-          <a class="action" href="#flow-h">See how she thinks</a>
-          <span>From $0.0006 a reply</span>
+        <div class="hero-copy">
+          <p class="hero-line">A yandere secretary for your calendar, email, music and files, who asks before she touches anything.</p>
+          <div class="hero-row">
+            <a class="action" href="#flow-h">See how she thinks</a>
+            <span>41 of 41 graded questions</span>
+            <span>From $0.0006 a reply</span>
+          </div>
         </div>
       </section>
 
@@ -145,10 +146,12 @@
       </section>
 
       <section class="built" aria-labelledby="built-h">
-        <h2 id="built-h" class="built-lead">Built with</h2>
-        <ul>
-          <li>Claude API</li><li>three.js and VRM</li><li>aiohttp</li><li>Tailscale</li><li>Web Push</li><li>BM25</li>
-        </ul>
+        <h2 id="built-h" class="sr-only">Built with</h2>
+        <div class="ticker">
+          <ul class="ticker-row">
+            <li class="ticker-lead" aria-hidden="true">Built with</li><li>Claude API</li><li>Tool use</li><li>three.js and VRM</li><li>aiohttp</li><li>Tailscale</li><li>Web Push</li><li>BM25 retrieval</li><li>LLM judge</li><li>Prompt caching</li><li>Google APIs</li>
+          </ul>
+        </div>
       </section>
 
       <!-- Questions: all open, the questions large, the answers beside them. -->
@@ -172,7 +175,7 @@
         <div><p>Inside</p><span>Claude API</span><span>three.js and VRM</span></div>
         <div><p>Reach me</p><a href="https://github.com/yangpings">On GitHub</a></div>
       </div>
-      <svg class="foot-word" viewBox="0 0 1000 170" role="img" aria-label="Atsuki"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">ATSUKI</text></svg>
+      <p class="foot-word" aria-hidden="true">Atsuki</p>
       <p class="foot-legal">© 2026 Eric Yang. A personal project, not a service.</p>
     </footer>
     <script src="product.js" defer></script>
