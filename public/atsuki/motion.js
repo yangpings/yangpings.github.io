@@ -1,0 +1,110 @@
+// The page's motion, in the same hand as Eric's own site (src/useGsapMotion.ts there): GSAP with
+// ScrollTrigger and SplitText, the same eases and timings. "How she thinks" keeps its own canvas.
+// Nothing runs for reduced motion or if GSAP didn't load, and elements are only hidden by this
+// script, so the page reads whole without it.
+(() => {
+  const { gsap, ScrollTrigger, SplitText } = window;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const figures = document.querySelector(".figures");
+  if (!gsap || !ScrollTrigger || reduce) {
+    figures?.querySelectorAll("div").forEach((row) => { row.dataset.lit = "true"; });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  const root = document.documentElement;
+  root.classList.add("has-motion");
+
+  // Scroll progress bar.
+  gsap.fromTo(".scroll-progress", { scaleX: 0 }, {
+    scaleX: 1, ease: "none",
+    scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true },
+  });
+
+  // Opening: her film opens like a curtain, the giant name rises, the rest follows beneath it.
+  const heroBits = ".hero-line, .hero-row > *";
+  gsap.set(heroBits, { opacity: 0 });
+  gsap.set(".wordmark", { opacity: 0 });
+  document.fonts.ready.then(() => {
+    gsap.fromTo(".hero-film", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath" });
+    gsap.fromTo(".wordmark", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: "expo.out", delay: 0.15 });
+    gsap.to(heroBits, { opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.4 });
+    gsap.fromTo(heroBits, { y: 20 }, { y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 0.4, clearProps: "transform" });
+  });
+
+  // Signature move: as the opening scrolls away the name sinks a little and her film dims.
+  const heroExit = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
+  gsap.to(".wordmark", { scale: 0.93, yPercent: 12, transformOrigin: "left bottom", ease: "none", scrollTrigger: heroExit });
+  gsap.to(".hero-film video", { yPercent: 6, scale: 1.05, ease: "none", scrollTrigger: heroExit });
+  gsap.fromTo(".hero-film", { "--dim": 0 }, { "--dim": 0.4, ease: "none", scrollTrigger: heroExit });
+
+  // The footer name grows into place as the page ends.
+  gsap.fromTo(".foot-word", { scale: 0.92, transformOrigin: "left bottom" }, {
+    scale: 1, ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true },
+  });
+
+  // Beside each of her screens, the paragraph's words light up as it is read.
+  document.querySelectorAll(".exhibit-text p:not(.small)").forEach((p) => {
+    const split = SplitText.create(p, { type: "words" });
+    gsap.fromTo(split.words, { opacity: 0.16 }, {
+      opacity: 1, ease: "none", stagger: 0.05,
+      scrollTrigger: { trigger: p, start: "top 82%", end: "bottom 45%", scrub: true },
+    });
+  });
+
+  // Blocks rise in, batched so neighbours arriving together stagger.
+  const risers = gsap.utils.toArray(".exhibit-shot, .exhibit-phones, .exhibit-text h2, .exhibit-text .small, .measured > h2, .calc, .cmd-q");
+  gsap.set(risers, { opacity: 0, y: 28 });
+  ScrollTrigger.batch(risers, {
+    start: "top 90%", once: true,
+    onEnter: (targets) => gsap.to(targets, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true, clearProps: "transform" }),
+  });
+  // Keyboard users who tab into a block before it has risen see it at once.
+  document.addEventListener("focusin", (event) => {
+    if (!event.target.matches?.(":focus-visible")) return;
+    const block = risers.find((el) => el.contains(event.target));
+    if (block) gsap.set(block, { opacity: 1, y: 0, clearProps: "transform" });
+  });
+
+  // Her commands: each row rises into place one after another, like type being set.
+  gsap.from(".cmd-list li", {
+    yPercent: 60, opacity: 0, duration: 0.6, ease: "power3.out", stagger: 0.05, clearProps: "transform,opacity",
+    scrollTrigger: { trigger: ".cmd-list", start: "top 80%", once: true },
+  });
+
+  // Measured: a shooting star runs down the line between the figures and their sentences as it
+  // scrolls past (--line, 0 to 1). Each figure it passes lights up, solid gold, with a short pop.
+  if (figures) {
+    const rows = [...figures.querySelectorAll(":scope > div")];
+    const light = (progress) => {
+      const head = progress * figures.offsetHeight;
+      rows.forEach((row) => {
+        const lit = row.offsetTop + 24 <= head;
+        if (lit === (row.dataset.lit === "true")) return;
+        row.dataset.lit = String(lit);
+        if (lit) gsap.fromTo(row.querySelector("dt"), { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "back.out(3)", transformOrigin: "right center" });
+      });
+    };
+    gsap.fromTo(figures, { "--line": 0 }, {
+      "--line": 1, ease: "none",
+      scrollTrigger: { trigger: figures, start: "top 75%", end: "bottom 65%", scrub: 0.6, onUpdate: (self) => light(self.progress), onRefresh: (self) => light(self.progress) },
+    });
+  }
+
+  // Cards: a soft spotlight follows the pointer.
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".qa, .calc, .exhibit-shot").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${e.clientX - r.left}px`);
+        card.style.setProperty("--spot-y", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  // Late fonts and images change the page's height: re-measure every trigger when that happens.
+  let refreshTimer = 0;
+  new ResizeObserver(() => {
+    window.clearTimeout(refreshTimer);
+    refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+  }).observe(document.querySelector("main"));
+})();

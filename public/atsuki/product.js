@@ -2,16 +2,6 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Her name: the letters rise in, one after another ---------- */
-  (() => {
-    const mark = document.querySelector(".wordmark");
-    if (!mark || reduce) return;
-    const word = mark.textContent;
-    mark.setAttribute("aria-label", word);
-    mark.innerHTML = [...word].map((ch, i) => `<span aria-hidden="true" style="animation-delay:${80 + i * 45}ms">${ch}</span>`).join("");
-    mark.classList.add("is-split");
-  })();
-
   /* ---------- Her, live: the clip plays only while it's in view, never under reduced motion ---------- */
   (() => {
     const clips = [...document.querySelectorAll("video[autoplay]")];
@@ -343,52 +333,4 @@
     show();
   })();
 
-  /* ---------- Built with: the names run past, end to end ---------- */
-  (() => {
-    const ticker = document.querySelector(".ticker");
-    const row = ticker?.querySelector(".ticker-row");
-    if (!row || reduce) return;
-    // a second copy right behind the first, so the loop has no seam
-    [...row.children].forEach((li) => { const copy = li.cloneNode(true); copy.setAttribute("aria-hidden", "true"); row.append(copy); });
-    ticker.classList.add("is-running");
-  })();
-
-  /* ---------- The figures count up when they arrive ---------- */
-  (() => {
-    const figs = [...document.querySelectorAll(".figures dt")];
-    if (reduce || !("IntersectionObserver" in window)) return;
-    const run = (el) => {
-      const final = el.textContent;
-      const m = final.match(/[\d.]+/);
-      if (!m) return;
-      const target = parseFloat(m[0]);
-      const decimals = (m[0].split(".")[1] || "").length;
-      const start = performance.now();
-      const tick = (now) => {
-        const k = Math.min(1, (now - start) / 1100);
-        const v = target * (1 - Math.pow(1 - k, 3));
-        el.textContent = final.replace(m[0], v.toFixed(decimals));
-        if (k < 1) requestAnimationFrame(tick); else el.textContent = final;
-      };
-      requestAnimationFrame(tick);
-    };
-    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { run(entry.target); seen.unobserve(entry.target); }
-    }), { rootMargin: "0px 0px -15% 0px" });
-    figs.forEach((el) => seen.observe(el));
-  })();
-
-  /* ---------- Entrances: each section's parts rise in turn; pictures open from a slit ---------- */
-  (() => {
-    const parts = document.querySelectorAll(".exhibit-text, .cmd-list");
-    const pictures = document.querySelectorAll(".exhibit-shot, .exhibit-phones");
-    parts.forEach((el) => el.classList.add("rise"));
-    pictures.forEach((el) => el.classList.add("reveal"));
-    const all = [...parts, ...pictures];
-    if (reduce || !("IntersectionObserver" in window)) { all.forEach((el) => el.classList.add("in")); return; }
-    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
-    }), { rootMargin: "0px 0px -8% 0px" });
-    all.forEach((el) => seen.observe(el));
-  })();
 })();
