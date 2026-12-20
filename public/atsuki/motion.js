@@ -37,11 +37,6 @@
   gsap.to(".hero-film video", { yPercent: 6, scale: 1.05, ease: "none", scrollTrigger: heroExit });
   gsap.fromTo(".hero-film", { "--dim": 0 }, { "--dim": 0.4, ease: "none", scrollTrigger: heroExit });
 
-  // The footer name grows into place as the page ends.
-  gsap.fromTo(".foot-word", { scale: 0.92, transformOrigin: "left bottom" }, {
-    scale: 1, ease: "none", scrollTrigger: { trigger: ".foot", start: "top bottom", end: "bottom bottom", scrub: true },
-  });
-
   // Beside each of her screens, the paragraph's words light up as it is read.
   document.querySelectorAll(".exhibit-text p:not(.small)").forEach((p) => {
     const split = SplitText.create(p, { type: "words" });

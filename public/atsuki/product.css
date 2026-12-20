@@ -62,23 +62,28 @@ h1, h2, h3 { margin: 0; font-family: var(--serif); font-variation-settings: var(
 
 /* The hero: her, live and edge to edge; her name straddles the floor of her room. */
 main { position: relative; z-index: 1; background: var(--ground); }
-.hero { position: relative; padding-bottom: clamp(48px, 8vh, 96px); view-timeline-name: --hero; }
-.hero-film { position: relative; height: calc(100svh - clamp(230px, 30vh, 290px)); min-height: 440px; overflow: hidden; background: #1a0710; }
-.hero-film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.hero-film::after { content: ""; position: absolute; inset: 0; background: var(--ground); opacity: var(--dim, 0); pointer-events: none; }
+.hero {
+  position: relative; min-height: 100svh; display: grid; align-content: end; overflow: hidden;
+  padding: 120px var(--margin) clamp(40px, 7vh, 80px);
+}
+.hero-film { position: absolute; inset: 0; z-index: 0; background: #1a0710; }
+.hero-film video { position: relative; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* A scrim from the left and the floor, so the words read over her room; it also dims as you leave. */
+.hero-film::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #0e0307e6 0%, #0e0307a6 34%, #0e030700 62%),
+              linear-gradient(0deg, #0e0307d9 0%, #0e030700 46%); } /* taste-skill-ignore: a scrim under words on footage */
+.hero-film::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--ground); opacity: var(--dim, 0); pointer-events: none; }
 .wordmark {
-  position: relative; z-index: 1; margin: -0.42em 0 0; padding: 0 var(--margin);
-  font-family: var(--serif); font-variation-settings: var(--soft-serif); font-style: italic; font-weight: 600; font-size: clamp(96px, 17vw, 300px);
-  line-height: 0.82; letter-spacing: -0.035em; white-space: nowrap; margin-left: -0.04em;
+  position: relative; z-index: 1; margin: 0 0 0 -0.04em;
+  font-family: var(--serif); font-variation-settings: var(--soft-serif); font-style: italic; font-weight: 600;
+  font-size: clamp(88px, 13vw, 220px); line-height: 0.86; letter-spacing: -0.035em; white-space: nowrap;
 }
-.wordmark span { display: inline-block; height: 0.82em; line-height: 0.82; vertical-align: top; }
+.wordmark span { display: inline-block; height: 0.86em; line-height: 0.86; vertical-align: top; }
 .hero-copy {
-  position: relative; z-index: 2; /* above the name's tall italic letters */
-  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(24px, 5vw, 80px);
-  align-items: end; padding: clamp(24px, 4vh, 40px) var(--margin) 0;
+  position: relative; z-index: 2; display: grid; gap: 22px; max-width: 620px; padding-top: clamp(18px, 3vh, 30px);
 }
-.hero-line { max-width: 34ch; margin: 0; font-size: var(--t-lead); line-height: 1.35; font-weight: 600; }
-.hero-row { display: flex; align-items: center; justify-content: flex-end; gap: 16px clamp(20px, 3vw, 40px); flex-wrap: wrap; font-size: var(--t-small); color: var(--soft); }
+.hero-line { max-width: 32ch; margin: 0; font-size: var(--t-lead); line-height: 1.35; font-weight: 600; }
+.hero-row { display: flex; align-items: center; justify-content: flex-start; gap: 16px clamp(20px, 3vw, 40px); flex-wrap: wrap; font-size: var(--t-small); color: var(--soft); }
 .action {
   display: inline-block; padding: 15px 24px; background: var(--accent); color: var(--ground);
   font-weight: 600; font-size: var(--t-small); text-decoration: none;
@@ -238,9 +243,9 @@ html:not(.js) .flow-text { grid-column: 1 / -1; }
 @media (hover: hover) and (pointer: fine) { .qa summary:hover .qa-q { color: var(--accent); } }
 .qa summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-/* The footer: ground and ink swap, a whole screen, uncovered as the page slides away. */
+/* The footer: ground and ink swap. */
 .foot {
-  display: grid; grid-template-rows: auto clamp(48px, 10vh, 120px) auto auto;
+  display: grid; grid-template-rows: auto auto; gap: clamp(48px, 8vh, 96px);
   padding: 40px var(--margin) 22px; background: var(--ink); color: var(--ground); overflow: hidden;
 }
 .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; font-size: var(--t-small); }
@@ -248,12 +253,7 @@ html:not(.js) .flow-text { grid-column: 1 / -1; }
 .foot-cols p { margin: 0 0 4px; font-weight: 600; }
 .foot-cols a, .foot-cols span { color: #5a2335; text-decoration: none; padding: 4px 0; }
 .foot-cols a:hover { color: var(--ground); text-decoration: underline; }
-.foot-word {
-  grid-row: 3; margin: 0; font-family: var(--serif); font-variation-settings: var(--soft-serif); font-style: italic; font-weight: 600;
-  font-size: 43vw; line-height: 0.78; letter-spacing: -0.035em; white-space: nowrap; color: var(--ground);
-  padding-left: 0.05em; /* the italic A leans left of its box; keep it inside the margin */
-}
-.foot-legal { grid-row: 4; margin: 20px 0 0; font-size: var(--t-small); color: #5a2335; }
+.foot-legal { margin: 0; font-size: var(--t-small); color: #5a2335; }
 
 
 
@@ -272,10 +272,8 @@ html:not(.js) .flow-text { grid-column: 1 / -1; }
   .bar { padding-top: 14px; padding-bottom: 14px; }
   .bar nav { gap: 18px; }
   .bar nav a:nth-child(2), .bar nav a:nth-child(3) { display: none; }
-  .hero-film { height: 60svh; min-height: 360px; }
-  .hero-film video { object-position: 50% 22%; }
-  .wordmark { font-size: 30vw; }
-  .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .hero-film video { object-position: 50% 24%; }
+  .wordmark { font-size: 26vw; }
   .hero-row { justify-content: flex-start; }
   .hero-row .action { width: 100%; text-align: center; }
   .cmd-q { height: 56px; font-size: 20px; }
