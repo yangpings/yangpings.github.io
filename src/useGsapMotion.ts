@@ -126,6 +126,29 @@ export default function useGsapMotion() {
       .from('.skills-group h3, .skills-intro', { opacity: 0, duration: .5 }, 0)
       .from('.skills-group li', { yPercent: 60, opacity: 0, duration: .6, ease: 'power3.out', stagger: .05, clearProps: 'transform,opacity' }, .1);
 
+    // Atsuki: her name rises letter by letter, the lead lights up as it is read, the sun's rays grow out of the
+    // disc as it pops in, and her call window opens like a curtain with the badge tipping in last. The film
+    // inside drifts against the scroll.
+    const atsukiName = SplitText.create('#atsuki-title', { type: 'chars' });
+    gsap.timeline({ scrollTrigger: { trigger: '#atsuki', start: 'top 75%', once: true } })
+      .from(atsukiName.chars, { yPercent: 80, opacity: 0, duration: .7, ease: 'expo.out', stagger: .045 }, 0)
+      .from('.atsuki-try', { scale: .6, opacity: 0, duration: .9, ease: 'back.out(2.2)' }, .2)
+      .from('.atsuki-ray', { scaleX: 0, transformOrigin: 'left center', duration: .6, ease: 'power3.out', stagger: .07 }, .45)
+      .from('.atsuki-ray-tip', { opacity: 0, duration: .5, stagger: .07 }, .6)
+      .fromTo('.atsuki-call-frame', { clipPath: 'inset(100% 0 0 0 round 28px)' }, { clipPath: 'inset(0% 0 0 0 round 28px)', duration: 1.2, ease: 'expo.inOut' }, .25)
+      .from('.atsuki-badge', { y: 40, rotate: -24, scale: .8, opacity: 0, duration: .8, ease: 'back.out(2)', clearProps: 'transform,opacity,rotate,scale' }, 1.05)
+      .from('.atsuki-call figcaption', { opacity: 0, y: 12, duration: .5, ease: 'power3.out' }, 1.2)
+      .from('.atsuki-built', { opacity: 0, y: 28, duration: .8, ease: 'power3.out' }, .9);
+    const atsukiLead = SplitText.create('.atsuki-lead', { type: 'words' });
+    gsap.fromTo(atsukiLead.words, { opacity: .2 }, {
+      opacity: 1, ease: 'none', stagger: .05,
+      scrollTrigger: { trigger: '.atsuki-lead', start: 'top 85%', end: 'bottom 50%', scrub: true },
+    });
+    gsap.fromTo('.atsuki-call-frame video', { yPercent: -5 }, {
+      yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: '.atsuki-call', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+
     // Shooting star: a glowing head with a fading tail travels down each ledger as it scrolls past
     // (--line, 0 to 1). Each year it passes lights up, solid gold, with a short flash.
     gsap.utils.toArray<HTMLElement>('.ledger').forEach(line => {

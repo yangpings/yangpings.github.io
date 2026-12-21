@@ -25,12 +25,15 @@ function useSunSpeed() {
 }
 
 // Atsuki: her own chapter, on a yandere field (near-black blood red, pink rays). On the left, a sun: "Try Atsuki" is the disc in the
-// middle and her features are five rays that turn slowly around it (the labels stay upright).
-// Title and one-line description run across the top; the portrait sits on the right on a
-// burgundy panel, a little lower; "Built with" runs underneath both.
+// middle, with a slow ping around it, and her features are five rays that turn slowly around it (the labels stay upright).
+// On the right, her call window: the recording of her live 3D self from her page, cropped to her, with the pixel
+// portrait as the caller badge in its corner. "Built with" drifts underneath, in the hand of the hero's drift.
+// The film plays only while on screen, and holds still for reduced motion or the site's pause switch.
 // The button opens her page in public/atsuki/, which links the privacy policy and terms for
 // Google's sign-in screen.
 const portrait = `${import.meta.env.BASE_URL}atsuki/portrait.png`;
+const film = `${import.meta.env.BASE_URL}atsuki/shots/her.webm`;
+const poster = `${import.meta.env.BASE_URL}atsuki/shots/her-poster.jpg`;
 const page = `${import.meta.env.BASE_URL}atsuki/`;
 
 const features = ['Asks before it acts', 'Video-calls you', 'Remembers months back', 'Follows you to your iPhone', 'Measured, not guessed'];
@@ -38,8 +41,25 @@ const features = ['Asks before it acts', 'Video-calls you', 'Remembers months ba
 // What she's built with.
 const stack = ['Claude API', 'Tool use', 'Evals + LLM judge', 'BM25 retrieval', 'Web Push', 'three.js + VRM'];
 
-export default function AtsukiSection() {
+function useFilm(paused: boolean) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const still = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { video.pause(); return; }
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
+    }, { threshold: .15 });
+    watch.observe(video);
+    return () => watch.disconnect();
+  }, [paused]);
+  return ref;
+}
+
+export default function AtsukiSection({ paused = false }: { paused?: boolean }) {
   const sunRef = useSunSpeed();
+  const filmRef = useFilm(paused);
   return <section id="atsuki" className="atsuki-section field-yandere" aria-labelledby="atsuki-title" data-chapter="Atsuki">
     <header className="atsuki-head">
       <h2 id="atsuki-title" className="code-title">Atsuki</h2>
@@ -53,16 +73,29 @@ export default function AtsukiSection() {
             <span className="atsuki-ray-tip"><strong>{feature}</strong></span>
           </li>)}
         </ul>
+        <span className="atsuki-ping" aria-hidden="true"/>
+        <span className="atsuki-ping is-late" aria-hidden="true"/>
         <a className="atsuki-try" href={page}>Try Atsuki</a>
       </div>
     </div>
-    <figure className="atsuki-portrait">
-      <img src={portrait} width="570" height="640" loading="lazy"
+    <figure className="atsuki-call">
+      <a className="atsuki-call-frame" href={page} tabIndex={-1} aria-hidden="true">
+        <video ref={filmRef} muted loop playsInline preload="metadata" poster={poster} width="1600" height="900">
+          <source src={film} type="video/webm"/>
+        </video>
+      </a>
+      <img className="atsuki-badge" src={portrait} width="570" height="640" loading="lazy"
         alt="Pixel-art portrait of Atsuki: a dark bob, red eyes, and a bloody knife"/>
+      <figcaption>Her live 3D self</figcaption>
     </figure>
     <div className="atsuki-built">
       <h3 className="atsuki-stack-title">Built with</h3>
-      <ul className="atsuki-stack">{stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+      <ul className="sr-only">{stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+      <div className="atsuki-drift" aria-hidden="true">
+        {[{ speed: 46 }, { speed: 58, reverse: true }].map((row, i) => <div key={i} className={`atsuki-drift-row${row.reverse ? ' is-reverse' : ''}`} style={{ animationDuration: `${row.speed}s` }}>
+          {[0, 1].map(copy => <span key={copy} className="drift-set">{(row.reverse ? [...stack].reverse() : stack).map(tool => <span key={tool} className="atsuki-drift-word">{tool}</span>)}</span>)}
+        </div>)}
+      </div>
     </div>
   </section>;
 }

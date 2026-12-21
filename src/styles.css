@@ -2538,7 +2538,7 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .dial-section .dial-planet { inset: 0 auto 0 0; width: calc(100% + var(--bleed, 0px)); }
 
 /* Atsuki: her own yandere chapter, near-black blood red with a pink edge. A sun on the left (Try Atsuki is the disc, the features are
-   rays that turn slowly, labels kept upright), her pixel portrait on a plain burgundy panel. */
+   rays that turn slowly, labels kept upright), her 3D call window with the pixel portrait as its badge on the right. */
 .atsuki-section { --y-ink: #ffe4ec; --y-pink: #ff86ad; --y-muted: #e0a5b8; --y-blood: #b3122f; color: var(--y-ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px var(--gutter); align-items: center; }
 .atsuki-head { grid-column: 1 / -1; }
 .atsuki-head .code-title { margin: 0 0 12px; color: var(--y-ink); }
@@ -2555,14 +2555,39 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .atsuki-try:hover { scale: 1.06; box-shadow: 0 0 0 10px var(--y-pink), 0 0 80px #d1173aee; }
 .atsuki-try:focus-visible { outline: 3px solid var(--y-ink); outline-offset: 14px; }
 @media (prefers-reduced-motion: reduce) { .atsuki-rays, .atsuki-ray-tip strong { animation: none; } .atsuki-try { transition: none; } .atsuki-try:hover { scale: none; } }
-.atsuki-stack-title { margin: 0 0 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--y-pink); }
-.atsuki-built { grid-column: 1 / -1; }
-.atsuki-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
-.atsuki-stack li { font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -.01em; font-weight: 700; color: var(--y-ink); }
-.atsuki-portrait { margin: 0; max-width: 420px; justify-self: center; }
-.atsuki-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--ground); }
+/* The ping: two rings that leave the disc and fade, one after the other, as if she is calling. */
+.atsuki-ping { position: absolute; left: 50%; top: 50%; width: 30cqi; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--y-pink); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .atsuki-ping { animation: atsuki-ping 3.2s cubic-bezier(.23, 1, .32, 1) infinite; }
+  .atsuki-ping.is-late { animation-delay: 1.6s; }
+}
+@keyframes atsuki-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* Her call window: the 3D recording cropped to her, a pink frame, the pixel portrait as the caller badge. */
+.atsuki-call { position: relative; margin: 0; width: min(100%, 480px); justify-self: center; }
+.atsuki-call-frame { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: #1b0810; box-shadow: 0 0 0 2px #ff86ad66, 0 30px 80px -20px #b3122f99; clip-path: inset(0 round 28px); }
+.atsuki-call-frame video { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transition: scale .6s cubic-bezier(.23, 1, .32, 1); }
+.atsuki-call-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #12040acc, transparent 34%); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .atsuki-section:has(.atsuki-call-frame:hover, .atsuki-try:hover) .atsuki-call-frame video { scale: 1.04; } }
+.atsuki-badge { position: absolute; left: -28px; bottom: 44px; width: clamp(92px, 9vw, 128px); height: auto; aspect-ratio: 570 / 640; object-fit: cover; image-rendering: pixelated; border-radius: 18px; background: var(--ground); box-shadow: 0 0 0 4px var(--y-pink), 0 18px 40px -10px #000c; rotate: -6deg; transition: rotate .3s cubic-bezier(.23, 1, .32, 1), scale .3s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .atsuki-call:hover .atsuki-badge { rotate: 0deg; scale: 1.06; } }
+.atsuki-call figcaption { position: absolute; left: 0; right: 0; bottom: 16px; padding-left: clamp(84px, 8vw, 116px); padding-right: 18px; text-align: right; font-size: 15px; font-weight: 600; color: var(--y-ink); pointer-events: none; }
+
+/* Built with: two rows drifting in opposite directions, like the hero's drift, faded at the edges. */
+.atsuki-stack-title { margin: 0 0 14px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--y-pink); }
+.atsuki-built { grid-column: 1 / -1; margin-top: clamp(24px, 4vw, 56px); min-width: 0; }
+.atsuki-drift { display: grid; gap: 6px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.atsuki-drift-row { display: flex; width: max-content; white-space: nowrap; animation: drift-left linear infinite; will-change: transform; }
+.atsuki-drift-row.is-reverse { animation-name: drift-right; }
+.atsuki-drift-word { flex: none; padding-right: .6em; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 68px); line-height: 1.08; letter-spacing: -.04em; color: var(--y-ink); }
+.atsuki-drift-word::after { content: '\2726'; display: inline-block; margin-left: .6em; font-size: .4em; vertical-align: .55em; color: var(--y-pink); }
+.atsuki-drift-row.is-reverse .atsuki-drift-word { color: transparent; -webkit-text-stroke: 1.4px #ff86ad99; }
+.atsuki-drift-row.is-reverse .atsuki-drift-word::after { -webkit-text-stroke: 0; color: #ff86ad66; }
+@media (prefers-reduced-motion: reduce) { .atsuki-drift-row { animation: none; } .atsuki-call-frame video, .atsuki-badge { transition: none; } }
 @media (max-width: 760px) {
   .atsuki-section { grid-template-columns: minmax(0, 1fr); }
-  .atsuki-portrait { max-width: 360px; }
   .atsuki-sun { margin: -16px auto; }
+  .atsuki-call { width: min(100% - 24px, 380px); margin-top: 24px; }
+  .atsuki-badge { left: -14px; width: 84px; }
+  .atsuki-call figcaption { font-size: 14px; padding-left: 84px; }
 }

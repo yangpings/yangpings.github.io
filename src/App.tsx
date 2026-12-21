@@ -99,7 +99,7 @@ export default function App() {
       <section ref={projectsRef} id="projects" className="work-section field-coral" aria-label="Research and projects" data-chapter="Research">
         <section id="research" className="research-section" aria-labelledby="research-title"><div className="section-bar"><div><h2 id="research-title" className="code-title">Projects</h2></div><a href={links.github} target="_blank" rel="noreferrer" className="text-link"><Icon name="github"/>More on GitHub</a></div><ProjectTabs onOpen={id => open(id, false)}/></section>
       </section>
-      <AtsukiSection/>
+      <AtsukiSection paused={motionPaused}/>
       <Skills/>
       <section id="experience" className="experience-section field-plum" aria-label="Education and experience" data-chapter="Background">
         <Background/><ExperienceTabs/>
