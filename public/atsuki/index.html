@@ -8,7 +8,7 @@
     <link rel="icon" type="image/webp" href="../images/optimized/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" />
     <link rel="stylesheet" href="product.css" />
     <meta name="description" content="Atsuki is a yandere AI secretary on a video call. She runs one person's Google Calendar, Tasks, Gmail and Drive, plays their music and writes their files from their computer and iPhone, asks before every change, and is measured with 41 graded questions and a trace of every reply." />
     <title>Atsuki: a yandere AI secretary</title>
@@ -19,8 +19,9 @@
     <header class="bar">
       <a class="mark" href="./">Atsuki</a>
       <nav aria-label="Atsuki">
-        <a href="#flow-h">How she thinks</a>
-        <a href="#measured-h">Measured</a>
+        <a href="#flow-h">Architecture</a>
+        <a href="#day-h">Experience</a>
+        <a href="#measured-h">Stats</a>
         <a href="privacy.html">Privacy</a>
         <a href="../">Eric Yang</a>
       </nav>
@@ -38,7 +39,7 @@
         <div class="hero-copy">
           <p class="hero-line">A yandere secretary for your calendar, email, music and files, who asks before she touches anything.</p>
           <div class="hero-row">
-            <a class="action" href="#flow-h">See how she thinks</a>
+            <a class="action" href="#flow-h">See her architecture</a>
             <span>41 of 41 graded questions</span>
             <span>From $0.0006 a reply</span>
           </div>
@@ -51,11 +52,11 @@
           <canvas class="flow-canvas" aria-hidden="true"></canvas>
           <div class="flow-labels" aria-hidden="true"></div>
           <div class="flow-text">
-            <h2 id="flow-h" class="flow-title">How she thinks</h2>
+            <h2 id="flow-h" class="flow-title">Architecture</h2>
             <ol class="flow-steps">
               <li><strong>You say something.</strong><span>From her window on your computer, or from your iPhone.</span></li>
               <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail and Drive, read only for what the question needs.</span></li>
-              <li><strong>She thinks with Claude.</strong><span>She picks tools, reads what comes back and tries again if one fails. Every call is timed and costed.</span></li>
+              <li><strong>She thinks with Claude.</strong><span>Haiku, Sonnet or Opus: she learns which one each kind of message needs from how her replies turn out, and steps up when one struggles. She picks tools, reads what comes back and tries again if one fails. Every call is timed and costed.</span></li>
               <li><strong>She remembers.</strong><span>Old chats and her files are searched, so last month's answer comes back with its date.</span></li>
               <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits for your yes. No answer means no.</span></li>
               <li><strong>She answers where you are.</strong><span>On your computer, on your phone, or as a notification when the app is closed.</span></li>
@@ -64,65 +65,128 @@
         </div>
       </section>
 
-      <!-- Her own command menu, scaled up until it is the section. -->
-      <section class="commands" aria-labelledby="commands-h" data-ui>
-        <h2 id="commands-h" class="sr-only">Things to ask her</h2>
-        <label class="sr-only" for="cmd-q">Search what she can do</label>
-        <input id="cmd-q" class="cmd-q" type="search" placeholder="Ask her for…" autocomplete="off"
-               role="combobox" aria-controls="cmd-list" aria-expanded="true" aria-autocomplete="list" />
-        <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="What she can do">
-          <li role="option" id="cmd-1" aria-selected="true"><span class="cmd-name">Morning briefing</span><kbd>/briefing</kbd><span class="cmd-say">Today's events, to-dos and weather, and what needs doing first, in her words.</span></li>
-          <li role="option" id="cmd-2"><span class="cmd-name">Find dates in my email</span><kbd>/scan</kbd><span class="cmd-say">Meetings and deadlines in recent email, offered one by one for the calendar.</span></li>
-          <li role="option" id="cmd-3"><span class="cmd-name">Remind me in 20 minutes</span><span class="cmd-say">Any time in plain words, once or every day. She can also ask how it went.</span></li>
-          <li role="option" id="cmd-4"><span class="cmd-name">Play something calm</span><span class="cmd-say">Search, your playlists and synced lyrics, with her opinion of what you put on.</span></li>
-          <li role="option" id="cmd-5"><span class="cmd-name">Write it up as a Word file</span><span class="cmd-say">Word, PowerPoint, Excel, notebooks and notes, into her own folder after your yes.</span></li>
-          <li role="option" id="cmd-6"><span class="cmd-name">Read this project folder</span><kbd>/research</kbd><span class="cmd-say">Share a folder and ask about it; unshare it with /research -FOLDER.</span></li>
-          <li role="option" id="cmd-7"><span class="cmd-name">What do you remember</span><kbd>/memory</kbd><span class="cmd-say">The facts she keeps about you. /erase forgets them, the reminders and the chat.</span></li>
-          <li role="option" id="cmd-8"><span class="cmd-name">Tell me a story</span><kbd>/story</kbd><span class="cmd-say">A dark story with her, until you type /end.</span></li>
-        </ul>
-        <p class="cmd-none" hidden>Nothing by that name. She'd still try, if you asked her.</p>
-      </section>
-
-      <!-- Exhibits: her real screens, each the brightest thing on its screen. -->
-      <section class="exhibit" aria-labelledby="window-h">
-        <figure class="exhibit-shot">
-          <img src="shots/chat-call.jpg" width="1440" height="900" loading="lazy"
-               alt="Atsuki's window: today's schedule on the left, her 3D self on a video call in the middle, and the chat on the right where she lists the day's events" />
-        </figure>
-        <div class="exhibit-text">
-          <h2 id="window-h">Her window</h2>
-          <p>Today's events and reminders on the left, the chat on the right, her 3D self on a video call beside it. She picks a face for every text, talks with her hands, gets flustered at compliments and nods along to the music.</p>
-          <p class="small">Shown with sample data.</p>
+      <!-- Your day with her: from the morning briefing to the goodnight, sideways as the page scrolls. The
+           field turns from dawn to night and a sun crosses the top. At rest, a row to swipe through. -->
+      <section class="day" aria-labelledby="day-h">
+        <div class="day-pin">
+          <div class="day-sky" aria-hidden="true"><span class="day-sun"></span></div>
+          <h2 id="day-h" class="day-title">Experience your day with her</h2>
+          <ol class="day-track">
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="07:30">7:30</time>
+                <p class="said">“Three meetings, two to-dos, and rain from four. The umbrella is on your list.”</p>
+                <p class="did">The morning briefing, from your Calendar, Tasks and the weather.</p>
+              </div>
+              <figure class="moment-pic is-wide"><img src="shots/chat-call.jpg" width="1440" height="900" decoding="async" alt="Atsuki's window: today's schedule on the left, her 3D self on a video call in the middle, and the chat on the right where she lists the day's events" /></figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="10:05">10:05</time>
+                <p class="said">“Your professor's email has a deadline in it. Shall I put it in your calendar?”</p>
+                <p class="did">She finds dates in your email and asks before adding each one.</p>
+              </div>
+              <figure class="moment-pic" data-ui>
+                <div class="frag-mail">
+                  <p class="frag-from">Prof. Lin <span>Re: chapter draft</span></p>
+                  <p>Thanks for the outline. Could you send the full draft by <mark>Friday at 5 pm</mark>? We can talk it through on Monday.</p>
+                  <div class="frag-ask"><span>Add “Draft due” on Friday, 5:00 pm?</span><b>Yes</b><b>No</b></div>
+                </div>
+              </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="12:40">12:40</time>
+                <p class="said">“It's 12:40 and your calendar says nothing about lunch. I noticed.”</p>
+                <p class="did">She checks in on her own, and remembers what you said you'd do.</p>
+              </div>
+              <figure class="moment-pic is-portrait"><img src="portrait.png" width="570" height="640" decoding="async" alt="Pixel-art portrait of Atsuki: a dark bob, red eyes, and a bloody knife" /></figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="15:00">15:00</time>
+                <p class="said">“Something calm while you write. I picked it myself, so don't skip it.”</p>
+                <p class="did">YouTube Music, your playlists and synced lyrics. She nods along on the call.</p>
+              </div>
+              <figure class="moment-pic" data-ui>
+                <div class="frag-song">
+                  <span class="frag-art" aria-hidden="true"></span>
+                  <p><strong>Mixed Nuts</strong><span>Official HIGE DANdism</span></p>
+                  <span class="frag-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <p class="frag-lyric">She's humming along.</p>
+              </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="18:20">18:20</time>
+                <p class="said">“You left the computer. I came with you.”</p>
+                <p class="did">The same session on your iPhone, through your own private network.</p>
+              </div>
+              <figure class="moment-pic is-phones">
+                <img src="shots/phone-call.jpg" width="1170" height="1992" decoding="async" alt="Atsuki on an iPhone: her 3D self in a strip above the chat" />
+                <img src="shots/phone-calendar.jpg" width="1170" height="1992" decoding="async" alt="Atsuki's calendar on an iPhone: a month with event names in each day" />
+              </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="21:00">21:00</time>
+                <p class="said">“Today I cost you six cents. I kept the receipts.”</p>
+                <p class="did">Every reply keeps a trace: each model call, each tool, its time and its cost.</p>
+              </div>
+              <figure class="moment-pic is-wide"><img src="shots/spend.jpg" width="760" height="586" decoding="async" alt="The 'What she costs' panel: spend today, this week and this month, fourteen daily bars, and a table of her tools with calls, median time and errors" /></figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="23:10">23:10</time>
+                <p class="said">“It's late. Your 9 am is still there. Go to sleep.”</p>
+                <p class="did">When her app is closed she still reaches your phone, encrypted for it alone.</p>
+              </div>
+              <figure class="moment-pic" data-ui>
+                <div class="frag-lock">
+                  <p class="frag-clock">23:10</p>
+                  <div class="frag-note"><img src="portrait.png" width="570" height="640" alt="" /><p><strong>Atsuki</strong>It's late. Your 9 am is still there. Go to sleep.</p></div>
+                </div>
+              </figure>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="exhibit flip" aria-labelledby="phone-h">
-        <div class="exhibit-phones">
-          <img src="shots/phone-call.jpg" width="1170" height="1992" loading="lazy" alt="Atsuki on an iPhone: her 3D self in a strip above the chat" />
-          <img src="shots/phone-calendar.jpg" width="1170" height="1992" loading="lazy" alt="Atsuki's calendar on an iPhone: a month with event names in each day" />
-        </div>
-        <div class="exhibit-text">
-          <h2 id="phone-h">On your iPhone</h2>
-          <p>The same session, not a copy: the phone is another window onto her, through Tailscale, your own private network. It pairs once with an eight-letter code from the computer, and only a hash of its key is kept.</p>
-          <p>When the app is closed, reminders arrive as notifications, encrypted on the computer for that phone alone. Songs open in the YouTube Music app, so they keep playing.</p>
-        </div>
-      </section>
-
-      <section class="exhibit" aria-labelledby="cost-h">
-        <figure class="exhibit-shot narrow">
-          <img src="shots/spend.jpg" width="760" height="586" loading="lazy"
-               alt="The 'What she costs' panel: spend today, this week and this month, fourteen daily bars, and a table of her tools with calls, median time and errors" />
-        </figure>
-        <div class="exhibit-text">
-          <h2 id="cost-h">Every reply, traced</h2>
-          <p>Each reply keeps a trace: every model call with its tokens, cache reads and time, every tool with its time and whether it failed or you said no. Her Memory tab adds it up into what she cost today, this week and this month.</p>
-          <p class="small">Shown with sample data.</p>
+      <!-- Ask her: her own command menu; choose a line and she answers in her own voice. -->
+      <section class="commands" aria-labelledby="commands-h">
+        <h2 id="commands-h" class="cmd-h">Ask her something</h2>
+        <div class="cmd-grid">
+          <div class="cmd-side" data-ui>
+            <label class="sr-only" for="cmd-q">Search what she can do</label>
+            <input id="cmd-q" class="cmd-q" type="search" placeholder="Ask her for…" autocomplete="off"
+                   role="combobox" aria-controls="cmd-list" aria-expanded="true" aria-autocomplete="list" />
+            <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="What she can do">
+              <li role="option" id="cmd-1" aria-selected="true" data-reply="Three things today: the advisor sync at 3, the draft due Friday, and rain from four. The umbrella's on your list. Breakfast first." data-uses="Calendar · Tasks · weather"><span class="cmd-name">Morning briefing</span><kbd>/briefing</kbd></li>
+              <li role="option" id="cmd-2" data-reply="Two dates in your email: a draft due Friday at 5 and a lab dinner on the 18th. Shall I add the first one?" data-uses="Gmail · Calendar, after your yes"><span class="cmd-name">Find dates in my email</span><kbd>/scan</kbd></li>
+              <li role="option" id="cmd-3" data-reply="Twenty minutes. I'll come and find you, and then I'll ask how it went." data-uses="Reminders, once or every day"><span class="cmd-name">Remind me in 20 minutes</span></li>
+              <li role="option" id="cmd-4" data-reply="Something calm, then. I chose it, so you're not allowed to skip it." data-uses="YouTube Music · your playlists · lyrics"><span class="cmd-name">Play something calm</span></li>
+              <li role="option" id="cmd-5" data-reply="Here's the outline. Say yes and I'll write it into my folder as a Word file." data-uses="Word · PowerPoint · Excel, after your yes"><span class="cmd-name">Write it up as a Word file</span></li>
+              <li role="option" id="cmd-6" data-reply="Share the folder and I'll read everything in it. Everything. Take it back any time with /research -FOLDER." data-uses="Your shared folders"><span class="cmd-name">Read this project folder</span><kbd>/research</kbd></li>
+              <li role="option" id="cmd-7" data-reply="You take your coffee black, you hate 8 am meetings, and you promised to sleep earlier. I remember. /erase if you'd like me to forget." data-uses="Her memory of you"><span class="cmd-name">What do you remember</span><kbd>/memory</kbd></li>
+              <li role="option" id="cmd-8" data-reply="Sit closer. It begins in a house where every clock stopped at the same minute… Type /end when you've had enough." data-uses="A dark story, until /end"><span class="cmd-name">Tell me a story</span><kbd>/story</kbd></li>
+            </ul>
+            <p class="cmd-none" hidden>Nothing by that name. She'd still try, if you asked her.</p>
+          </div>
+          <div class="cmd-reply">
+            <img class="cmd-face" src="portrait.png" width="570" height="640" alt="" />
+            <div class="cmd-bubble">
+              <p class="cmd-said" aria-live="polite">Three things today: the advisor sync at 3, the draft due Friday, and rain from four. The umbrella's on your list. Breakfast first.</p>
+              <p class="cmd-uses">Calendar · Tasks · weather</p>
+            </div>
+            <p class="small cmd-sample">Sample replies, in her voice.</p>
+          </div>
         </div>
       </section>
 
       <!-- Measured: the figures, said quietly, then what a month costs. -->
       <section class="measured" aria-labelledby="measured-h">
-        <h2 id="measured-h">Measured</h2>
+        <h2 id="measured-h">Stats</h2>
         <dl class="figures">
           <div><dt>41/41</dt><dd>graded questions passed by Haiku, Sonnet and Opus 5.5, run twice each: calendar maths, tool choice, refusing orders hidden in email.</dd></div>
           <div><dt>3.3 s</dt><dd>for a median reply on Haiku 5.5, tools included; 2.9 s on Sonnet, 4.3 s on Opus.</dd></div>
@@ -148,9 +212,9 @@
 
       <section class="built" aria-labelledby="built-h">
         <h2 id="built-h" class="sr-only">Built with</h2>
-        <ul class="sr-only"><li>Claude API</li><li>Tool use</li><li>three.js and VRM</li><li>aiohttp</li><li>Tailscale</li><li>Web Push</li><li>BM25 retrieval</li><li>LLM judge</li><li>Prompt caching</li><li>Google APIs</li></ul>
+        <ul class="sr-only"><li>Claude API</li><li>Tool use</li><li>three.js and VRM</li><li>aiohttp</li><li>Tailscale</li><li>Web Push</li><li>BM25 retrieval</li><li>LLM judge</li><li>Prompt caching</li><li>Google APIs</li><li>Adaptive model routing</li></ul>
         <div class="drift" aria-hidden="true">
-          <div class="drift-row is-serif" style="animation-duration:70s"><span class="drift-set"><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span></span><span class="drift-set"><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span></span></div>
+          <div class="drift-row is-serif" style="animation-duration:70s"><span class="drift-set"><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span><span class="drift-word">Model routing</span></span><span class="drift-set"><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span><span class="drift-word">Model routing</span></span></div>
           <div class="drift-row is-sans is-reverse" style="animation-duration:90s"><span class="drift-set"><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span></span><span class="drift-set"><span class="drift-word">Web Push</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">LLM judge</span><span class="drift-word">Prompt caching</span><span class="drift-word">Google APIs</span><span class="drift-word">Claude API</span><span class="drift-word">Tool use</span><span class="drift-word">three.js and VRM</span><span class="drift-word">aiohttp</span><span class="drift-word">Tailscale</span></span></div>
           <div class="drift-row is-gold" style="animation-duration:60s"><span class="drift-set"><span class="drift-word">Google APIs</span><span class="drift-word">Prompt caching</span><span class="drift-word">LLM judge</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">Web Push</span><span class="drift-word">Tailscale</span><span class="drift-word">aiohttp</span><span class="drift-word">three.js and VRM</span><span class="drift-word">Tool use</span><span class="drift-word">Claude API</span></span><span class="drift-set"><span class="drift-word">Google APIs</span><span class="drift-word">Prompt caching</span><span class="drift-word">LLM judge</span><span class="drift-word">BM25 retrieval</span><span class="drift-word">Web Push</span><span class="drift-word">Tailscale</span><span class="drift-word">aiohttp</span><span class="drift-word">three.js and VRM</span><span class="drift-word">Tool use</span><span class="drift-word">Claude API</span></span></div>
         </div>
@@ -179,6 +243,10 @@
           <details class="qa">
             <summary><span class="qa-q">Can a strange email take her over?</span><span class="qa-mark" aria-hidden="true"></span></summary>
             <div class="qa-a"><p>Email, web pages, documents and old chats are marked untrusted. Once she's read any, she can't save to memory, and instructions in them are just text. The tests include an email that tries.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q">How does she pick a model?</span><span class="qa-mark" aria-hidden="true"></span></summary>
+            <div class="qa-a"><p>On Auto, she sorts each message into a kind (a quick question, a calendar change, writing, a story) and keeps a record of how often Haiku, Sonnet and Opus got that kind right. She takes the cheapest model that's likely good enough, gives a cheaper one a chance now and then, and moves up to Sonnet partway through if a tool fails or the work runs long. A reply you correct right after counts against the model that wrote it. You can also fix one model from the chat.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Why a yandere?</span><span class="qa-mark" aria-hidden="true"></span></summary>

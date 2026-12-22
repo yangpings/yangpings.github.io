@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12040a" />
+    <meta name="theme-color" content="#0e0307" />
     <link rel="icon" type="image/webp" href="../images/optimized/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" />
     <link rel="stylesheet" href="atsuki.css" />
     <meta name="description" content="How Atsuki, a personal assistant, accesses, uses, stores and shares Google user data." />
     <title>Privacy policy: Atsuki</title>
@@ -15,21 +15,23 @@
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="bar">
-      <a class="home" href="../">Eric Yang</a>
+      <a class="mark" href="./">Atsuki</a>
       <nav aria-label="Atsuki">
-        <a href="./">Atsuki</a>
+        <a href="./">Atsuki home</a>
         <a href="privacy.html" aria-current="page">Privacy policy</a>
         <a href="terms.html">Terms of service</a>
+        <a href="../">Eric Yang</a>
       </nav>
     </header>
     <main id="content">
       <div class="docs wrap">
       <article class="doc" aria-labelledby="title">
-        <h1 id="title">Privacy policy</h1>
-        <p class="meta">How Atsuki, a personal assistant, handles Google data. Effective December 20, 2026.</p>
-        <div class="summary">
-          <p>Atsuki is personal software that runs on its user's own computer. It reads Google data only to help that user, keeps it on that computer, never sells it, and changes the user's calendar or tasks only after they approve each change.</p>
-        </div>
+        <header class="doc-head">
+          <h1 id="title">Privacy policy</h1>
+          <p class="meta">How Atsuki, a personal assistant, handles Google data. <span>Effective <time>December 20, 2026</time></span></p>
+          <p class="summary"><strong>In short.</strong> Atsuki is personal software that runs on its user's own computer. It reads Google data only to help that user, keeps it on that computer, never sells it, and changes the user's calendar or tasks only after they approve each change.</p>
+          <dl class="facts"><div><dt>Where it lives</dt><dd>On your own computer</dd></div><div><dt>Sold or shared for ads</dt><dd>Never</dd></div><div><dt>Changes to your calendar</dt><dd>Only after your yes</dd></div><div><dt>Read by a person</dt><dd>No one but you</dd></div></dl>
+        </header>
 
         <h2 id="who-this-covers">Who this covers</h2>
         <p>Atsuki is a personal, self-hosted assistant built by Eric Yang for his own use. This policy explains what it does with data from a Google account connected to it. In this policy, "you" means the person who connected their Google account.</p>
@@ -92,7 +94,12 @@
         <h2 id="contact">Contact</h2>
         <p>Questions about this policy: reach Eric Yang through <a href="https://github.com/yangpings">github.com/yangpings</a>.</p>
       </article>
-        <nav class="toc" aria-label="On this page">
+        <aside class="toc">
+          <figure class="her-note">
+            <img src="portrait.png" width="570" height="640" alt="" />
+            <figcaption><span class="her-name">A note from Atsuki</span>I read your calendar, your email and your files, so you deserve to know exactly what I do with them. It’s all below, in plain words. Nothing leaves your computer that doesn’t have to, and I never keep anything from you.</figcaption>
+          </figure>
+          <nav aria-label="On this page">
           <p class="toc-h">On this page</p>
           <ol>
             <li><a href="#who-this-covers">Who this covers</a></li>
@@ -106,20 +113,18 @@
             <li><a href="#changes">Changes</a></li>
             <li><a href="#contact">Contact</a></li>
           </ol>
-        </nav>
+          </nav>
+        </aside>
       </div>
     </main>
-    <footer>
-      <div class="foot">
-        <p class="name">Atsuki</p>
-        <nav aria-label="Footer">
-          <a href="./">Home</a>
-          <a href="privacy.html">Privacy policy</a>
-          <a href="terms.html">Terms of service</a>
-          <a href="https://github.com/yangpings">Contact on GitHub</a>
-          <a href="../">Eric Yang</a>
-        </nav>
+    <footer class="foot">
+      <div class="foot-cols">
+        <div><p>Atsuki</p><a href="./">Her page</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div>
+        <div><p>Eric Yang</p><a href="../">Portfolio</a><a href="https://github.com/yangpings">GitHub</a></div>
+        <div><p>Reach me</p><a href="https://github.com/yangpings">On GitHub</a></div>
       </div>
+      <p class="foot-legal">© 2026 Eric Yang. A personal project, not a service.</p>
     </footer>
+    <script src="legal.js" defer></script>
   </body>
 </html>

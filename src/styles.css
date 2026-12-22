@@ -2537,45 +2537,51 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .dial-section .dial-shell .dial-stage { overflow: visible; clip-path: inset(0 calc(-1 * var(--bleed, 0px)) 0 0); }
 .dial-section .dial-planet { inset: 0 auto 0 0; width: calc(100% + var(--bleed, 0px)); }
 
-/* Atsuki: her own yandere chapter, near-black blood red with a pink edge. A sun on the left (Try Atsuki is the disc, the features are
-   rays that turn slowly, labels kept upright), her 3D call window with the pixel portrait as its badge on the right. */
-.atsuki-section { --y-ink: #ffe4ec; --y-pink: #ff86ad; --y-muted: #e0a5b8; --y-blood: #b3122f; color: var(--y-ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px var(--gutter); align-items: center; }
-.atsuki-head { grid-column: 1 / -1; }
-.atsuki-head .code-title { margin: 0 0 12px; color: var(--y-ink); }
-.atsuki-lead { color: var(--y-muted); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.3; font-weight: 500; margin: 0; }
-.atsuki-sun { position: relative; width: min(100%, 620px); margin: -36px auto; aspect-ratio: 1; container-type: inline-size; }
-.atsuki-rays { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; animation: atsuki-spin 80s linear infinite; }
-.atsuki-rays li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)); }
-.atsuki-ray { position: absolute; left: 17cqi; top: -1.5px; width: 7cqi; height: 3px; border-radius: 2px; background: var(--y-pink); }
-.atsuki-ray-tip { position: absolute; left: 38cqi; top: 0; width: 0; height: 0; }
-.atsuki-ray-tip strong { position: absolute; width: 26cqi; text-align: center; text-wrap: balance; font-size: clamp(13px, 3.2cqi, 20px); line-height: 1.15; letter-spacing: -.02em; color: var(--y-ink); transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); animation: atsuki-counter 80s linear infinite; }
-@keyframes atsuki-spin { to { transform: rotate(360deg); } }
-@keyframes atsuki-counter { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a) - 360deg)); } }
-.atsuki-try { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 30cqi; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--y-blood); color: var(--y-ink); font-size: clamp(16px, 4.4cqi, 28px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-align: center; text-decoration: none; box-shadow: 0 0 0 8px var(--y-pink), 0 0 56px #b3122fcc; transition: scale .25s var(--ease-out, ease), box-shadow .25s ease; }
-.atsuki-try:hover { scale: 1.06; box-shadow: 0 0 0 10px var(--y-pink), 0 0 80px #d1173aee; }
-.atsuki-try:focus-visible { outline: 3px solid var(--y-ink); outline-offset: 14px; }
-@media (prefers-reduced-motion: reduce) { .atsuki-rays, .atsuki-ray-tip strong { animation: none; } .atsuki-try { transition: none; } .atsuki-try:hover { scale: none; } }
-/* The ping: two rings that leave the disc and fade, one after the other, as if she is calling. */
-.atsuki-ping { position: absolute; left: 50%; top: 50%; width: 30cqi; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--y-pink); opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .atsuki-ping { animation: atsuki-ping 3.2s cubic-bezier(.23, 1, .32, 1) infinite; }
-  .atsuki-ping.is-late { animation-delay: 1.6s; }
-}
-@keyframes atsuki-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.1); opacity: 0; } }
+/* Atsuki: her own yandere chapter, near-black blood red with pink. She is calling: her 3D film fills a wide
+   stage, her words and a slide-to-answer sit over it on the left, her messages arrive on the right. */
+.atsuki-section { --y-ink: #ffe4ec; --y-pink: #ff86ad; --y-muted: #e9b6c6; --y-blood: #b3122f; --y-raised: #2a0b16; color: var(--y-ink); }
+.atsuki-section > .code-title { margin: 0 0 clamp(20px, 3vw, 36px); color: var(--y-ink); }
+.atsuki-stage { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(300px, 4fr); align-items: end; gap: 24px; min-height: clamp(620px, 88vh, 860px); padding: clamp(28px, 3.4vw, 52px); }
+.atsuki-film { position: absolute; inset: 0; overflow: hidden; border-radius: 32px; background: var(--y-raised); box-shadow: 0 0 0 2px #ff86ad55, 0 40px 120px -40px #b3122faa; clip-path: inset(0 round 32px); }
+.atsuki-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transform-origin: 50% 40%; }
+/* Neutral scrims so her words and messages read over the film. */
+.atsuki-film::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #12040af0 0%, #12040a99 30%, transparent 52%), linear-gradient(0deg, #12040acc 0%, transparent 45%), linear-gradient(270deg, #12040ad0 0%, transparent 34%); }
+.atsuki-copy { position: relative; grid-column: 1; max-width: 560px; }
+.atsuki-line { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 84px); line-height: .96; letter-spacing: -.045em; color: var(--y-ink); text-wrap: balance; }
+.atsuki-lead { margin: 22px 0 0; max-width: 46ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; font-weight: 500; color: var(--y-ink); }
 
-/* Her call window: the 3D recording cropped to her, a pink frame, the pixel portrait as the caller badge. */
-.atsuki-call { position: relative; margin: 0; width: min(100%, 480px); justify-self: center; }
-.atsuki-call-frame { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: #1b0810; box-shadow: 0 0 0 2px #ff86ad66, 0 30px 80px -20px #b3122f99; clip-path: inset(0 round 28px); }
-.atsuki-call-frame video { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transition: scale .6s cubic-bezier(.23, 1, .32, 1); }
-.atsuki-call-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #12040acc, transparent 34%); pointer-events: none; }
-@media (hover: hover) and (pointer: fine) { .atsuki-section:has(.atsuki-call-frame:hover, .atsuki-try:hover) .atsuki-call-frame video { scale: 1.04; } }
-.atsuki-badge { position: absolute; left: -28px; bottom: 44px; width: clamp(92px, 9vw, 128px); height: auto; aspect-ratio: 570 / 640; object-fit: cover; image-rendering: pixelated; border-radius: 18px; background: var(--ground); box-shadow: 0 0 0 4px var(--y-pink), 0 18px 40px -10px #000c; rotate: -6deg; transition: rotate .3s cubic-bezier(.23, 1, .32, 1), scale .3s cubic-bezier(.23, 1, .32, 1); }
-@media (hover: hover) and (pointer: fine) { .atsuki-call:hover .atsuki-badge { rotate: 0deg; scale: 1.06; } }
-.atsuki-call figcaption { position: absolute; left: 0; right: 0; bottom: 16px; padding-left: clamp(84px, 8vw, 116px); padding-right: 18px; text-align: right; font-size: 15px; font-weight: 600; color: var(--y-ink); pointer-events: none; }
+/* Slide to answer: a pill track, her pixel portrait as the knob. It nudges toward the end now and then. */
+.atsuki-answer { --slid: 0; position: relative; display: flex; align-items: center; width: min(100%, 340px); height: 68px; margin-top: 32px; padding: 6px; border-radius: 999px; background: #ff86ad2e; box-shadow: inset 0 0 0 2px #ff86ad88; color: var(--y-ink); text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease; }
+.atsuki-answer:hover { background: #ff86ad44; box-shadow: inset 0 0 0 2px var(--y-pink); }
+.atsuki-answer:focus-visible { outline: 3px solid var(--y-ink); outline-offset: 5px; }
+.atsuki-knob { position: relative; z-index: 1; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--y-blood); box-shadow: 0 0 0 3px var(--y-pink); cursor: grab; touch-action: pan-y; transition: transform .45s cubic-bezier(.32, .72, 0, 1); }
+.atsuki-answer.is-dragging .atsuki-knob { cursor: grabbing; transition: none; }
+.atsuki-knob img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; image-rendering: pixelated; pointer-events: none; user-select: none; }
+.atsuki-answer-text { position: absolute; left: 76px; right: 20px; text-align: center; font-weight: 700; font-size: 17px; letter-spacing: -.01em; opacity: calc(1 - var(--slid) * 1.6); pointer-events: none; }
+.atsuki-answer-text::after { content: ' \203A\203A'; color: var(--y-pink); }
+@media (prefers-reduced-motion: no-preference) {
+  .atsuki-answer:not(.is-dragging) .atsuki-knob { animation: atsuki-nudge 3.6s cubic-bezier(.23, 1, .32, 1) 2s infinite; }
+}
+@keyframes atsuki-nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 26px 0; } 90% { translate: 0 0; } }
+
+/* Her messages: raised bubbles on the left, yours in pink on the right. */
+.atsuki-chat { position: relative; grid-column: 3; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.atsuki-msg { position: relative; max-width: 92%; padding: 12px 16px; border-radius: 20px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+.atsuki-msg.is-her { align-self: flex-start; background: var(--y-raised); color: var(--y-ink); border-bottom-left-radius: 6px; box-shadow: 0 0 0 1px #ff86ad33; }
+.atsuki-msg.is-you { align-self: flex-end; background: var(--y-pink); color: #2a0612; font-weight: 700; border-bottom-right-radius: 6px; }
+.atsuki-dots { position: absolute; left: 16px; top: 18px; display: flex; gap: 5px; opacity: 0; }
+.atsuki-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--y-pink); }
+@media (prefers-reduced-motion: no-preference) { .atsuki-dots i { animation: atsuki-dot 1s ease-in-out infinite; } .atsuki-dots i:nth-child(2) { animation-delay: .15s; } .atsuki-dots i:nth-child(3) { animation-delay: .3s; } }
+@keyframes atsuki-dot { 0%, 100% { translate: 0 0; opacity: .5; } 40% { translate: 0 -4px; opacity: 1; } }
+.atsuki-asks { display: flex; gap: 8px; margin-top: 10px; }
+.atsuki-asks b { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #ff86ad26; color: var(--y-ink); }
+.atsuki-asks b:first-child { background: var(--y-pink); color: #2a0612; }
+.atsuki-note { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--y-pink); font-variant-numeric: tabular-nums; }
 
 /* Built with: two rows drifting in opposite directions, like the hero's drift, faded at the edges. */
 .atsuki-stack-title { margin: 0 0 14px; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--y-pink); }
-.atsuki-built { grid-column: 1 / -1; margin-top: clamp(24px, 4vw, 56px); min-width: 0; }
+.atsuki-built { margin-top: clamp(48px, 6vw, 96px); min-width: 0; }
 .atsuki-drift { display: grid; gap: 6px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .atsuki-drift-row { display: flex; width: max-content; white-space: nowrap; animation: drift-left linear infinite; will-change: transform; }
 .atsuki-drift-row.is-reverse { animation-name: drift-right; }
@@ -2583,11 +2589,21 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .atsuki-drift-word::after { content: '\2726'; display: inline-block; margin-left: .6em; font-size: .4em; vertical-align: .55em; color: var(--y-pink); }
 .atsuki-drift-row.is-reverse .atsuki-drift-word { color: transparent; -webkit-text-stroke: 1.4px #ff86ad99; }
 .atsuki-drift-row.is-reverse .atsuki-drift-word::after { -webkit-text-stroke: 0; color: #ff86ad66; }
-@media (prefers-reduced-motion: reduce) { .atsuki-drift-row { animation: none; } .atsuki-call-frame video, .atsuki-badge { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .atsuki-drift-row { animation: none; } .atsuki-knob, .atsuki-answer { transition: none; } }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .atsuki-stage { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); }
+  .atsuki-chat { grid-column: 2; }
+}
+/* Phone: the film is its own 4:5 frame with her words over its foot; the messages follow underneath. */
 @media (max-width: 760px) {
-  .atsuki-section { grid-template-columns: minmax(0, 1fr); }
-  .atsuki-sun { margin: -16px auto; }
-  .atsuki-call { width: min(100% - 24px, 380px); margin-top: 24px; }
-  .atsuki-badge { left: -14px; width: 84px; }
-  .atsuki-call figcaption { font-size: 14px; padding-left: 84px; }
+  .atsuki-stage { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; gap: 28px; }
+  .atsuki-film { position: relative; grid-area: 1 / 1; aspect-ratio: 4 / 5; border-radius: 24px; clip-path: inset(0 round 24px); }
+  .atsuki-film::after { background: linear-gradient(0deg, #12040af0 0%, #12040a80 22%, transparent 40%); }
+  /* Only the headline lies over the film's foot; the paragraph and the slider follow beneath, clear of her face. */
+  .atsuki-copy { display: contents; }
+  .atsuki-line { grid-area: 1 / 1; align-self: end; position: relative; padding: 0 20px 20px; font-size: clamp(34px, 10vw, 44px); }
+  .atsuki-lead { grid-row: 2; margin: 0; font-size: 17px; }
+  .atsuki-answer { grid-row: 3; margin-top: 0; width: 100%; }
+  .atsuki-chat { grid-column: 1; grid-row: 4; }
 }

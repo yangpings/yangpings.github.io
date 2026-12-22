@@ -1,53 +1,36 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 
-// Hovering the sun spins it faster. The CSS animations keep running; only their playback
-// rate is eased up and back down, so the rays never jump. Paused or reduced motion still wins.
-const HOVER_RATE = 5;
-function useSunSpeed() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const sun = ref.current;
-    if (!sun) return;
-    let target = 1, rate = 1, frame = 0;
-    const step = () => {
-      rate += (target - rate) * .08;
-      if (Math.abs(target - rate) < .01) rate = target;
-      sun.getAnimations({ subtree: true }).forEach(animation => { animation.playbackRate = rate; });
-      frame = rate === target ? 0 : requestAnimationFrame(step);
-    };
-    const go = (next: number) => { target = next; if (!frame) frame = requestAnimationFrame(step); };
-    const enter = () => go(HOVER_RATE), leave = () => go(1);
-    sun.addEventListener('pointerenter', enter);
-    sun.addEventListener('pointerleave', leave);
-    return () => { cancelAnimationFrame(frame); sun.removeEventListener('pointerenter', enter); sun.removeEventListener('pointerleave', leave); };
-  }, []);
-  return ref;
-}
-
-// Atsuki: her own chapter, on a yandere field (near-black blood red, pink rays). On the left, a sun: "Try Atsuki" is the disc in the
-// middle, with a slow ping around it, and her features are five rays that turn slowly around it (the labels stay upright).
-// On the right, her call window: the recording of her live 3D self from her page, cropped to her, with the pixel
-// portrait as the caller badge in its corner. "Built with" drifts underneath, in the hand of the hero's drift.
-// The film plays only while on screen, and holds still for reduced motion or the site's pause switch.
-// The button opens her page in public/atsuki/, which links the privacy policy and terms for
-// Google's sign-in screen.
+// Atsuki: her own chapter, on a yandere field (near-black blood red, pink). The chapter is her calling you.
+// Her live 3D self (the recording from her page) fills a wide stage; her words sit over it on the left with a
+// slide-to-answer control whose knob is her pixel portrait (sliding it, or simply clicking or pressing Enter on it,
+// opens her page). On the right her messages arrive one by one, each first as a typing bubble, and between them
+// they show what she does: asks before a change, plays your music, remembers, follows you to your phone, and
+// measures each reply. "Built with" drifts underneath, in the hand of the hero's drift.
+// The film plays only while on screen and holds still for reduced motion or the site's pause switch. Without
+// script everything is shown at once. Her page in public/atsuki/ links the privacy policy and terms for Google.
 const portrait = `${import.meta.env.BASE_URL}atsuki/portrait.png`;
 const film = `${import.meta.env.BASE_URL}atsuki/shots/her.webm`;
 const poster = `${import.meta.env.BASE_URL}atsuki/shots/her-poster.jpg`;
 const page = `${import.meta.env.BASE_URL}atsuki/`;
 
-const features = ['Asks before it acts', 'Video-calls you', 'Remembers months back', 'Follows you to your iPhone', 'Measured, not guessed'];
+type Line = { from: 'her' | 'you'; text: string; ask?: boolean; note?: string };
+const chat: Line[] = [
+  { from: 'her', text: 'Your advisor moved the sync to 3 pm. Shall I push the gym to 6?', ask: true },
+  { from: 'you', text: 'Yes please' },
+  { from: 'her', text: 'Done, both are in your calendar. Putting on Mixed Nuts while you work.' },
+  { from: 'her', text: 'You told me in March early meetings wear you out. Keep tomorrow morning free?', note: 'Sent to your iPhone too' },
+  { from: 'her', text: 'That reply cost $0.0006.', note: 'Every reply measured' },
+];
 
 // What she's built with.
-const stack = ['Claude API', 'Tool use', 'Evals + LLM judge', 'BM25 retrieval', 'Web Push', 'three.js + VRM'];
+const stack = ['Claude API', 'Tool use', 'Adaptive model routing', 'Evals + LLM judge', 'BM25 retrieval', 'Web Push', 'three.js + VRM'];
 
 function useFilm(paused: boolean) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    const still = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still) { video.pause(); return; }
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); return; }
     const watch = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
     }, { threshold: .15 });
@@ -57,37 +40,90 @@ function useFilm(paused: boolean) {
   return ref;
 }
 
+// Slide to answer: drag the knob to the end of the track to open her page. A drag that stops short springs
+// back and does not follow the link; a plain click or Enter follows it as any link does.
+function useAnswer() {
+  const ref = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const link = ref.current;
+    const knob = link?.querySelector<HTMLElement>('.atsuki-knob');
+    if (!link || !knob) return;
+    let origin = 0, x = 0, dragging = false, moved = false;
+    const max = () => Math.max(1, link.clientWidth - knob.offsetWidth - 12);
+    const place = (value: number) => {
+      x = value;
+      knob.style.transform = `translateX(${value}px)`;
+      link.style.setProperty('--slid', String(value / max()));
+    };
+    const down = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      dragging = true; moved = false; origin = event.clientX - x;
+      knob.setPointerCapture(event.pointerId);
+      link.classList.add('is-dragging');
+    };
+    const move = (event: PointerEvent) => {
+      if (!dragging) return;
+      const value = Math.min(max(), Math.max(0, event.clientX - origin));
+      if (value > 4) moved = true;
+      place(value);
+    };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false;
+      link.classList.remove('is-dragging');
+      if (moved && x >= max() * .82) { place(max()); window.setTimeout(() => { location.href = link.href; }, 200); }
+      else place(0);
+    };
+    const click = (event: MouseEvent) => { if (moved) { event.preventDefault(); moved = false; } };
+    // A link is draggable by default; the browser's own drag would cancel the slide.
+    const noDrag = (event: DragEvent) => event.preventDefault();
+    link.addEventListener('dragstart', noDrag);
+    knob.addEventListener('pointerdown', down);
+    knob.addEventListener('pointermove', move);
+    knob.addEventListener('pointerup', up);
+    knob.addEventListener('pointercancel', up);
+    link.addEventListener('click', click);
+    return () => {
+      knob.removeEventListener('pointerdown', down);
+      knob.removeEventListener('pointermove', move);
+      knob.removeEventListener('pointerup', up);
+      knob.removeEventListener('pointercancel', up);
+      link.removeEventListener('click', click);
+      link.removeEventListener('dragstart', noDrag);
+    };
+  }, []);
+  return ref;
+}
+
 export default function AtsukiSection({ paused = false }: { paused?: boolean }) {
-  const sunRef = useSunSpeed();
   const filmRef = useFilm(paused);
+  const answerRef = useAnswer();
   return <section id="atsuki" className="atsuki-section field-yandere" aria-labelledby="atsuki-title" data-chapter="Atsuki">
-    <header className="atsuki-head">
-      <h2 id="atsuki-title" className="code-title">Atsuki</h2>
-      <p className="atsuki-lead">A yandere secretary on a video call and on your iPhone: she reads your calendar, to-dos and email, plays your music and writes your files, asks before every change, and every reply is measured.</p>
-    </header>
-    <div className="atsuki-copy">
-      <div className="atsuki-sun" ref={sunRef}>
-        <ul className="atsuki-rays" aria-label="Features">
-          {features.map((feature, index) => <li key={feature} style={{ '--a': `${index * 72 - 90}deg` } as CSSProperties}>
-            <span className="atsuki-ray" aria-hidden="true"/>
-            <span className="atsuki-ray-tip"><strong>{feature}</strong></span>
-          </li>)}
-        </ul>
-        <span className="atsuki-ping" aria-hidden="true"/>
-        <span className="atsuki-ping is-late" aria-hidden="true"/>
-        <a className="atsuki-try" href={page}>Try Atsuki</a>
-      </div>
-    </div>
-    <figure className="atsuki-call">
-      <a className="atsuki-call-frame" href={page} tabIndex={-1} aria-hidden="true">
-        <video ref={filmRef} muted loop playsInline preload="metadata" poster={poster} width="1600" height="900">
+    <h2 id="atsuki-title" className="code-title">Atsuki</h2>
+    <div className="atsuki-stage">
+      <div className="atsuki-film">
+        <video ref={filmRef} muted loop playsInline preload="metadata" poster={poster} width="1600" height="900" aria-hidden="true">
           <source src={film} type="video/webm"/>
         </video>
-      </a>
-      <img className="atsuki-badge" src={portrait} width="570" height="640" loading="lazy"
-        alt="Pixel-art portrait of Atsuki: a dark bob, red eyes, and a bloody knife"/>
-      <figcaption>Her live 3D self</figcaption>
-    </figure>
+      </div>
+      <div className="atsuki-copy">
+        <h3 className="atsuki-line">Your secretary, on a video&nbsp;call</h3>
+        <p className="atsuki-lead">She reads your calendar, to-dos and email, plays your music and writes your files, on your computer and your iPhone. She asks before every change, and every reply is measured.</p>
+        <a className="atsuki-answer" href={page} ref={answerRef} draggable={false}>
+          <span className="atsuki-knob" aria-hidden="true"><img src={portrait} width="570" height="640" alt="" draggable={false}/></span>
+          <span className="atsuki-answer-text">Slide to meet Atsuki</span>
+        </a>
+      </div>
+      <ol className="atsuki-chat" aria-label="Her messages">
+        {chat.map((line, index) => <li key={index} className={`atsuki-msg is-${line.from}`}>
+          {line.from === 'her' && <span className="atsuki-dots" aria-hidden="true"><i/><i/><i/></span>}
+          <span className="sr-only">{line.from === 'her' ? 'Atsuki: ' : 'You: '}</span>
+          <span className="atsuki-words">{line.text}</span>
+          {line.ask && <span className="atsuki-asks" aria-hidden="true"><b>Yes</b><b>Not now</b></span>}
+          {line.note && <small className="atsuki-note">{line.note}</small>}
+        </li>)}
+      </ol>
+    </div>
     <div className="atsuki-built">
       <h3 className="atsuki-stack-title">Built with</h3>
       <ul className="sr-only">{stack.map(tool => <li key={tool}>{tool}</li>)}</ul>

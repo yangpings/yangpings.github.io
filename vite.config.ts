@@ -1,2 +1,18 @@
-import { defineConfig } from 'vite';
-export default defineConfig({ base: './' });
+import { defineConfig, type Connect } from 'vite';
+
+// The pages in public/ (Atsuki's at /atsuki/) are their own sites. GitHub Pages serves a folder's
+// index.html for its bare path; Vite's dev and preview servers would answer with the main app instead,
+// so a folder path is pointed at its index.html here too.
+const folderIndex: Connect.NextHandleFunction = (req, _res, next) => {
+  if (req.url && /^\/atsuki\/?(\?|#|$)/.test(req.url)) req.url = req.url.replace(/^\/atsuki\/?/, '/atsuki/index.html');
+  next();
+};
+
+export default defineConfig({
+  base: './',
+  plugins: [{
+    name: 'folder-index',
+    configureServer: server => { server.middlewares.use(folderIndex); },
+    configurePreviewServer: server => { server.middlewares.use(folderIndex); },
+  }],
+});

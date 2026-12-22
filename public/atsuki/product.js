@@ -37,9 +37,9 @@
       { name: "Tasks", step: 1, color: "#ff7868", reads: true },
       { name: "Gmail", step: 1, color: "#ffd078", reads: true },
       { name: "Drive", step: 1, color: "#ffb3c7", reads: true },
-      { name: "Claude", sub: "Haiku, Sonnet or Opus", step: 2, color: "#ffe9ef" },
-      { name: "Her memory", sub: "past chats, her files", step: 3, color: "#e8455f" },
-      { name: "Your yes", sub: "or nothing changes", step: 4, color: "#ff86ad" },
+      { name: "Claude", step: 2, color: "#ffe9ef" },
+      { name: "Her memory", step: 3, color: "#e8455f" },
+      { name: "Your yes", step: 4, color: "#ff86ad" },
     ];
     const CLAUDE = 4, MEMORY = 5, YES = 6;
     const ENDS = [{ name: "Your computer" }, { name: "Your iPhone" }, { name: "A notification" }];
@@ -93,7 +93,7 @@
         t.y = geo.top + ((geo.bottom - geo.top) * i) / (TOOLS.length - 1);
         const el = labels[i];
         el.style.left = `${t.x}px`;
-        el.style.top = `${geo.phone ? t.y : t.y - 34}px`;
+        el.style.top = `${geo.phone ? t.y : t.y - 26}px`;
         el.style.transform = geo.phone ? "translate(14px, -50%)" : "translate(-50%, -50%)";
         el.style.textAlign = geo.phone ? "left" : "center";
         el.querySelector("small")?.toggleAttribute("hidden", geo.phone);
@@ -287,9 +287,30 @@
     if (!input || !list) return;
     const rows = [...list.querySelectorAll("li")];
     const none = document.querySelector(".cmd-none");
+    // Her answer: the chosen line's reply, typed out a few letters a frame (at once for reduced motion).
+    const said = document.querySelector(".cmd-said");
+    const uses = document.querySelector(".cmd-uses");
+    let typing = 0;
+    const answer = (row) => {
+      if (!said || !row?.dataset.reply) return;
+      const text = row.dataset.reply;
+      uses.textContent = row.dataset.uses || "";
+      cancelAnimationFrame(typing);
+      if (reduce) { said.textContent = text; return; }
+      let n = 0;
+      const step = () => {
+        n = Math.min(text.length, n + 2);
+        said.textContent = text.slice(0, n);
+        if (n < text.length) typing = requestAnimationFrame(step);
+      };
+      step();
+    };
+    let current = null;
     const select = (row) => {
       rows.forEach((r) => r.setAttribute("aria-selected", String(r === row)));
       if (row) input.setAttribute("aria-activedescendant", row.id); else input.removeAttribute("aria-activedescendant");
+      if (row && row !== current) answer(row);
+      current = row;
     };
     const visible = () => rows.filter((r) => !r.hidden);
     input.addEventListener("input", () => {
@@ -310,7 +331,16 @@
       row.addEventListener("click", () => select(row));
       if (matchMedia("(hover: hover) and (pointer: fine)").matches) row.addEventListener("pointerenter", () => select(row));
     });
+    current = rows[0];
     select(rows[0]);
+  })();
+
+  /* ---------- She notices when you leave ---------- */
+  (() => {
+    const title = document.title;
+    document.addEventListener("visibilitychange", () => {
+      document.title = document.hidden ? "Come back. I'm waiting." : title;
+    });
   })();
 
   /* ---------- What a month costs, at the measured price per reply ---------- */

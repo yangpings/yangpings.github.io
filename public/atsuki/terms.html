@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12040a" />
+    <meta name="theme-color" content="#0e0307" />
     <link rel="icon" type="image/webp" href="../images/optimized/favicon.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" />
     <link rel="stylesheet" href="atsuki.css" />
     <meta name="description" content="The terms for using Atsuki, a personal assistant." />
     <title>Terms of service: Atsuki</title>
@@ -15,21 +15,23 @@
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="bar">
-      <a class="home" href="../">Eric Yang</a>
+      <a class="mark" href="./">Atsuki</a>
       <nav aria-label="Atsuki">
-        <a href="./">Atsuki</a>
+        <a href="./">Atsuki home</a>
         <a href="privacy.html">Privacy policy</a>
         <a href="terms.html" aria-current="page">Terms of service</a>
+        <a href="../">Eric Yang</a>
       </nav>
     </header>
     <main id="content">
       <div class="docs wrap">
       <article class="doc" aria-labelledby="title">
-        <h1 id="title">Terms of service</h1>
-        <p class="meta">The conditions for using Atsuki, a personal assistant. Effective December 17, 2026.</p>
-        <div class="summary">
-          <p>Atsuki is personal software, provided as it is. Check anything important yourself, and keep your own alarms for things you can't afford to miss.</p>
-        </div>
+        <header class="doc-head">
+          <h1 id="title">Terms of service</h1>
+          <p class="meta">The conditions for using Atsuki, a personal assistant. <span>Effective <time>December 17, 2026</time></span></p>
+          <p class="summary"><strong>In short.</strong> Atsuki is personal software, provided as it is. Check anything important yourself, and keep your own alarms for things you can't afford to miss.</p>
+          <dl class="facts"><div><dt>What she is</dt><dd>Personal software</dd></div><div><dt>Offered to the public</dt><dd>No</dd></div><div><dt>Warranty</dt><dd>None, provided as it is</dd></div><div><dt>Who approves changes</dt><dd>You</dd></div></dl>
+        </header>
 
         <h2 id="what-atsuki-is">What Atsuki is</h2>
         <p>Atsuki is a personal assistant that Eric Yang built and runs for himself. It is not a commercial product or a public service, and no one is offered an account.</p>
@@ -56,7 +58,12 @@
         <h2 id="contact">Contact</h2>
         <p>Reach Eric Yang through <a href="https://github.com/yangpings">github.com/yangpings</a>.</p>
       </article>
-        <nav class="toc" aria-label="On this page">
+        <aside class="toc">
+          <figure class="her-note">
+            <img src="portrait.png" width="570" height="640" alt="" />
+            <figcaption><span class="her-name">A note from Atsuki</span>I’ll try my very best for you, but I’m still software. Check the important things yourself, and keep your own alarm for anything you can’t miss. I’d hate for you to blame me.</figcaption>
+          </figure>
+          <nav aria-label="On this page">
           <p class="toc-h">On this page</p>
           <ol>
             <li><a href="#what-atsuki-is">What Atsuki is</a></li>
@@ -67,20 +74,18 @@
             <li><a href="#changes">Changes</a></li>
             <li><a href="#contact">Contact</a></li>
           </ol>
-        </nav>
+          </nav>
+        </aside>
       </div>
     </main>
-    <footer>
-      <div class="foot">
-        <p class="name">Atsuki</p>
-        <nav aria-label="Footer">
-          <a href="./">Home</a>
-          <a href="privacy.html">Privacy policy</a>
-          <a href="terms.html">Terms of service</a>
-          <a href="https://github.com/yangpings">Contact on GitHub</a>
-          <a href="../">Eric Yang</a>
-        </nav>
+    <footer class="foot">
+      <div class="foot-cols">
+        <div><p>Atsuki</p><a href="./">Her page</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div>
+        <div><p>Eric Yang</p><a href="../">Portfolio</a><a href="https://github.com/yangpings">GitHub</a></div>
+        <div><p>Reach me</p><a href="https://github.com/yangpings">On GitHub</a></div>
       </div>
+      <p class="foot-legal">© 2026 Eric Yang. A personal project, not a service.</p>
     </footer>
+    <script src="legal.js" defer></script>
   </body>
 </html>

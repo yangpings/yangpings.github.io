@@ -37,17 +37,53 @@
   gsap.to(".hero-film video", { yPercent: 6, scale: 1.05, ease: "none", scrollTrigger: heroExit });
   gsap.fromTo(".hero-film", { "--dim": 0 }, { "--dim": 0.4, ease: "none", scrollTrigger: heroExit });
 
-  // Beside each of her screens, the paragraph's words light up as it is read.
-  document.querySelectorAll(".exhibit-text p:not(.small)").forEach((p) => {
-    const split = SplitText.create(p, { type: "words" });
-    gsap.fromTo(split.words, { opacity: 0.16 }, {
-      opacity: 1, ease: "none", stagger: 0.05,
-      scrollTrigger: { trigger: p, start: "top 82%", end: "bottom 45%", scrub: true },
+  // A day with her: on wide screens the row holds still and slides sideways with the scroll. The field
+  // turns from dawn to night, and a sun rises over the moments, sets, and comes back pale as the moon.
+  const day = document.querySelector(".day");
+  const track = day?.querySelector(".day-track");
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 901px)", () => {
+    if (!day || !track) return;
+    day.classList.add("is-live");
+    const pin = day.querySelector(".day-pin");
+    const sun = day.querySelector(".day-sun");
+    const distance = () => Math.max(0, track.scrollWidth - innerWidth);
+    const sky = gsap.timeline({ defaults: { ease: "none" } })
+      .to(track, { x: () => -distance(), duration: 1 }, 0)
+      .fromTo(day, { backgroundColor: "#3a0f1c" }, { backgroundColor: "#4a1622", duration: 0.35 }, 0)
+      .to(day, { backgroundColor: "#24091a", duration: 0.35 }, 0.35)
+      .to(day, { backgroundColor: "#07020a", duration: 0.3 }, 0.7);
+    const place = (p) => {
+      const w = innerWidth, h = pin.offsetHeight;
+      const x = w * (0.08 + 0.84 * p);
+      const y = h * (0.42 - 0.34 * Math.sin(Math.PI * p));
+      gsap.set(sun, { x, y, backgroundColor: p > 0.86 ? "#e9e4ff" : "#ffd078", boxShadow: p > 0.86 ? "0 0 40px 10px #c9c3ff55" : "0 0 40px 10px #ffd07866" });
+    };
+    ScrollTrigger.create({
+      trigger: day, start: "top top", end: () => `+=${distance()}`, pin, scrub: 0.6, animation: sky, invalidateOnRefresh: true,
+      onUpdate: (self) => place(self.progress), onRefresh: (self) => place(self.progress),
+    });
+    // Each moment's words rise as it slides into view.
+    gsap.utils.toArray(".moment").forEach((moment) => {
+      gsap.from(moment.querySelectorAll(".moment-text > *"), {
+        y: 30, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.08,
+        scrollTrigger: { trigger: moment, containerAnimation: sky, start: "left 75%", once: true },
+      });
+    });
+    return () => day.classList.remove("is-live");
+  });
+  mm.add("(max-width: 900px)", () => {
+    gsap.utils.toArray(".moment").forEach((moment) => {
+      // Rise only, without fading: on a phone the moments are never hidden, even before they're reached.
+      gsap.from(moment.querySelectorAll(".moment-text > *, .moment-pic"), {
+        y: 36, duration: 0.9, ease: "power3.out", stagger: 0.08, clearProps: "transform,opacity",
+        scrollTrigger: { trigger: moment, start: "top 82%", once: true },
+      });
     });
   });
 
   // Blocks rise in, batched so neighbours arriving together stagger.
-  const risers = gsap.utils.toArray(".exhibit-shot, .exhibit-phones, .exhibit-text h2, .exhibit-text .small, .measured > h2, .calc, .cmd-q");
+  const risers = gsap.utils.toArray(".day-title, .cmd-h, .cmd-reply, .measured > h2, .cmd-q");
   gsap.set(risers, { opacity: 0, y: 28 });
   ScrollTrigger.batch(risers, {
     start: "top 90%", once: true,
@@ -87,7 +123,7 @@
 
   // Cards: a soft spotlight follows the pointer.
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".qa, .calc, .exhibit-shot").forEach((card) => {
+    document.querySelectorAll(".qa, .calc, .cmd-bubble").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--spot-x", `${e.clientX - r.left}px`);
