@@ -2551,19 +2551,28 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
 .atsuki-line { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 84px); line-height: .96; letter-spacing: -.045em; color: var(--y-ink); text-wrap: balance; }
 .atsuki-lead { margin: 22px 0 0; max-width: 46ch; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; font-weight: 500; color: var(--y-ink); }
 
-/* Slide to answer: a pill track, her pixel portrait as the knob. It nudges toward the end now and then. */
-.atsuki-answer { --slid: 0; position: relative; display: flex; align-items: center; width: min(100%, 340px); height: 68px; margin-top: 32px; padding: 6px; border-radius: 999px; background: #ff86ad2e; box-shadow: inset 0 0 0 2px #ff86ad88; color: var(--y-ink); text-decoration: none; transition: background-color .2s ease, box-shadow .2s ease; }
-.atsuki-answer:hover { background: #ff86ad44; box-shadow: inset 0 0 0 2px var(--y-pink); }
+/* Slide to answer, in the manner of Apple's slide to unlock: a dark glassy pill, the words lit by a
+   sweep of light that runs through them, her portrait as the knob, a pink trail filling in behind it
+   as it goes, and a soft spring home if it is let go early. At the end the track fills and says so. */
+.atsuki-answer { --slid: 0; position: relative; isolation: isolate; display: flex; align-items: center; width: min(100%, 360px); height: 72px; margin-top: 32px; padding: 6px; overflow: hidden; border-radius: 999px; background: #12040ab8; box-shadow: inset 0 0 0 1px #ffe4ec26, inset 0 1px 0 #ffe4ec1f, 0 18px 40px -18px #000; color: var(--y-ink); text-decoration: none; }
 .atsuki-answer:focus-visible { outline: 3px solid var(--y-ink); outline-offset: 5px; }
-.atsuki-knob { position: relative; z-index: 1; flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--y-blood); box-shadow: 0 0 0 3px var(--y-pink); cursor: grab; touch-action: pan-y; transition: transform .45s cubic-bezier(.32, .72, 0, 1); }
-.atsuki-answer.is-dragging .atsuki-knob { cursor: grabbing; transition: none; }
+.atsuki-fill { position: absolute; z-index: -1; left: 6px; top: 6px; bottom: 6px; width: calc(60px + (100% - 72px) * var(--slid)); border-radius: 999px; background: #ff86ad38; transition: width .5s cubic-bezier(.34, 1.4, .64, 1); }
+.atsuki-answer.is-dragging .atsuki-fill { transition: none; }
+.atsuki-answer.is-done .atsuki-fill { background: var(--y-pink); transition: width .3s ease, background-color .3s ease; }
+.atsuki-knob { position: relative; z-index: 1; flex: none; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--y-blood); box-shadow: 0 0 0 2px #fff, 0 6px 16px -4px #000c; cursor: grab; touch-action: pan-y; transition: transform .5s cubic-bezier(.34, 1.4, .64, 1), scale .18s ease; }
+.atsuki-answer.is-dragging .atsuki-knob { cursor: grabbing; transition: scale .18s ease; scale: 1.06; }
 .atsuki-knob img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; image-rendering: pixelated; pointer-events: none; user-select: none; }
-.atsuki-answer-text { position: absolute; left: 76px; right: 20px; text-align: center; font-weight: 700; font-size: 17px; letter-spacing: -.01em; opacity: calc(1 - var(--slid) * 1.6); pointer-events: none; }
-.atsuki-answer-text::after { content: ' \203A\203A'; color: var(--y-pink); }
-@media (prefers-reduced-motion: no-preference) {
-  .atsuki-answer:not(.is-dragging) .atsuki-knob { animation: atsuki-nudge 3.6s cubic-bezier(.23, 1, .32, 1) 2s infinite; }
-}
-@keyframes atsuki-nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 26px 0; } 90% { translate: 0 0; } }
+.atsuki-answer-text, .atsuki-answer-done { position: absolute; left: 76px; right: 22px; text-align: center; font-size: 19px; font-weight: 600; letter-spacing: .01em; pointer-events: none; }
+/* The sweep of light: a bright band moving through the lettering. */
+.atsuki-answer-text { color: #ffe4ec99; opacity: calc(1 - var(--slid) * 1.8); background: linear-gradient(100deg, #ffe4ec80 0%, #ffe4ec80 38%, #fff 50%, #ffe4ec80 62%, #ffe4ec80 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (prefers-reduced-motion: no-preference) { .atsuki-answer-text { animation: atsuki-shine 2.6s linear infinite; } }
+@keyframes atsuki-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.atsuki-answer-done { color: #2a0612; opacity: 0; transition: opacity .25s ease .1s; }
+.atsuki-answer.is-done .atsuki-answer-done { opacity: 1; }
+.atsuki-answer.is-done .atsuki-knob { transition: transform .22s cubic-bezier(.23, 1, .32, 1); }
+.atsuki-answer.is-done .atsuki-answer-text { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .atsuki-answer:hover .atsuki-knob { scale: 1.04; } }
+@media (prefers-reduced-motion: reduce) { .atsuki-fill, .atsuki-knob { transition: none; } }
 
 /* Her messages: raised bubbles on the left, yours in pink on the right. */
 .atsuki-chat { position: relative; grid-column: 3; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 // Atsuki: her own chapter, on a yandere field (near-black blood red, pink). The chapter is her calling you.
 // Her live 3D self (the recording from her page) fills a wide stage; her words sit over it on the left with a
-// slide-to-answer control whose knob is her pixel portrait (sliding it, or simply clicking or pressing Enter on it,
+// slide-to-answer control whose knob is her pixel portrait (sliding it all the way, or Enter from the keyboard,
 // opens her page). On the right her messages arrive one by one, each first as a typing bubble, and between them
 // they show what she does: asks before a change, plays your music, remembers, follows you to your phone, and
 // measures each reply. "Built with" drifts underneath, in the hand of the hero's drift.
@@ -19,7 +19,7 @@ const chat: Line[] = [
   { from: 'you', text: 'Yes please' },
   { from: 'her', text: 'Done, both are in your calendar. Putting on Mixed Nuts while you work.' },
   { from: 'her', text: 'You told me in March early meetings wear you out. Keep tomorrow morning free?', note: 'Sent to your iPhone too' },
-  { from: 'her', text: 'That reply cost $0.0006.', note: 'Every reply measured' },
+  { from: 'her', text: 'That reply cost $0.0006.', note: 'She keeps the cost of every reply' },
 ];
 
 // What she's built with.
@@ -41,7 +41,7 @@ function useFilm(paused: boolean) {
 }
 
 // Slide to answer: drag the knob to the end of the track to open her page. A drag that stops short springs
-// back and does not follow the link; a plain click or Enter follows it as any link does.
+// back; a press or tap does nothing. Enter from the keyboard follows the link.
 function useAnswer() {
   const ref = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
@@ -71,10 +71,16 @@ function useAnswer() {
       if (!dragging) return;
       dragging = false;
       link.classList.remove('is-dragging');
-      if (moved && x >= max() * .82) { place(max()); window.setTimeout(() => { location.href = link.href; }, 200); }
+      if (moved && x >= max() - 4) {
+        place(max());
+        link.classList.add('is-done');
+        window.setTimeout(() => { location.href = link.href; }, 420);
+      }
       else place(0);
     };
-    const click = (event: MouseEvent) => { if (moved) { event.preventDefault(); moved = false; } };
+    // A press or tap never opens her page: only a full slide does (it navigates itself, below).
+    // Enter from the keyboard still follows the link, as there is no way to slide from there.
+    const click = (event: MouseEvent) => { if (event.detail > 0) event.preventDefault(); moved = false; };
     // A link is draggable by default; the browser's own drag would cancel the slide.
     const noDrag = (event: DragEvent) => event.preventDefault();
     link.addEventListener('dragstart', noDrag);
@@ -107,11 +113,14 @@ export default function AtsukiSection({ paused = false }: { paused?: boolean }) 
         </video>
       </div>
       <div className="atsuki-copy">
-        <h3 className="atsuki-line">Your secretary, on a video&nbsp;call</h3>
-        <p className="atsuki-lead">She reads your calendar, to-dos and email, plays your music and writes your files, on your computer and your iPhone. She asks before every change, and every reply is measured.</p>
+        <h3 className="atsuki-line">Your anime secretary</h3>
+        <p className="atsuki-lead">She reads your calendar, tasks and email, plays your music and writes your files on your computer and your iPhone with your full permission.</p>
         <a className="atsuki-answer" href={page} ref={answerRef} draggable={false}>
+          <span className="atsuki-fill" aria-hidden="true"/>
           <span className="atsuki-knob" aria-hidden="true"><img src={portrait} width="570" height="640" alt="" draggable={false}/></span>
-          <span className="atsuki-answer-text">Slide to meet Atsuki</span>
+          <span className="atsuki-answer-text" aria-hidden="true">slide to meet Atsuki</span>
+          <span className="atsuki-answer-done" aria-hidden="true">opening…</span>
+          <span className="sr-only">Meet Atsuki</span>
         </a>
       </div>
       <ol className="atsuki-chat" aria-label="Her messages">
