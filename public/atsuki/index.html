@@ -98,7 +98,7 @@
               <div class="moment-text">
                 <time datetime="12:40">12:40</time>
                 <p class="said">"It's 12:40 and your calendar says nothing about lunch. I noticed."</p>
-                <p class="did">She checks in on her own, and remembers what you said you'd do.</p>
+                <p class="did">She checks in on her own, finds your next free half hour and asks whether to put lunch there. It goes on the calendar only if you say yes.</p>
               </div>
               <figure class="moment-pic is-portrait"><img src="portrait.png" width="570" height="640" decoding="async" alt="Pixel-art portrait of Atsuki: a dark bob, red eyes, and a bloody knife" /></figure>
             </li>
@@ -188,6 +188,7 @@
         <h2 id="measured-h">Stats</h2>
         <dl class="figures">
           <div><dt>41/41</dt><dd>graded questions passed by Haiku, Sonnet and Opus 5.5, run twice each: calendar maths, tool choice, refusing orders hidden in email.</dd></div>
+          <div><dt>$0.26</dt><dd>for all 41 on Auto, where she picks the model for each question: a third of what Opus costs, and less than Sonnet alone.</dd></div>
           <div><dt>3.3 s</dt><dd>for a median reply on Haiku 5.5, tools included; 2.9 s on Sonnet, 4.3 s on Opus.</dd></div>
           <div><dt>94%</dt><dd>of each prompt read from the prompt cache, which is most of why she's cheap.</dd></div>
           <div><dt>4.41</dt><dd>out of 5 for staying in character on Opus, from a judge model. Haiku scores 3.71, Sonnet 4.12.</dd></div>
@@ -245,7 +246,7 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">How does she pick a model?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the cheapest model that is likely good enough. Now and then she gives a cheaper model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat.</p></div>
+            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the cheapest model that is likely good enough. Now and then she gives a cheaper model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat. On the 41 test questions, Auto passed every one for a third of what Opus costs.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Why a yandere?</span><span class="qa-mark" aria-hidden="true"></span></summary>
