@@ -113,7 +113,7 @@ export default function AtsukiSection({ paused = false }: { paused?: boolean }) 
         </video>
       </div>
       <div className="atsuki-copy">
-        <h3 className="atsuki-line">Your anime assistant</h3>
+        <h3 className="atsuki-line">Your 2D assistant</h3>
         <p className="atsuki-lead">She reads your calendar, tasks and email, plays your music and writes your files on your computer and your iPhone with your full permission.</p>
         <a className="atsuki-answer" href={page} ref={answerRef} draggable={false}>
           <span className="atsuki-fill" aria-hidden="true"/>
