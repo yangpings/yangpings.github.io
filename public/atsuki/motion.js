@@ -14,10 +14,11 @@
   const root = document.documentElement;
   root.classList.add("has-motion");
 
-  // Scroll progress bar.
+  // Scroll progress bar, over the page's whole scroll. It's measured after every other trigger
+  // (refreshPriority -1): measured first, it missed the length the pinned day adds, and filled early.
   gsap.fromTo(".scroll-progress", { scaleX: 0 }, {
     scaleX: 1, ease: "none",
-    scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: true },
+    scrollTrigger: { start: 0, end: "max", scrub: true, refreshPriority: -1, invalidateOnRefresh: true },
   });
 
   // Opening: her film opens like a curtain, the giant name rises, the rest follows beneath it.

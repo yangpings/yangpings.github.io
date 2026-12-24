@@ -11,7 +11,6 @@ import MediaGallery from './components/MediaGallery';
 import { artworks, preview, visualArchive } from './media';
 import Background from './components/Background';
 import ExperienceTabs from './components/ExperienceTabs';
-import Roadmap from './components/Roadmap';
 import Blog from './components/Blog';
 import HeroDrift from './components/HeroDrift';
 import VantaBackdrop from './components/VantaBackdrop';
@@ -30,7 +29,7 @@ import { applyMotionPaused, storedMotionPaused } from './motionPause';
 const heroNet = { color: 0xff7868, points: 11, maxDistance: 21, spacing: 17, showDots: true };
 const contactGlobe = { color: 0x280d15, color2: 0xfff1db, backgroundColor: 0xff7868, size: .9, points: 9, maxDistance: 19, spacing: 16 };
 
-const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#atsuki', 'Atsuki'], ['#skills', 'Skills'], ['#background', 'Background'], ['#creative', 'Art'], ['#roadmap', 'Roadmap'], ['#contact', 'Contact']];
+const sections = [['#about', 'About'], ['#world', 'World.exe'], ['#research', 'Research'], ['#atsuki', 'Atsuki'], ['#skills', 'Skills'], ['#background', 'Timeline'], ['#creative', 'Art'], ['#contact', 'Contact']];
 
 export default function App() {
   const projectsRef = useSectionMotion('projects');
@@ -41,7 +40,7 @@ export default function App() {
   // The navigation link of the section under the middle of the screen is marked as current.
   const [activeSection, setActiveSection] = useState<string>();
   useEffect(() => {
-    // Track the full Background chapter and both the Art introduction and gallery.
+    // Track the full Timeline chapter and both the Art introduction and gallery.
     const targets = sections.flatMap(([href]) => Array.from(document.querySelectorAll<HTMLElement>(href === '#background' ? '#experience' : href === '#creative' ? '#creative, .side-quests, .image-archive' : href)));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) setActiveSection(entry.target.id === 'experience' ? '#background' : entry.target.matches('.side-quests, .image-archive') ? '#creative' : `#${entry.target.id}`);
@@ -79,7 +78,7 @@ export default function App() {
     <a className="skip-link" href="#research">Skip to research</a>
     {/* Click sparks anywhere on the site. Burgundy is in the mix so bursts show on the coral and gold chapters too. */}
     <ClickSpark className="site-sparks" sparkColor={['#ffd078', '#ff7868', '#fff1db', '#280d15']} sparkCount={10} sparkRadius={34} sparkSize={12} duration={550} glow={.5}>
-    <header className="site-header"><a className="wordmark" href="#" aria-label="Eric Yang, back to top"><img className="brand-logo" src={preview('logo.png')} alt="" width="40" height="40"/></a><button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(open => !open)}><span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span><span className="menu-bars" aria-hidden="true"/></button><nav id="main-nav" className={menuOpen ? 'is-open' : undefined} aria-label="Main navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setMenuOpen(false); }} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }}>{sections.map(([href, label], index) => <a key={href} href={href} className="nav-link" aria-current={activeSection === href ? 'true' : undefined} style={{ '--item': index } as CSSProperties}>{label}</a>)}<span className="nav-actions"><a className="nav-cv" href={links.cv} target="_blank" rel="noreferrer"><Icon name="cv"/>CV</a><a className="nav-icon" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github"/></a><a className="nav-icon" href={links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin"/></a></span></nav><button className="motion-toggle" data-motion-toggle aria-pressed={motionPaused} aria-label={motionPaused ? 'Play motion' : 'Pause motion'} title={motionPaused ? 'Play motion' : 'Pause motion'} onClick={() => setMotionPaused(paused => !paused)}><span className={`motion-glyph${motionPaused ? ' is-paused' : ''}`} aria-hidden="true"/></button></header>
+    <header className="site-header"><a className="wordmark" href="#" aria-label="Eric Yang, back to top"><img className="brand-logo" src={preview('logo.png')} alt="" width="40" height="40"/></a><button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(open => !open)}><span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span><span className="menu-bars" aria-hidden="true"/></button><nav id="main-nav" className={menuOpen ? 'is-open' : undefined} aria-label="Main navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setMenuOpen(false); }} onKeyDown={event => { if (event.key === 'Escape') setMenuOpen(false); }}>{sections.map(([href, label], index) => <a key={href} href={href} className="nav-link" aria-current={activeSection === href ? 'true' : undefined} style={{ '--item': index } as CSSProperties}>{label}</a>)}<span className="nav-actions"><a className="nav-cv" href={links.cv} target="_blank" rel="noreferrer"><Icon name="cv"/>CV</a><a className="nav-icon" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github"/></a><a className="nav-icon" href={links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin"/></a><a className="nav-icon" href="./roadmap/" aria-label="Roadmap" title="Roadmap"><Icon name="roadmap"/></a></span></nav><button className="motion-toggle" data-motion-toggle aria-pressed={motionPaused} aria-label={motionPaused ? 'Play motion' : 'Pause motion'} title={motionPaused ? 'Play motion' : 'Pause motion'} onClick={() => setMotionPaused(paused => !paused)}><span className={`motion-glyph${motionPaused ? ' is-paused' : ''}`} aria-hidden="true"/></button></header>
     <main>
       <SplitStage className="field-ground opening" pictures={[
         { src: preview('aboutme.jpg'), alt: 'Eric Yang outdoors among green plants' },
@@ -101,7 +100,7 @@ export default function App() {
       </section>
       <AtsukiSection paused={motionPaused}/>
       <Skills/>
-      <section id="experience" className="experience-section field-plum" aria-label="Education and experience" data-chapter="Background">
+      <section id="experience" className="experience-section field-plum" aria-label="Education and experience" data-chapter="Timeline">
         <Background/><ExperienceTabs/>
       </section>
       <SplitStage className="field-gold art-split" side="right" pictures={[
@@ -118,7 +117,6 @@ export default function App() {
           <MediaGallery items={visualArchive} label="Visual archive" linkOut/>
         </DragRow>
       </section>
-      <div className="field-plum roadmap-field"><Roadmap/></div>
       <div className="field-gold blog-field"><Blog/></div>
       <Band paused={motionPaused} reverse items={['Illustration', 'Original characters', 'Singing', 'Drums', 'Rhythm games', 'Travel']}/>
       <section id="contact" className="contact-section field-coral" aria-labelledby="contact-title" data-chapter="Contact"><VantaBackdrop effect="globe" options={contactGlobe}/>
