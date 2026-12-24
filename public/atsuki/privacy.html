@@ -66,7 +66,8 @@
         <h2 id="who-it-is-shared-with">Who it is shared with</h2>
         <ul>
           <li><strong>Anthropic.</strong> To write its replies, Atsuki sends your messages and the Google data needed to answer them (for example, today's events or an email you asked about) to Anthropic's Claude API. Anthropic processes this data under its <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>, and does not use it to train its models.</li>
-          <li><strong>Google.</strong> If place search is turned on, searches such as "quiet cafe near me" go to the Google Maps Places API.</li>
+          <li><strong>Google.</strong> If place search is turned on, searches such as "quiet cafe near me" go to the Google Maps Places API. If travel time is turned on, the start, the destination and the arrival time of a trip you plan go to the Google Routes API.</li>
+          <li><strong>OpenStreetMap.</strong> To draw the streets and coastline behind a route, the corners of the box around it (and nothing else: no addresses or place names) are sent to OpenStreetMap's public Overpass service. Each area is then kept on your computer.</li>
           <li><strong>YouTube.</strong> Music searches go to the YouTube Data API, and songs play in YouTube's own embedded player, which works under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
           <li><strong>LRCLIB.</strong> To show lyrics, the title and artist of the song playing (and nothing else) are sent to lrclib.net.</li>
           <li><strong>Discord.</strong> Only if you turn it on: the name of the song playing is shown on your Discord profile through the Discord app on your computer. Nothing you say to Atsuki is sent.</li>
