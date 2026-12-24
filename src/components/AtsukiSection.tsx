@@ -13,17 +13,18 @@ const film = `${import.meta.env.BASE_URL}atsuki/shots/her.webm`;
 const poster = `${import.meta.env.BASE_URL}atsuki/shots/her-poster.jpg`;
 const page = `${import.meta.env.BASE_URL}atsuki/`;
 
-type Line = { from: 'her' | 'you'; text: string; ask?: boolean; note?: string };
+type Line = { from: 'her' | 'you'; text: string; ask?: boolean; note?: string; lang?: string };
 const chat: Line[] = [
   { from: 'her', text: 'Your advisor moved the sync to 3 pm. Shall I push the gym to 6?', ask: true },
   { from: 'you', text: 'Yes please' },
   { from: 'her', text: 'Done, both are in your calendar. Putting on Mixed Nuts while you work.' },
-  { from: 'her', text: 'You told me in March early meetings wear you out. Keep tomorrow morning free?', note: 'Sent to your iPhone too' },
+  { from: 'her', text: 'You told me in March early meetings wear you out. Keep tomorrow morning free?', note: 'Sent to your phone too' },
+  { from: 'her', text: 'おつかれ～！！今日の予定はあと一個だけだよ', lang: 'ja', note: 'In Japanese or Chinese, if you switch her' },
   { from: 'her', text: 'That reply cost $0.0006.', note: 'She keeps the cost of every reply' },
 ];
 
 // What she's built with.
-const stack = ['Claude API', 'Tool use', 'Adaptive model routing', 'Evals + LLM judge', 'BM25 retrieval', 'Web Push', 'three.js + VRM'];
+const stack = ['Claude API', 'Tool use', 'Adaptive model routing', 'Evals + LLM judge', 'BM25 retrieval', 'Local LLM', 'Kokoro speech', 'Web Push', 'three.js + VRM'];
 
 function useFilm(paused: boolean) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -114,7 +115,7 @@ export default function AtsukiSection({ paused = false }: { paused?: boolean }) 
       </div>
       <div className="atsuki-copy">
         <h3 className="atsuki-line">Your 2D assistant</h3>
-        <p className="atsuki-lead">She reads your calendar, tasks and email, plays your music and writes your files on your computer and your iPhone with your full permission.</p>
+        <p className="atsuki-lead">She reads your calendar, tasks and email, plays your music and writes your files on your computer and your phone with your full permission.</p>
         <a className="atsuki-answer" href={page} ref={answerRef} draggable={false}>
           <span className="atsuki-fill" aria-hidden="true"/>
           <span className="atsuki-knob" aria-hidden="true"><img src={portrait} width="570" height="640" alt="" draggable={false}/></span>
@@ -127,7 +128,7 @@ export default function AtsukiSection({ paused = false }: { paused?: boolean }) 
         {chat.map((line, index) => <li key={index} className={`atsuki-msg is-${line.from}`}>
           {line.from === 'her' && <span className="atsuki-dots" aria-hidden="true"><i/><i/><i/></span>}
           <span className="sr-only">{line.from === 'her' ? 'Atsuki: ' : 'You: '}</span>
-          <span className="atsuki-words">{line.text}</span>
+          <span className="atsuki-words" lang={line.lang}>{line.text}</span>
           {line.ask && <span className="atsuki-asks" aria-hidden="true"><b>Yes</b><b>Not now</b></span>}
           {line.note && <small className="atsuki-note">{line.note}</small>}
         </li>)}

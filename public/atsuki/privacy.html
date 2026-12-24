@@ -57,6 +57,7 @@
         <ul>
           <li>Atsuki runs on your computer. Your Google sign-in token, the facts and reminders you ask it to keep, and recent conversation history are stored in a folder on that computer.</li>
           <li>Emails, events, files and playlists are read from Google when needed and are not copied into permanent storage, apart from what appears in the conversation history.</li>
+          <li>When Atsuki reads replies out loud, the speech is made on your computer by an open-source model. Its files download once from GitHub; no text or audio is sent anywhere.</li>
           <li>The YouTube sign-in is kept in its own token, separate from the Calendar and Gmail one.</li>
           <li>While music plays, Atsuki listens to what the computer's speakers play to find the beat, so her 3D character can nod along. No sound is recorded or saved: only the tempo and the timing of a beat are kept, in memory, and nothing about it leaves the computer. It stops listening when the music stops.</li>
           <li>Nothing is stored on servers run by the developer. There are none.</li>
@@ -70,7 +71,7 @@
           <li><strong>LRCLIB.</strong> To show lyrics, the title and artist of the song playing (and nothing else) are sent to lrclib.net.</li>
           <li><strong>Discord.</strong> Only if you turn it on: the name of the song playing is shown on your Discord profile through the Discord app on your computer. Nothing you say to Atsuki is sent.</li>
           <li><strong>Tailscale.</strong> Only if you turn on phone access: your own phone reaches Atsuki on your computer through Tailscale, a private network between your own devices. The connection is encrypted from the phone to the computer; Tailscale doesn't see what's said.</li>
-          <li><strong>Apple's push service.</strong> Only if you turn on notifications on your iPhone: when a reminder or message arrives while the app is closed, its text is encrypted on your computer so that only your phone can read it, then sent through Apple's push service to the phone. Apple carries the encrypted message but can't read it.</li>
+          <li><strong>Your phone's push service.</strong> Only if you turn on notifications on your phone: when a reminder or message arrives while the app is closed, its text is encrypted on your computer so that only your phone can read it, then sent through the phone's push service (Apple's on an iPhone, Google's on Android). That service carries the encrypted message but can't read it.</li>
           <li><strong>YouTube Music app.</strong> On your phone, songs you play open in the YouTube Music app, which works under Google's privacy policy.</li>
           <li>No one else. Google user data is not transferred, sold or disclosed to any other party, except where the law requires it.</li>
           <li>No person reads your Google data, except you.</li>

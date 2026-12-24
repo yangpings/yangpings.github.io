@@ -408,3 +408,33 @@ html:not(.has-motion) .scroll-progress { display: none; }
   .action:hover { translate: none; }
   .moment-pic img:hover { scale: none; }
 }
+
+/* The hero's link to her code: a plain underlined line beside the figures. */
+.hero-code { color: var(--ink); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .hero-code:hover { color: var(--accent); } }
+
+/* 16:30, her languages: the switch from her composer, and a message in each. */
+.frag-langs { display: grid; gap: 14px; width: min(100%, 520px); }
+.frag-switch { display: flex; gap: 2px; justify-self: start; margin: 0; padding: 2px; background: #07020a; font-size: 14px; font-weight: 700; }
+.frag-switch span, .frag-switch b { padding: 8px 14px; color: var(--soft); }
+.frag-switch b { background: var(--raised); color: var(--accent); }
+.frag-bubble { margin: 0; padding: 16px 18px; background: var(--raised); color: var(--ink); font-size: 18px; line-height: 1.6; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.frag-bubble:last-child { margin-left: clamp(0px, 4vw, 48px); }
+
+/* 19:40, her voice: the speaker from her call, and the sound she's making. */
+.frag-voice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; width: min(100%, 520px); padding: 18px 22px; background: var(--raised); }
+.frag-speaker { width: 40px; height: 40px; background: var(--ink); clip-path: polygon(0 35%, 30% 35%, 62% 8%, 62% 92%, 30% 65%, 0 65%); }
+.frag-voice p { margin: 0; display: grid; }
+.frag-voice strong { font-size: 22px; }
+.frag-voice span:not(.frag-speaker):not(.frag-bars) { color: var(--soft); }
+
+/* Everything else she does: one plain list, two columns on a wide screen. */
+.also { padding: clamp(120px, 18vh, 220px) var(--margin) 0; }
+.also h2 { font-size: var(--t-display); margin-bottom: clamp(28px, 4vh, 48px); max-width: 18ch; }
+.also-list { margin: 0; padding: 0; list-style: none; columns: 2 380px; column-gap: clamp(32px, 5vw, 96px); max-width: 1240px; }
+.also-list li { break-inside: avoid; margin: 0 0 26px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; max-width: 52ch; }
+.also-list strong { color: var(--accent); }
+.also-list a { color: var(--ink); text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .frag-bars i:nth-child(6) { animation-delay: -.75s; } .frag-bars i:nth-child(7) { animation-delay: -.2s; }
+}

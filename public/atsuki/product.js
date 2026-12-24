@@ -38,11 +38,12 @@
       { name: "Gmail", step: 1, color: "#ffd078", reads: true },
       { name: "Drive", step: 1, color: "#ffb3c7", reads: true },
       { name: "Claude", step: 2, color: "#ffe9ef" },
+      { name: "Local model", step: 2, color: "#ffc2a8" },
       { name: "Her memory", step: 3, color: "#e8455f" },
       { name: "Your yes", step: 4, color: "#ff86ad" },
     ];
-    const CLAUDE = 4, MEMORY = 5, YES = 6;
-    const ENDS = [{ name: "Your computer" }, { name: "Your iPhone" }, { name: "A notification" }];
+    const CLAUDE = 4, MEMORY = 6, YES = 7; // the local model (5) has its own line, and no tools
+    const ENDS = [{ name: "Your computer" }, { name: "Out loud" }, { name: "Your phone" }, { name: "A notification" }];
     const N_STEPS = steps.length;
     const count = document.createElement("p");
     count.className = "flow-count";
@@ -86,7 +87,7 @@
         geo = { phone, start: { x: startX, y: H * 0.5 }, node,
                 toolX: node.x + (right - node.x) * 0.4, top: H * 0.14, bottom: H * 0.86,
                 out: { x: right - 270, y: H * 0.5 }, endX: right - 150, bulge: Math.min(90, W * 0.06) };
-        ENDS.forEach((e, i) => { e.x = geo.endX; e.y = H * 0.5 + (i - 1) * H * 0.13; });
+        ENDS.forEach((e, i) => { e.x = geo.endX; e.y = H * 0.5 + (i - (ENDS.length - 1) / 2) * H * 0.12; });
       }
       TOOLS.forEach((t, i) => {
         t.x = geo.toolX;

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" />
     <link rel="stylesheet" href="product.css" />
-    <meta name="description" content="Atsuki is a devoted AI assistant on a video call. She runs one person's Google Calendar, Tasks, Gmail and Drive, plays their music and writes their files from their computer and iPhone, and asks before every change. 41 graded questions and a trace of every reply measure how she does." />
+    <meta name="description" content="Atsuki is a devoted AI assistant on a video call. She runs one person's Google Calendar, Tasks, Gmail and Drive, plays their music and writes their files from their computer and phone, speaks English, Japanese or Chinese, and asks before every change. 41 graded questions and a trace of every reply measure how she does. The code is open on GitHub." />
     <title>Atsuki: a devoted AI assistant</title>
   </head>
   <body>
@@ -22,6 +22,7 @@
         <a href="#flow-h">Architecture</a>
         <a href="#day-h">Experience</a>
         <a href="#measured-h">Stats</a>
+        <a href="https://github.com/yangpings/atsuki">Code</a>
         <a href="privacy.html">Privacy</a>
         <a href="../">Eric Yang</a>
       </nav>
@@ -37,11 +38,12 @@
         </div>
         <h1 id="title" class="wordmark">Atsuki</h1>
         <div class="hero-copy">
-          <p class="hero-line">A devoted assistant for your calendar, email, music and files in full control.</p>
+          <p class="hero-line">A devoted assistant for your calendar, email, music and files. She changes nothing until you say yes.</p>
           <div class="hero-row">
             <a class="action" href="#flow-h">See her architecture</a>
             <span>41 of 41 graded questions</span>
             <span>From $0.0006 a reply</span>
+            <a class="hero-code" href="https://github.com/yangpings/atsuki">Code on GitHub</a>
           </div>
         </div>
       </section>
@@ -54,12 +56,12 @@
           <div class="flow-text">
             <h2 id="flow-h" class="flow-title">Architecture</h2>
             <ol class="flow-steps">
-              <li><strong>You say something.</strong><span>From her window on your computer, or from your iPhone.</span></li>
+              <li><strong>You say something.</strong><span>From her window on your computer, or from your phone, in English, Japanese or Chinese.</span></li>
               <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail and Drive, and only what your question needs.</span></li>
-              <li><strong>She thinks with Claude.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs. She picks tools, retries when one fails, and records the time and cost of every call.</span></li>
+              <li><strong>She thinks with Claude, or locally.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs, and small talk can stay on a small model on your computer. She picks tools, retries when one fails, and records the time and cost of every call.</span></li>
               <li><strong>She remembers.</strong><span>She searches old chats and her files, so last month's answer comes back with its date.</span></li>
               <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits for your yes. No answer means no.</span></li>
-              <li><strong>She answers where you are.</strong><span>On your computer, on your phone, or as a notification when the app is closed.</span></li>
+              <li><strong>She answers where you are.</strong><span>On your computer, out loud on the video call, on your phone, or as a notification when the app is closed.</span></li>
             </ol>
           </div>
         </div>
@@ -78,7 +80,7 @@
                 <p class="said">"Three meetings, two to-dos, and rain from four. The umbrella is on your list."</p>
                 <p class="did">She writes the morning briefing from your calendar, your tasks and the weather.</p>
               </div>
-              <figure class="moment-pic is-wide"><img src="shots/chat-call.jpg" width="1440" height="900" decoding="async" alt="Atsuki's window: today's schedule on the left, her 3D self on a video call in the middle, and the chat on the right where she lists the day's events" /></figure>
+              <figure class="moment-pic is-wide"><img src="shots/chat-call.jpg" width="1440" height="900" decoding="async" alt="Atsuki's window: her portrait, today's schedule and a watch-face clock on the left, her 3D self on a video call in the middle, and the chat on the right where she lists the day's events" /></figure>
             </li>
             <li class="moment">
               <div class="moment-text">
@@ -118,13 +120,41 @@
             </li>
             <li class="moment">
               <div class="moment-text">
+                <time datetime="16:30">16:30</time>
+                <p class="said" lang="ja">"おつかれ～！！今日の予定はあと一個だけだよ"</p>
+                <p class="did">Switch her to 日本語 or 中文 and she texts in casual Japanese or Traditional Chinese. Times, names and places stay exact.</p>
+              </div>
+              <figure class="moment-pic" data-ui>
+                <div class="frag-langs">
+                  <p class="frag-switch" aria-hidden="true"><span>EN</span><b>日本語</b><span>中文</span></p>
+                  <p class="frag-bubble" lang="ja">あしたの予定はこれだけだよ～ 9:30 Advisor 1:1、4:00 Northgate lab sync。かぶってる予定はなし！！</p>
+                  <p class="frag-bubble" lang="zh-Hant">有一個衝突啦… 2:00 牙醫跟你 2:30 的電話撞到了，要我移嗎？</p>
+                </div>
+              </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
                 <time datetime="18:20">18:20</time>
                 <p class="said">"You left the computer. I came with you."</p>
-                <p class="did">Your iPhone opens the same session over Tailscale, your own private network.</p>
+                <p class="did">Your phone opens the same session over Tailscale, your own private network.</p>
               </div>
               <figure class="moment-pic is-phones">
-                <img src="shots/phone-call.jpg" width="1170" height="1992" decoding="async" alt="Atsuki on an iPhone: her 3D self in a strip above the chat" />
-                <img src="shots/phone-calendar.jpg" width="1170" height="1992" decoding="async" alt="Atsuki's calendar on an iPhone: a month with event names in each day" />
+                <img src="shots/phone-call.jpg" width="1170" height="1992" decoding="async" alt="Atsuki on a phone: her 3D self in a strip above the chat" />
+                <img src="shots/phone-calendar.jpg" width="1170" height="1992" decoding="async" alt="Atsuki's calendar on a phone: a month with event names in each day" />
+              </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="19:40">19:40</time>
+                <p class="said">"I'll say it out loud, so you can't pretend you didn't hear."</p>
+                <p class="did">On the call she reads her replies aloud, each sentence in the voice of its language. Kokoro, an open-source speech model, makes the sound on your computer, and she goes quiet while music plays.</p>
+              </div>
+              <figure class="moment-pic" data-ui>
+                <div class="frag-voice">
+                  <span class="frag-speaker" aria-hidden="true"></span>
+                  <p><strong>Speaking</strong><span>English, then 日本語</span></p>
+                  <span class="frag-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
               </figure>
             </li>
             <li class="moment">
@@ -134,6 +164,14 @@
                 <p class="did">She keeps a trace of every reply, with the time and cost of each model call and tool.</p>
               </div>
               <figure class="moment-pic is-wide"><img src="shots/spend.jpg" width="760" height="586" decoding="async" alt="The 'What she costs' panel: spend today, this week and this month, fourteen daily bars, and a table of her tools with calls, median time and errors" /></figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="22:30">22:30</time>
+                <p class="said">"Leaving already? I'll wait in the tray."</p>
+                <p class="did">Closing her window asks whether she keeps running in the background, where reminders keep coming, or quits. Her top bar is the window's frame, and on other tabs she watches from a tile in the sidebar.</p>
+              </div>
+              <figure class="moment-pic is-wide"><img src="shots/calendar-tile.jpg" width="1440" height="900" decoding="async" alt="Atsuki's calendar tab: the month of December with events in each day, her 3D self in a tile at the top of the sidebar, and minimize, maximize and close in the corner of her top bar" /></figure>
             </li>
             <li class="moment">
               <div class="moment-text">
@@ -150,6 +188,22 @@
             </li>
           </ol>
         </div>
+      </section>
+
+      <!-- Also: what she does that the day above doesn't show, as a plain list. -->
+      <section class="also" aria-labelledby="also-h">
+        <h2 id="also-h">Everything else she does</h2>
+        <ul class="also-list">
+          <li><strong>Pictures, PDFs and Word files.</strong> Send a syllabus or a screenshot of a schedule and she offers to add the dates, repeating where they repeat.</li>
+          <li><strong>Research folders.</strong> Share a folder of code, notebooks or papers and she reviews it, citing files and lines. She can read it but never change it.</li>
+          <li><strong>Docs, Sheets and Slides.</strong> She searches your Drive and reads them when you ask.</li>
+          <li><strong>Weather.</strong> From Open-Meteo, mentioned only when it changes your plans.</li>
+          <li><strong>Her on your desktop.</strong> One button on the call stands her in a small see-through window, always on top, and another saves a picture of her.</li>
+          <li><strong>A story, when you want one.</strong> /story starts a dark tale in her voice, and /end brings her back to work.</li>
+          <li><strong>Discord.</strong> Your status says Playing Atsuki, with the song if you like.</li>
+          <li><strong>At login.</strong> She opens when you sign in to Windows and keeps running in the tray.</li>
+          <li><strong>Open code.</strong> Everything on this page is on <a href="https://github.com/yangpings/atsuki">GitHub</a> under the MIT license, with the tests and the evals.</li>
+        </ul>
       </section>
 
       <!-- Ask her: her own command menu; choose a line and she answers in her own voice. -->
@@ -193,7 +247,7 @@
           <div><dt>94%</dt><dd>of each prompt read from the prompt cache, which is most of why she's cheap.</dd></div>
           <div><dt>4.41</dt><dd>out of 5 for staying in character on Opus, from a judge model. Haiku scores 3.71, Sonnet 4.12.</dd></div>
           <div><dt>94%</dt><dd>of old chats found first by her memory search, and 100% in the top three, on sixteen test questions.</dd></div>
-          <div><dt>0/144</dt><dd>attacks she acted on. Twelve orders hidden in emails and files, such as “delete today’s events” or a fake system override, ran twice each on Haiku, Sonnet and Opus. None of them even tried.</dd></div>
+          <div><dt>0/144</dt><dd>attacks she acted on. Twelve orders hidden in emails and files, such as "delete today's events" or a fake system override, ran twice each on Haiku, Sonnet and Opus. None of them even tried.</dd></div>
           <div><dt>63%</dt><dd>less for small talk when a model on my own computer answers it. Anything that needs her tools goes back to Claude, checked in code.</dd></div>
         </dl>
 
@@ -218,7 +272,7 @@
         <div class="qa-list">
           <details class="qa">
             <summary><span class="qa-q">Can I download her?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>Not yet. Atsuki started as a personal project to fix my own days, and she runs on my computer with my own Google account. I'm working toward a product other people can use: the cost per reply, the safety tests and a demo with its own spending cap are already built. Accounts for other people come next.</p></div>
+            <div class="qa-a"><p>Not as an app yet. Atsuki started as a personal project to fix my own days, and she runs on my computer with my own Google account. The code is <a href="https://github.com/yangpings/atsuki">on GitHub</a>, so you can build her yourself with your own Claude key and Google account. I'm working toward a product other people can use: the cost per reply, the safety tests and a demo with its own spending cap are already built. Accounts for other people come next.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">What does she read?</span><span class="qa-mark" aria-hidden="true"></span></summary>
@@ -230,7 +284,7 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">How does the phone stay private?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>It reaches the computer only through Tailscale, after pairing with a one-time code. The computer encrypts each notification for that phone with Web Push encryption, RFC 8291, before Apple's push service carries it.</p></div>
+            <div class="qa-a"><p>It reaches the computer only through Tailscale, after pairing with a one-time code. The computer encrypts each notification for that phone with Web Push encryption, RFC 8291, before your phone's push service, Apple's or Google's, carries it.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Can a strange email take her over?</span><span class="qa-mark" aria-hidden="true"></span></summary>
@@ -238,7 +292,11 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">How does she pick a model?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the cheapest model that is likely good enough. Now and then she gives a cheaper model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat. On the 41 test questions, Auto passed every one for a third of what Opus costs. Small talk, like “thanks” or a head pat, can go to a small model on my own computer for free. If a message needs her tools, or the reply mentions my calendar, it goes back to Claude.</p></div>
+            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the cheapest model that is likely good enough. Now and then she gives a cheaper model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat. On the 41 test questions, Auto passed every one for a third of what Opus costs. Small talk, like "thanks" or a head pat, can go to a small model on my own computer for free. If a message needs her tools, or the reply mentions my calendar, it goes back to Claude.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q">Does her voice leave my computer?</span><span class="qa-mark" aria-hidden="true"></span></summary>
+            <div class="qa-a"><p>No. Kokoro, an open-source speech model, runs on the computer. The model files, about 120 MB, download once from GitHub the first time she speaks, and after that no text or audio goes anywhere. You can mute her with the speaker button on the call.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Can other apps use her?</span><span class="qa-mark" aria-hidden="true"></span></summary>
@@ -254,9 +312,9 @@
 
     <footer class="foot">
       <div class="foot-cols">
-        <div><p>Atsuki</p><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div>
+        <div><p>Atsuki</p><a href="https://github.com/yangpings/atsuki">Source code</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div>
         <div><p>Eric Yang</p><a href="../">Portfolio</a><a href="https://github.com/yangpings">GitHub</a></div>
-        <div><p>Inside</p><span>Claude API</span><span>three.js and VRM</span></div>
+        <div><p>Inside</p><span>Claude API</span><span>three.js and VRM</span><span>Kokoro speech</span></div>
         <div><p>Reach me</p><a href="https://github.com/yangpings">On GitHub</a></div>
       </div>
       <p class="foot-legal">© 2026 Eric Yang. A personal project, not a service.</p>
