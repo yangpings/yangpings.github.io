@@ -14,7 +14,7 @@
 
   /* ---------- How she thinks ----------
      One line comes in and reaches her. Strands branch out to what she reads, to Claude, to
-     her memory and to your yes; what they return loops back through Claude; your yes writes
+     her memory and to user permission; what they return loops back through Claude; permission writes
      back to the calendar; then everything comes together as her reply and splits to where
      you are. Scroll drives what's drawn; data keeps moving along whatever is lit. */
   (() => {
@@ -41,7 +41,7 @@
       { name: "Claude", step: 2, color: "#ffe9ef" },
       { name: "Local model", step: 2, color: "#ffc2a8" },
       { name: "Her memory", step: 3, color: "#e8455f" },
-      { name: "Your yes", step: 4, color: "#ff86ad" },
+      { name: "User permission", step: 4, color: "#ff86ad" },
     ];
     const CLAUDE = 5, MEMORY = 7, YES = 8; // the local model (6) has its own line, and no tools
     const ENDS = [{ name: "Your computer" }, { name: "Out loud" }, { name: "Your phone" }, { name: "A notification" }];
@@ -215,7 +215,7 @@
       });
       loopLabel.classList.toggle("is-on", loopG > 0.6 && loopsOn);
 
-      // Your yes, then she writes: from the gate back up to the calendar and tasks.
+      // User permission, then she writes: from the gate back up to the calendar and tasks.
       const writeG = grown(4, 0.35, 0.5);
       [0, 1].forEach((i) => {
         if (writeG <= 0) return;
