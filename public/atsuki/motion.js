@@ -84,7 +84,7 @@
   });
 
   // Blocks rise in, batched so neighbours arriving together stagger.
-  const risers = gsap.utils.toArray(".day-title, .cmd-h, .cmd-reply, .measured > h2, .cmd-q");
+  const risers = gsap.utils.toArray(".day-title, .cmd-h, .cmd-reply, .measured > h2, .cmd-q, .screen-head, .scene-pic, .scene-text, .frag-game, .also h2, .bento > .b");
   gsap.set(risers, { opacity: 0, y: 28 });
   ScrollTrigger.batch(risers, {
     start: "top 90%", once: true,

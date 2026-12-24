@@ -57,7 +57,7 @@
             <h2 id="flow-h" class="flow-title">Architecture</h2>
             <ol class="flow-steps">
               <li><strong>You say something.</strong><span>From her window on your computer, or from your phone, in English, Japanese or Chinese.</span></li>
-              <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail, Drive and Google Routes, and only what your question needs.</span></li>
+              <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail, Drive, Google Routes and the window you share, and only what your question needs.</span></li>
               <li><strong>She thinks with Claude, or locally.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs, and small talk can stay on a small model on your computer. She picks tools, retries when one fails, and records the time and cost of every call.</span></li>
               <li><strong>She remembers.</strong><span>She searches old chats and her files, so last month's answer comes back with its date.</span></li>
               <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits on a card until you tap Yes. No answer means no.</span></li>
@@ -198,22 +198,114 @@
         </div>
       </section>
 
-      <!-- Also: what she does that the day above doesn't show, as a plain list. -->
+      <!-- Company: she sits with you through whatever you're doing on one window you share, and
+           plays the games that talk to her. -->
+      <section class="screen" aria-labelledby="screen-h">
+        <div class="screen-head">
+          <h2 id="screen-h">She keeps you company</h2>
+          <p class="screen-lead">Put on a game, a show or a late-night spreadsheet, and she sits with you. She sees the one window you share and reacts like a friend on the couch. Only that window goes to Claude.</p>
+        </div>
+
+        <div class="scene">
+          <figure class="scene-pic"><img src="shots/screen-overlay.jpg" width="1650" height="930" loading="lazy" decoding="async" alt="A game of solitaire with Atsuki's 3D self standing on its right edge, no background around her. Beside her mouth she says: Put the 7 of spades on the 8 of hearts. Save the 8 of diamonds for later. Under her are the buttons Help, Analyze, Watching and Do it, and a line to type on." /></figure>
+          <div class="scene-text">
+            <h3>A slow game after dinner</h3>
+            <blockquote class="scene-said">"Put the 7 of spades on the 8 of hearts. Save the 8 of diamonds for later."</blockquote>
+            <p><strong>Watch together.</strong> She notices the good moments and the bad ones, and speaks up when it's worth it: a cheer, a tip, a tease.</p>
+            <p><strong>Right there with you.</strong> She stands on the window, so you never switch away. Ask "which card goes where?" and she looks at it with you.</p>
+          </div>
+        </div>
+
+        <div class="scene is-flip">
+          <figure class="scene-pic"><img src="shots/screen-code.jpg" width="1650" height="930" loading="lazy" decoding="async" alt="A code editor open on streak.py, with Atsuki standing on its right edge. Beside her mouth she says: Line 12 breaks if no days are done. You'd divide by zero. Check for an empty list first. Line 12, which divides by the length of a list, is highlighted." /></figure>
+          <div class="scene-text">
+            <h3>Code, way past midnight</h3>
+            <blockquote class="scene-said">"Line 12 breaks if no days are done. Check for an empty list first."</blockquote>
+            <p><strong>A second pair of eyes.</strong> Ask "does this look right?" and she reads what's on screen, the line you're stuck on included.</p>
+            <p><strong>Let her take a turn.</strong> Hand her the mouse and watch her try. Touch the mouse or press Esc to take it back.</p>
+          </div>
+        </div>
+
+        <div class="scene games">
+          <figure class="frag-game" data-ui aria-label="A turn of Buckshot Roulette as Atsuki plays it">
+            <p class="frag-game-head"><span>Buckshot Roulette</span><span>connected</span></p>
+            <p class="frag-game-turn">Your turn. Shells left: 1 live, 2 blank. Items: magnifying glass, beer.</p>
+            <p class="frag-game-said">"Magnifying glass first. Just science."</p>
+            <p class="frag-game-move"><span>her move</span>use_item: magnifying glass</p>
+          </figure>
+          <div class="scene-text">
+            <h3>Game night</h3>
+            <p>Some games have a Neuro mod, like Inscryption, Buckshot Roulette and Slay the Spire 2. In those she plays for real, one move at a time, and tells you how she feels about each one.</p>
+            <p>In a game she can only make game moves, so your calendar, email and files stay out of it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Also: the rest of what she does, as a mosaic, each with a little piece of the thing itself. -->
       <section class="also" aria-labelledby="also-h">
         <h2 id="also-h">Everything else she does</h2>
-        <ul class="also-list">
-          <li><strong>Pictures, PDFs and Word files.</strong> Send a syllabus or a screenshot of a schedule and she offers to add the dates, repeating where they repeat.</li>
-          <li><strong>Research folders.</strong> Share a folder of code, notebooks or papers and she reviews it, citing files and lines. She can read it but never change it.</li>
-          <li><strong>Docs, Sheets and Slides.</strong> She searches your Drive and reads them when you ask.</li>
-          <li><strong>Weather.</strong> From Open-Meteo, mentioned only when it changes your plans.</li>
-          <li><strong>Accounts.</strong> One tab lists every service she uses and whether it works. When the Google login expires, one button signs you back in.</li>
-          <li><strong>Task notes.</strong> A to-do can keep a link, a room or what to bring, and the afternoon check-in names what's due today.</li>
-          <li><strong>Her on your desktop.</strong> One button on the call stands her in a small see-through window, always on top, and another saves a picture of her.</li>
-          <li><strong>A story, when you want one.</strong> /story starts a dark tale in her voice, and /end brings her back to work.</li>
-          <li><strong>Discord.</strong> Your status says Playing Atsuki, with the song if you like.</li>
-          <li><strong>At login.</strong> She opens when you sign in to Windows and keeps running in the tray.</li>
-          <li><strong>Open code.</strong> Everything on this page is on <a href="https://github.com/yangpings/atsuki">GitHub</a> under the MIT license, with the tests and the evals.</li>
-        </ul>
+        <div class="bento">
+          <article class="b b-pics">
+            <h3>Send her a syllabus</h3>
+            <p>A picture, PDF or Word file. She finds every date and offers to add them, repeating where they repeat.</p>
+            <div class="b-frag frag-syllabus" aria-hidden="true">
+              <p><strong>Week 3</strong> Reading response due <mark>Fri, Oct 3</mark></p>
+              <p><strong>Week 5</strong> Midterm in class <mark>Tue, Oct 14</mark></p>
+              <p><strong>Every Wed</strong> Office hours <mark>2:00 to 3:00 pm</mark></p>
+              <span class="frag-chip">Add 3 to your calendar?</span>
+            </div>
+          </article>
+          <article class="b b-desk">
+            <img src="portrait.png" width="570" height="640" alt="" loading="lazy" decoding="async" />
+            <h3>On your desktop</h3>
+            <p>One button puts her in a small see-through window, always on top.</p>
+          </article>
+          <article class="b b-weather">
+            <p class="b-big" aria-hidden="true">61°</p>
+            <h3>Weather, only when it matters</h3>
+            <p>"Rain from two to five. The umbrella's on your list."</p>
+          </article>
+          <article class="b b-discord">
+            <p class="frag-status" aria-hidden="true"><span class="frag-dot"></span>Playing Atsuki<small>listening to Mixed Nuts</small></p>
+            <h3>On your Discord</h3>
+            <p>Your status says you're with her, with the song if you like.</p>
+          </article>
+          <article class="b b-story">
+            <h3>A story, when you want one</h3>
+            <p class="b-tale">"It begins in a house where every clock stopped at the same minute&hellip;"</p>
+            <p><code>/story</code> starts a dark tale in her voice. <code>/end</code> brings her back to work.</p>
+          </article>
+          <article class="b b-research">
+            <h3>Reads your research</h3>
+            <p>Share a folder of code, notebooks or papers and she reviews it, citing files and lines. She never changes a thing.</p>
+            <p class="b-cite" aria-hidden="true"><code>analysis.ipynb</code> cell 7, the split leaks the test set</p>
+          </article>
+          <article class="b b-tasks">
+            <h3>To-dos with notes</h3>
+            <p class="frag-todo" aria-hidden="true"><span class="frag-tick"></span>Return library books<small>Linden Hall, by 6</small></p>
+            <p>A to-do keeps the link, the room or what to bring.</p>
+          </article>
+          <article class="b b-accounts">
+            <h3>Accounts at a glance</h3>
+            <ul class="frag-accounts" aria-hidden="true"><li class="is-on">Google</li><li class="is-on">YouTube</li><li>Discord</li></ul>
+            <p>One tab shows what works, and one button signs Google back in.</p>
+          </article>
+          <article class="b b-docs">
+            <h3>Docs, Sheets and Slides</h3>
+            <ul class="frag-files" aria-hidden="true"><li>Lab meeting notes<span>Doc</span></li><li>Trip budget<span>Sheet</span></li></ul>
+            <p>She searches your Drive and reads them when you ask.</p>
+          </article>
+          <article class="b b-login">
+            <p class="frag-tray" aria-hidden="true"><img src="portrait.png" width="570" height="640" alt="" /><span><strong>Atsuki</strong> is running in the tray. Reminders keep coming.</span></p>
+            <h3>There when you sign in</h3>
+            <p>She opens with Windows and waits in the tray.</p>
+          </article>
+          <article class="b b-code">
+            <h3>All of it is open</h3>
+            <p><a class="b-repo" href="https://github.com/yangpings/atsuki">github.com/yangpings/atsuki</a></p>
+            <p>Every line of her, under the MIT license, with the tests and the evals.</p>
+          </article>
+        </div>
       </section>
 
       <!-- Ask her: her own command menu; choose a line and she answers in her own voice. -->
@@ -229,6 +321,7 @@
               <li role="option" id="cmd-2" data-reply="Two dates in your email: a draft due Friday at 5 and a lab dinner on the 18th. The first one is on a card, waiting for your yes." data-uses="Gmail · Calendar, after user permission"><span class="cmd-name">Find dates in my email</span><kbd>/scan</kbd></li>
               <li role="option" id="cmd-3" data-reply="Twenty minutes. I'll come and find you, and then I'll ask how it went." data-uses="Reminders, once or every day"><span class="cmd-name">Remind me in 20 minutes</span></li>
               <li role="option" id="cmd-9" data-reply="Harbor Fwy, 18 minutes with traffic. Leave by 6:05. The map and the turns are open in Routes." data-uses="Google Routes · OpenStreetMap"><span class="cmd-name">How do I get to the gym by 6:30</span></li>
+              <li role="option" id="cmd-10" data-reply="Put the 7 of spades on the 8 of hearts. Save the 8 of diamonds for later." data-uses="The window you share"><span class="cmd-name">Help me with this game</span></li>
               <li role="option" id="cmd-4" data-reply="Something calm, then. I chose it, so you're not allowed to skip it." data-uses="YouTube Music · your playlists · lyrics"><span class="cmd-name">Play something calm</span></li>
               <li role="option" id="cmd-5" data-reply="Here's the outline. Say yes and I'll write it into my folder as a Word file." data-uses="Word · PowerPoint · Excel, after user permission"><span class="cmd-name">Write it up as a Word file</span></li>
               <li role="option" id="cmd-6" data-reply="Share the folder and I'll read everything in it. Everything. Take it back any time with /research -FOLDER." data-uses="Your shared folders"><span class="cmd-name">Read this project folder</span><kbd>/research</kbd></li>
@@ -287,7 +380,7 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">What does she read?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>Google Calendar, Tasks, Gmail and Drive, only for what a question needs, YouTube for music, and Google Routes for the way somewhere. She can't send or delete email, or change files in Drive.</p></div>
+            <div class="qa-a"><p>Google Calendar, Tasks, Gmail and Drive, only for what a question needs, YouTube for music, Google Routes for the way somewhere, and the one window you share with her, if you do. She can't send or delete email, or change files in Drive.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Where does the data go?</span><span class="qa-mark" aria-hidden="true"></span></summary>
