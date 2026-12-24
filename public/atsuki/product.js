@@ -37,12 +37,13 @@
       { name: "Tasks", step: 1, color: "#ff7868", reads: true },
       { name: "Gmail", step: 1, color: "#ffd078", reads: true },
       { name: "Drive", step: 1, color: "#ffb3c7", reads: true },
+      { name: "Routes", step: 1, color: "#ffd8b0", reads: true },
       { name: "Claude", step: 2, color: "#ffe9ef" },
       { name: "Local model", step: 2, color: "#ffc2a8" },
       { name: "Her memory", step: 3, color: "#e8455f" },
       { name: "Your yes", step: 4, color: "#ff86ad" },
     ];
-    const CLAUDE = 4, MEMORY = 6, YES = 7; // the local model (5) has its own line, and no tools
+    const CLAUDE = 5, MEMORY = 7, YES = 8; // the local model (6) has its own line, and no tools
     const ENDS = [{ name: "Your computer" }, { name: "Out loud" }, { name: "Your phone" }, { name: "A notification" }];
     const N_STEPS = steps.length;
     const count = document.createElement("p");

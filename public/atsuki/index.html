@@ -57,10 +57,10 @@
             <h2 id="flow-h" class="flow-title">Architecture</h2>
             <ol class="flow-steps">
               <li><strong>You say something.</strong><span>From her window on your computer, or from your phone, in English, Japanese or Chinese.</span></li>
-              <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail and Drive, and only what your question needs.</span></li>
+              <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail, Drive and Google Routes, and only what your question needs.</span></li>
               <li><strong>She thinks with Claude, or locally.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs, and small talk can stay on a small model on your computer. She picks tools, retries when one fails, and records the time and cost of every call.</span></li>
               <li><strong>She remembers.</strong><span>She searches old chats and her files, so last month's answer comes back with its date.</span></li>
-              <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits for your yes. No answer means no.</span></li>
+              <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits on a card until you tap Yes. No answer means no.</span></li>
               <li><strong>She answers where you are.</strong><span>On your computer, out loud on the video call, on your phone, or as a notification when the app is closed.</span></li>
             </ol>
           </div>
@@ -85,8 +85,8 @@
             <li class="moment">
               <div class="moment-text">
                 <time datetime="10:05">10:05</time>
-                <p class="said">"Your professor's email has a deadline in it. Shall I put it in your calendar?"</p>
-                <p class="did">She finds dates in your email and asks before adding each one.</p>
+                <p class="said">"Your professor wants the draft by Friday at 5. Tap yes and it's on your calendar."</p>
+                <p class="did">She finds dates in your email and offers each one on a card with Yes and No. When she asks you something in chat, Yes and No buttons appear under it too.</p>
               </div>
               <figure class="moment-pic" data-ui>
                 <div class="frag-mail">
@@ -131,6 +131,14 @@
                   <p class="frag-bubble" lang="zh-Hant">有一個衝突啦… 2:00 牙醫跟你 2:30 的電話撞到了，要我移嗎？</p>
                 </div>
               </figure>
+            </li>
+            <li class="moment">
+              <div class="moment-text">
+                <time datetime="17:40">17:40</time>
+                <p class="said">"Gym at 6:30. Take Harbor Fwy and leave by 6:05. I'll remind you."</p>
+                <p class="did">Ask her how to get somewhere and she opens the Routes tab. It has up to three ways there with traffic and a time to leave, turn-by-turn steps or the bus and train lines, and a map she draws herself from OpenStreetMap's streets. Events with a place show their leave-by time in the sidebar.</p>
+              </div>
+              <figure class="moment-pic is-wide"><img src="shots/routes.jpg" width="1701" height="899" decoding="async" alt="Atsuki's Routes tab: a drawn map of a town's streets and coast with the chosen route in pink and six numbered checkpoints, three route choices of 18, 21 and 25 minutes with a time to leave, and turn-by-turn directions beside the map" /></figure>
             </li>
             <li class="moment">
               <div class="moment-text">
@@ -198,6 +206,8 @@
           <li><strong>Research folders.</strong> Share a folder of code, notebooks or papers and she reviews it, citing files and lines. She can read it but never change it.</li>
           <li><strong>Docs, Sheets and Slides.</strong> She searches your Drive and reads them when you ask.</li>
           <li><strong>Weather.</strong> From Open-Meteo, mentioned only when it changes your plans.</li>
+          <li><strong>Accounts.</strong> One tab lists every service she uses and whether it works. When the Google login expires, one button signs you back in.</li>
+          <li><strong>Task notes.</strong> A to-do can keep a link, a room or what to bring, and the afternoon check-in names what's due today.</li>
           <li><strong>Her on your desktop.</strong> One button on the call stands her in a small see-through window, always on top, and another saves a picture of her.</li>
           <li><strong>A story, when you want one.</strong> /story starts a dark tale in her voice, and /end brings her back to work.</li>
           <li><strong>Discord.</strong> Your status says Playing Atsuki, with the song if you like.</li>
@@ -216,8 +226,9 @@
                    role="combobox" aria-controls="cmd-list" aria-expanded="true" aria-autocomplete="list" />
             <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="What she can do">
               <li role="option" id="cmd-1" aria-selected="true" data-reply="Three things today: the advisor sync at 3, the draft due Friday, and rain from four. The umbrella's on your list. Breakfast first." data-uses="Calendar · Tasks · weather"><span class="cmd-name">Morning briefing</span><kbd>/briefing</kbd></li>
-              <li role="option" id="cmd-2" data-reply="Two dates in your email: a draft due Friday at 5 and a lab dinner on the 18th. Shall I add the first one?" data-uses="Gmail · Calendar, after your yes"><span class="cmd-name">Find dates in my email</span><kbd>/scan</kbd></li>
+              <li role="option" id="cmd-2" data-reply="Two dates in your email: a draft due Friday at 5 and a lab dinner on the 18th. The first one is on a card, waiting for your yes." data-uses="Gmail · Calendar, after your yes"><span class="cmd-name">Find dates in my email</span><kbd>/scan</kbd></li>
               <li role="option" id="cmd-3" data-reply="Twenty minutes. I'll come and find you, and then I'll ask how it went." data-uses="Reminders, once or every day"><span class="cmd-name">Remind me in 20 minutes</span></li>
+              <li role="option" id="cmd-9" data-reply="Harbor Fwy, 18 minutes with traffic. Leave by 6:05. The map and the turns are open in Routes." data-uses="Google Routes · OpenStreetMap"><span class="cmd-name">How do I get to the gym by 6:30</span></li>
               <li role="option" id="cmd-4" data-reply="Something calm, then. I chose it, so you're not allowed to skip it." data-uses="YouTube Music · your playlists · lyrics"><span class="cmd-name">Play something calm</span></li>
               <li role="option" id="cmd-5" data-reply="Here's the outline. Say yes and I'll write it into my folder as a Word file." data-uses="Word · PowerPoint · Excel, after your yes"><span class="cmd-name">Write it up as a Word file</span></li>
               <li role="option" id="cmd-6" data-reply="Share the folder and I'll read everything in it. Everything. Take it back any time with /research -FOLDER." data-uses="Your shared folders"><span class="cmd-name">Read this project folder</span><kbd>/research</kbd></li>
@@ -276,7 +287,7 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">What does she read?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>Google Calendar, Tasks, Gmail and Drive, only for what a question needs, and YouTube for music. She can't send or delete email, or change files in Drive.</p></div>
+            <div class="qa-a"><p>Google Calendar, Tasks, Gmail and Drive, only for what a question needs, YouTube for music, and Google Routes for the way somewhere. She can't send or delete email, or change files in Drive.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Where does the data go?</span><span class="qa-mark" aria-hidden="true"></span></summary>
