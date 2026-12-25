@@ -259,7 +259,7 @@ test('page follows the chapter order of the split-stage layout', async ({ page }
   await expect(page.locator('.project-preview img')).toHaveCount(0);
   await page.locator('#research .research-card').nth(1).hover();
   await expect(page.locator('.project-preview img')).toHaveCount(1);
-  await expect(page.locator('#contact').getByRole('link', {name:'eric.yang2@ucsf.edu'})).toHaveAttribute('href', 'mailto:eric.yang2@ucsf.edu');
+  await expect(page.locator('#contact').getByRole('link', {name:'ericyanghtc@gmail.com'})).toHaveAttribute('href', 'mailto:ericyanghtc@gmail.com');
 });
 
 test('art studio cycles through every artwork with matching previews and links', async ({ page }) => {
