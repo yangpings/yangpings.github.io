@@ -459,6 +459,11 @@ html:not(.has-motion) .scroll-progress { display: none; }
 .frag-game-move { margin-bottom: 0 !important; font-weight: 700; }
 .frag-game-move span { margin-right: 10px; padding: 2px 8px; background: var(--accent); color: #2a0612; }
 
+/* The hero's second action: the tour, an outlined button beside the solid one */
+.hero-try { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .hero-try:hover { background: var(--ink); color: var(--ground); } }
+@media (max-width: 640px) { .hero-try { width: 100%; justify-content: center; } }
+
 /* Plans: free to start, one monthly price */
 .plans { padding: clamp(96px, 13vh, 160px) var(--margin) 0; }
 .plans h2 { font-size: var(--t-display); margin-bottom: 18px; max-width: 16ch; }
