@@ -20,7 +20,7 @@ const chat: Line[] = [
   { from: 'her', text: 'Done, both are in your calendar. Putting on Mixed Nuts while you work.' },
   { from: 'her', text: 'You told me in March early meetings wear you out. Keep tomorrow morning free?', note: 'Sent to your phone too' },
   { from: 'her', text: 'おつかれ～！！今日の予定はあと一個だけだよ', lang: 'ja', note: 'In Japanese or Chinese, if you switch her' },
-  { from: 'her', text: 'That reply cost $0.0006.', note: 'She keeps the cost of every reply' },
+  { from: 'her', text: 'Leave by 6:05 for the gym. Harbor Fwy, 18 minutes.', note: 'She plans the way there' },
 ];
 
 // What she's built with.

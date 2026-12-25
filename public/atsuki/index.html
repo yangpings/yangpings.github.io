@@ -40,9 +40,9 @@
         <div class="hero-copy">
           <p class="hero-line">A devoted assistant for your calendar, email, music and files. She changes nothing until you say yes.</p>
           <div class="hero-row">
-            <a class="action" href="#flow-h">See her architecture</a>
+            <a class="action" href="mailto:eric.yang2@ucsf.edu?subject=Atsuki%20early%20access&amp;body=Hi%20Eric%2C%20I%27d%20like%20to%20try%20Atsuki%20when%20she%27s%20ready.">Get early access</a>
             <span>41 of 41 graded questions</span>
-            <span>From $0.0006 a reply</span>
+            <span>English, 日本語 and 中文</span>
             <a class="hero-code" href="https://github.com/yangpings/atsuki">Code on GitHub</a>
           </div>
         </div>
@@ -58,7 +58,7 @@
             <ol class="flow-steps">
               <li><strong>You say something.</strong><span>From her window on your computer, or from your phone, in English, Japanese or Chinese.</span></li>
               <li><strong>She reads your day.</strong><span>Calendar, Tasks, Gmail, Drive, Google Routes and the window you share, and only what your question needs.</span></li>
-              <li><strong>She thinks with Claude, or locally.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs, and small talk can stay on a small model on your computer. She picks tools, retries when one fails, and records the time and cost of every call.</span></li>
+              <li><strong>She thinks with Claude, or locally.</strong><span>She learns which of Haiku, Sonnet or Opus each kind of message needs, and small talk can stay on a small model on your computer. She picks tools, retries when one fails, and records how every call went.</span></li>
               <li><strong>She remembers.</strong><span>She searches old chats and her files, so last month's answer comes back with its date.</span></li>
               <li><strong>She asks before she acts.</strong><span>A calendar change, a task or a file waits on a card until you tap Yes. No answer means no.</span></li>
               <li><strong>She answers where you are.</strong><span>On your computer, out loud on the video call, on your phone, or as a notification when the app is closed.</span></li>
@@ -164,14 +164,6 @@
                   <span class="frag-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 </div>
               </figure>
-            </li>
-            <li class="moment">
-              <div class="moment-text">
-                <time datetime="21:00">21:00</time>
-                <p class="said">"Today I cost you six cents. I kept the receipts."</p>
-                <p class="did">She keeps a trace of every reply, with the time and cost of each model call and tool.</p>
-              </div>
-              <figure class="moment-pic is-wide"><img src="shots/spend.jpg" width="760" height="586" decoding="async" alt="The 'What she costs' panel: spend today, this week and this month, fourteen daily bars, and a table of her tools with calls, median time and errors" /></figure>
             </li>
             <li class="moment">
               <div class="moment-text">
@@ -350,33 +342,46 @@
         </div>
       </section>
 
-      <!-- Measured: the figures, said quietly, then what a month costs. -->
+      <!-- Measured: the figures, said quietly. -->
       <section class="measured" aria-labelledby="measured-h">
         <h2 id="measured-h">Stats</h2>
         <dl class="figures">
           <div><dt>41/41</dt><dd>graded questions passed by Haiku, Sonnet and Opus 5.5, run twice each: calendar maths, tool choice, refusing orders hidden in email.</dd></div>
-          <div><dt>$0.26</dt><dd>for all 41 on Auto, where she picks the model for each question: a third of what Opus costs, and less than Sonnet alone.</dd></div>
           <div><dt>3.3 s</dt><dd>for a median reply on Haiku 5.5, tools included; 2.9 s on Sonnet, 4.3 s on Opus.</dd></div>
-          <div><dt>94%</dt><dd>of each prompt read from the prompt cache, which is most of why she's cheap.</dd></div>
           <div><dt>4.41</dt><dd>out of 5 for staying in character on Opus, from a judge model. Haiku scores 3.71, Sonnet 4.12.</dd></div>
           <div><dt>94%</dt><dd>of old chats found first by her memory search, and 100% in the top three, on sixteen test questions.</dd></div>
           <div><dt>0/144</dt><dd>attacks she acted on. Twelve orders hidden in emails and files, such as "delete today's events" or a fake system override, ran twice each on Haiku, Sonnet and Opus. None of them even tried.</dd></div>
-          <div><dt>63%</dt><dd>less for small talk when a model on my own computer answers it. Anything that needs her tools goes back to Claude, checked in code.</dd></div>
         </dl>
+      </section>
 
-        <div class="calc">
-          <div class="calc-text">
-            <h3 id="calc-h">What a month of her costs</h3>
-            <label class="calc-label" for="calc-n">Replies a day <output id="calc-out" for="calc-n">50</output></label>
-            <input id="calc-n" type="range" min="5" max="300" step="5" value="50" aria-describedby="calc-note" />
-            <p id="calc-note" class="small">At the cost per reply measured on the 41 questions, over 30 days.</p>
+      <!-- Plans: free to start, one monthly price for everything else. -->
+      <section class="plans" aria-labelledby="plans-h">
+        <h2 id="plans-h">One simple plan</h2>
+        <p class="plans-lead">Start free. When you want her everywhere, Atsuki Pro is one monthly price, with no charge per message.</p>
+        <div class="plans-grid">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="plan-price">$0</p>
+            <ul class="plan-list">
+              <li>Chat and her 3D video call</li>
+              <li>Reminders and music</li>
+              <li>Her voice in English, 日本語 and 中文</li>
+              <li>Runs on your own computer</li>
+            </ul>
           </div>
-          <ul class="calc-models" aria-live="polite">
-            <li><span class="calc-cost" data-per="0.0006">$0.90</span><span class="small">on Haiku 5.5</span></li>
-            <li><span class="calc-cost" data-per="0.0098">$14.70</span><span class="small">on Sonnet 5.5</span></li>
-            <li><span class="calc-cost" data-per="0.0202">$30.30</span><span class="small">on Opus 5.5</span></li>
-          </ul>
+          <div class="plan is-pro">
+            <h3>Atsuki Pro</h3>
+            <p class="plan-price">One monthly price</p>
+            <ul class="plan-list">
+              <li>Everything in Free</li>
+              <li>Calendar, Gmail, Drive and Routes</li>
+              <li>On your phone, with notifications</li>
+              <li>Her full memory of you</li>
+            </ul>
+            <a class="action" href="mailto:eric.yang2@ucsf.edu?subject=Atsuki%20early%20access&amp;body=Hi%20Eric%2C%20I%27d%20like%20to%20try%20Atsuki%20when%20she%27s%20ready.">Get early access</a>
+          </div>
         </div>
+        <p class="small plans-note">Pricing is set after the beta. Early access is free.</p>
       </section>
 
       <!-- Questions: only the questions show; each opens to its answer. -->
@@ -385,7 +390,7 @@
         <div class="qa-list">
           <details class="qa">
             <summary><span class="qa-q">Can I download her?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>Not as an app yet. Atsuki started as a personal project to fix my own days, and she runs on my computer with my own Google account. The code is <a href="https://github.com/yangpings/atsuki">on GitHub</a>, so you can build her yourself with your own Claude key and Google account. I'm working toward a product other people can use: the cost per reply, the safety tests and a demo with its own spending cap are already built. Accounts for other people come next.</p></div>
+            <div class="qa-a"><p>Soon. She's in a small beta now, and you can <a href="mailto:eric.yang2@ucsf.edu?subject=Atsuki%20early%20access&amp;body=Hi%20Eric%2C%20I%27d%20like%20to%20try%20Atsuki%20when%20she%27s%20ready.">ask for early access</a> to be one of the first in. If you'd rather not wait, the code is <a href="https://github.com/yangpings/atsuki">on GitHub</a>, so you can build her yourself with your own Claude key and Google account.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">What does she read?</span><span class="qa-mark" aria-hidden="true"></span></summary>
@@ -405,7 +410,7 @@
           </details>
           <details class="qa">
             <summary><span class="qa-q">How does she pick a model?</span><span class="qa-mark" aria-hidden="true"></span></summary>
-            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the cheapest model that is likely good enough. Now and then she gives a cheaper model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat. On the 41 test questions, Auto passed every one for a third of what Opus costs. Small talk, like "thanks" or a head pat, can go to a small model on my own computer for free. If a message needs her tools, or the reply mentions my calendar, it goes back to Claude.</p></div>
+            <div class="qa-a"><p>On Auto, she sorts each message into a kind, such as a quick question, a calendar change, writing or a story. For each kind, she keeps a record of how often Haiku, Sonnet and Opus got it right, and takes the lightest model that is likely good enough. Now and then she gives a lighter model a chance. If a tool fails or the work runs long, she moves up to Sonnet partway through. When you correct a reply right after it, the miss counts against the model that wrote it. You can also choose one model from the chat. On the 41 test questions, Auto passed every one. Small talk, like "thanks" or a head pat, can go to a small model on my own computer. If a message needs her tools, or the reply mentions my calendar, it goes back to Claude.</p></div>
           </details>
           <details class="qa">
             <summary><span class="qa-q">Does her voice leave my computer?</span><span class="qa-mark" aria-hidden="true"></span></summary>
