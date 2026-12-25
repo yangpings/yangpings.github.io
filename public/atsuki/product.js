@@ -64,6 +64,7 @@
     const endLabels = ENDS.map((e) => label(e.name));
     const loopLabel = label("results go back to Claude", "note");
     const writeLabel = label("then she writes", "note");
+    const learnLabel = label("how it went comes back as lessons", "note");
 
     let W = 0, H = 0, geo = null, progress = live ? 0 : 1, shown = -1;
 
@@ -131,6 +132,7 @@
       const v = 1 - u;
       let c1, c2;
       if (kind === "loop") { c1 = { x: a.x + bulge, y: a.y }; c2 = { x: b.x + bulge, y: b.y }; }
+      else if (kind === "under") { c1 = { x: a.x, y: a.y + bulge }; c2 = { x: b.x, y: b.y + bulge }; }
       else { c1 = { x: a.x + (b.x - a.x) * 0.45, y: a.y }; c2 = { x: a.x + (b.x - a.x) * 0.55, y: b.y }; }
       return {
         x: v * v * v * a.x + 3 * v * v * u * c1.x + 3 * v * u * u * c2.x + u * u * u * b.x,
@@ -231,7 +233,7 @@
         const g = grown(5, 0, 0.45);
         TOOLS.forEach((tool, i) => {
           const at = line(tool, geo.out, { upto: g, color: tool.color, width: 1.8, alpha: 0.9, seed: i + 20, t });
-          if (done && g >= 1) data(at, tool.color, t, i + 20, 0.0002, 1);
+          if (step >= 5 && g >= 1) data(at, tool.color, t, i + 20, 0.0002, 1);
         });
         if (g > 0.98) square(geo.out, "#ff86ad", 14);
         outLabel.classList.toggle("is-on", g > 0.6);
@@ -244,6 +246,23 @@
       } else {
         outLabel.classList.toggle("is-on", grown(5) > 0.6);
       }
+
+      // How it went comes back to her: a loop under everything, from her reply to her.
+      // (Not on a phone: the column is too tight there, and the step says it.)
+      const learnG = geo.out ? grown(6, 0, 0.6) : 0;
+      const from = geo.out;
+      if (learnG > 0) {
+        // Both handles this far down puts the lowest point about 3/4 of the way: under the
+        // last tool, clear of its label.
+        const drop = ((geo.bottom - geo.node.y) + Math.min(56, H * 0.06)) / 0.75;
+        const at = line(from, geo.node, { upto: learnG, color: "#ffd078", width: done ? 2.6 : 1.6,
+                                          alpha: done ? 1 : 0.35, seed: 41, t, kind: "under", bulge: drop });
+        if (done && learnG >= 1) data(at, "#ffd078", t, 41, 0.00026, 3);
+        const mid = at(0.5);
+        learnLabel.style.left = `${mid.x}px`; learnLabel.style.top = `${mid.y + 10}px`;
+        learnLabel.style.transform = "translate(-50%, 0)";
+      }
+      learnLabel.classList.toggle("is-on", learnG > 0.6 && done);
 
       // Her, where everything meets.
       if (grown(0) > 0.9 && her.complete && her.naturalWidth) {

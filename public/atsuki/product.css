@@ -112,9 +112,9 @@ main { position: relative; z-index: 1; background: var(--ground); }
 .flow-labels { position: relative; }
 html:not(.js) .flow-canvas, html:not(.js) .flow-labels { display: none; }
 html:not(.js) .flow-text { grid-column: 1 / -1; }
-.flow-stage > .flow-canvas { height: min(62vh, 560px); }
+.flow-stage > .flow-canvas, .flow-stage > .flow-labels { height: min(62vh, 560px); } /* the labels sit on the drawing, top to top */
 
-.flow.is-live { height: 520vh; }
+.flow.is-live { height: 600vh; }
 .flow.is-live .flow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; overflow: hidden; }
 .flow.is-live .flow-canvas { position: absolute; inset: 0; height: 100%; }
 .flow.is-live .flow-labels { position: absolute; inset: 0; pointer-events: none; }
