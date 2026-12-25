@@ -2616,3 +2616,6 @@ footer .footer-row li:hover, footer .footer-row a:hover { translate: none; }
   .atsuki-answer { grid-row: 3; margin-top: 0; width: 100%; }
   .atsuki-chat { grid-column: 1; grid-row: 4; }
 }
+
+/* Phones: each project title is a comfortable thumb-sized target. */
+@media (max-width: 760px) { .project-open { min-height: 44px; } }

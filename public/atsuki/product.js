@@ -338,6 +338,26 @@
     select(rows[0]);
   })();
 
+  /* ---------- Her voice in three languages: one sample at a time, tap again to stop ---------- */
+  (() => {
+    const buttons = [...document.querySelectorAll(".voice-play")];
+    if (!buttons.length) return;
+    const audio = new Audio();
+    audio.preload = "none";
+    let playing = null;
+    const stop = () => { audio.pause(); playing?.classList.remove("is-on"); playing?.setAttribute("aria-pressed", "false"); playing = null; };
+    audio.addEventListener("ended", stop);
+    buttons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        if (playing === btn) { stop(); return; }
+        stop();
+        audio.src = btn.dataset.src;
+        audio.play().then(() => { playing = btn; btn.classList.add("is-on"); btn.setAttribute("aria-pressed", "true"); }).catch(() => {});
+      });
+    });
+  })();
+
   /* ---------- She notices when you leave ---------- */
   (() => {
     const title = document.title;
