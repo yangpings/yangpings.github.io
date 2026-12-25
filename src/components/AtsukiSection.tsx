@@ -115,7 +115,7 @@ export default function AtsukiSection({ paused = false }: { paused?: boolean }) 
       </div>
       <div className="atsuki-copy">
         <h3 className="atsuki-line">Your 2D assistant</h3>
-        <p className="atsuki-lead">She reads your calendar, tasks and email, plays your music and writes your files on your computer and your phone with your full permission.</p>
+        <p className="atsuki-lead">She runs your calendar, tasks and email, plans your routes, plays your music and reads your research. She keeps you company on screen and at game night, speaks English, Japanese and Chinese, and asks before every change, on your computer and your phone.</p>
         <a className="atsuki-answer" href={page} ref={answerRef} draggable={false}>
           <span className="atsuki-fill" aria-hidden="true"/>
           <span className="atsuki-knob" aria-hidden="true"><img src={portrait} width="570" height="640" alt="" draggable={false}/></span>
